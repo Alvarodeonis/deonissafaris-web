@@ -11,6 +11,11 @@ import { LANGS, ACTIVE, lang, langInfo, stripLang, pathIn, t } from '../i18n/ind
 import { countries as countriesOf } from '../data/programs.js';
 import metaDesc from '../data/meta-desc.json';
 import metaTitle from '../data/meta-title.json';
+// Últimas publicaciones de Instagram (se actualiza cada día: fotos en public/img/instagram/).
+import instagram from '../data/instagram.json';
+import { existsSync } from 'node:fs';
+// Solo salen las publicaciones cuya foto se ha podido descargar (scripts/instagram-photos.mjs).
+const igPosts = (instagram.posts || []).map((p) => ({ ...p, img: `img/instagram/${p.code}.jpg` })).filter((p) => existsSync(`public/${p.img}`)).slice(0, 4);
 const arcoCountries = countriesOf('caza-con-arco');
 const sg = (slug) => groups.find((g) => g.slug === slug);
 const mayorSubs = subgroups['caza-mayor'].filter((x) => speciesIn('caza-mayor', x).length);
@@ -239,6 +244,24 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
           <span class="fgo">Suscribirse</span>
         </a>
       </div>
+      {igPosts.length > 0 && (
+        <div class="f-ig">
+          <div class="f-ig-head">
+            <p class="follow-k">Lo último en Instagram</p>
+            <a href={contact.social.instagram} target="_blank" rel="noopener">@deonissafaris</a>
+          </div>
+          <div class="f-ig-row">
+            {igPosts.map((p) => (
+              <a class="f-ig-post" href={p.url} target="_blank" rel="noopener" aria-label="Ver la publicación en Instagram">
+                <img class="f-ig-blur" src={u(p.img)} alt="" aria-hidden="true" loading="lazy" />
+                <img class="f-ig-img" src={u(p.img)} alt="Publicación de Instagram de de Onís Safaris" loading="lazy" />
+                {p.video && <span class="f-ig-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>}
+                {p.album && <span class="f-ig-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h11v13H4zM8 3h12v13h-2V5H8z"/></svg></span>}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
       </div>
     </div>
     <div class="wrap">
