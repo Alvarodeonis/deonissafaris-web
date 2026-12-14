@@ -1,12 +1,30 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import { contact } from '../data/site.js';
+const ga = contact.analyticsId;
 ---
 <LegalPage title="Política de cookies" description="Información sobre las cookies y tecnologías similares del sitio web de de Onís Safaris.">
   <h2>1. Qué son las cookies</h2>
   <p>Las cookies son pequeños archivos que un sitio web guarda en su navegador para recordar información sobre su visita. Esta política explica cuáles se usan en esta web, conforme al artículo 22.2 de la LSSI-CE.</p>
 
-  <h2>2. Cookies propias</h2>
-  <p>Este sitio web <strong>no instala cookies propias</strong> ni utiliza herramientas de analítica o de publicidad.</p>
+  {ga ? (
+    <>
+      <h2>2. Cookies de analítica</h2>
+      <p>Esta web no usa cookies de publicidad. Solo usa Google Analytics, y únicamente si usted lo acepta en el aviso de cookies.</p>
+      <table>
+        <thead><tr><th>Cookie</th><th>Proveedor</th><th>Finalidad</th><th>Duración</th></tr></thead>
+        <tbody>
+          <tr><td>_ga, _ga_*</td><td>Google Analytics (Google Ireland Ltd.)</td><td>Contar las visitas y saber qué páginas se leen, de forma estadística y sin identificarle.</td><td>2 años</td></tr>
+        </tbody>
+      </table>
+      <p>Puede cambiar su decisión en cualquier momento: <a href="#" data-ck-open>Configurar cookies</a>.</p>
+    </>
+  ) : (
+    <>
+      <h2>2. Cookies propias</h2>
+      <p>Este sitio web <strong>no instala cookies propias</strong> ni utiliza herramientas de analítica o de publicidad.</p>
+    </>
+  )}
 
   <h2>3. Contenidos de terceros</h2>
   <p>Algunas páginas incluyen contenidos de terceros que pueden usar cookies o tecnologías similares:</p>
@@ -23,5 +41,7 @@ import LegalPage from '../components/LegalPage.astro';
   <p>Puede permitir, bloquear o eliminar las cookies desde la configuración de su navegador (Chrome, Safari, Firefox o Edge). Si las bloquea, es posible que algunos vídeos no se reproduzcan.</p>
 
   <h2>5. Cambios</h2>
-  <p>Si en el futuro incorporamos cookies de analítica o publicidad, actualizaremos esta política y le pediremos su consentimiento antes de instalarlas.</p>
+  {ga
+    ? <p>Si cambiamos las cookies que usamos, actualizaremos esta política y le pediremos de nuevo su consentimiento.</p>
+    : <p>Si en el futuro incorporamos cookies de analítica o publicidad, actualizaremos esta política y le pediremos su consentimiento antes de instalarlas.</p>}
 </LegalPage>

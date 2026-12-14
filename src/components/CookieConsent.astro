@@ -1,0 +1,53 @@
+---
+// Aviso de cookies + Google Analytics. Solo aparece si hay un ID en contact.analyticsId (src/data/site.js).
+// Analytics no se carga hasta que la persona pulsa «Aceptar» (exigido por la LSSI en España).
+import { contact } from '../data/site.js';
+import { u } from '../lib/url.js';
+const ga = contact.analyticsId;
+---
+{ga && (
+  <div class="ck" id="ck" role="dialog" aria-label="Cookies" hidden>
+    <p>Usamos cookies de Google Analytics para saber cuántas personas visitan la web y qué páginas leen. Solo se activan si usted las acepta.</p>
+    <div class="ck-btns">
+      <a href={u('politica-de-cookies')}>Más información</a>
+      <button type="button" data-ck="no">Rechazar</button>
+      <button type="button" data-ck="yes" class="on">Aceptar</button>
+    </div>
+  </div>
+  <script is:inline define:vars={{ ga }}>
+    (function () {
+      var K = 'ck-consent', b = document.getElementById('ck'), v = null;
+      function load() {
+        if (window.gtag) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', ga);
+        var s = document.createElement('script');
+        s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga;
+        document.head.appendChild(s);
+      }
+      function wipe() {
+        document.cookie.split(';').forEach(function (c) {
+          var n = c.split('=')[0].trim();
+          if (/^_ga/.test(n)) ['', '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        });
+      }
+      try { v = localStorage.getItem(K); } catch (e) {}
+      if (v === 'yes') load(); else if (!v) b.hidden = false;
+      b.addEventListener('click', function (e) {
+        var c = e.target.closest('[data-ck]'); if (!c) return;
+        var y = c.getAttribute('data-ck') === 'yes';
+        try { localStorage.setItem(K, y ? 'yes' : 'no'); } catch (e) {}
+        b.hidden = true;
+        if (y) load(); else if (v === 'yes') { wipe(); location.reload(); }
+        v = y ? 'yes' : 'no';
+      });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-ck-open]')) { e.preventDefault(); b.hidden = false; }
+      });
+    })();
+  </script>
+)}

@@ -235,6 +235,20 @@ body:has(.program-hero) .site-header .logo img { width: 92px; }
 }
 .wa-float svg { width: 30px; height: 30px; fill: #fff; }
 
+/* Aviso de cookies (solo si hay Google Analytics) */
+.ck {
+  position: fixed; left: 20px; bottom: 20px; z-index: 45; max-width: 460px; padding: 18px 20px;
+  background: #2a211b; color: var(--bone, #efe6d8); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  font: 300 14px/1.5 var(--body, sans-serif);
+}
+.ck[hidden] { display: none; }
+.ck p { margin: 0 0 14px; color: #efe6d8; }
+.ck-btns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.ck-btns a { margin-right: auto; color: #efe6d8; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.ck-btns button { font: 500 11px var(--label, sans-serif); letter-spacing: .14em; text-transform: uppercase; padding: 10px 16px; cursor: pointer; background: transparent; color: #efe6d8; border: 1px solid rgba(255,255,255,.45); }
+.ck-btns button.on { background: var(--red, #BF121D); border-color: var(--red, #BF121D); color: #fff; }
+@media (max-width: 560px) { .ck { left: 10px; right: 88px; bottom: 10px; max-width: none; padding: 14px; font-size: 13px; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 .cicon { display: inline-block; flex: none; fill: currentColor; }
@@ -291,6 +305,7 @@ a:hover > .cemo { opacity: 1; transform: scale(1.06); }
 }
 .lang-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px); padding: 10px 10px 10px 18px; background: #16130f; color: #f5f0e8; border: 1px solid rgba(255,255,255,.14); border-radius: 99px; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 14px; }
 .lang-hint[hidden] { display: none; }
+body:has(#ck:not([hidden])) .lang-hint { display: none; }
 .lang-hint a { padding: 7px 14px; border-radius: 99px; background: var(--red); color: #fff; text-decoration: none; font: 500 11px var(--label); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
 .lang-hint button { background: none; border: 0; color: #b9ae9c; font-size: 20px; line-height: 1; cursor: pointer; padding: 4px 6px; }
 @media (max-width: 560px) { .lang-hint { border-radius: 14px; flex-wrap: wrap; bottom: 90px; } }
