@@ -10,7 +10,8 @@ import { categories, videos, team } from '../data/site.js';
 import { u } from '../lib/url.js';
 
 // Vídeo de portada propio (dic. 2026): horizontal para ordenador y vertical para móvil.
-const heroVideo = { wide: u('video/portada.mp4'), tall: u('video/portada-movil.mp4') };
+// Cada vídeo está en tres formatos (AV1, HEVC y H.264): el navegador carga el más ligero que sepa reproducir.
+const heroVideo = { wide: u('video/portada'), tall: u('video/portada-movil') };
 const heroPoster = u('media/images/proyectos_85_dsc01123.jpg');
 const bySlug = (slug) => programs.find((p) => p.slug.startsWith(slug));
 // Mismo orden que la web actual.
@@ -294,7 +295,10 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   // Pantalla vertical (móvil) → vídeo vertical; si no, el horizontal.
   // Se carga cuando la página ya se ve, para no frenarla; mientras tanto se ve la foto del íbex.
   const portrait = matchMedia('(orientation: portrait)');
-  const pick = () => (portrait.matches ? video.dataset.tall! : video.dataset.wide!);
+  // AV1 pesa un tercio y HEVC algo menos de la mitad que H.264, con la misma calidad a la vista.
+  let fmt = video.canPlayType('video/mp4; codecs="av01.0.08M.10"') === 'probably' ? '-av1'
+    : video.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') === 'probably' ? '-hevc' : '';
+  const pick = () => (portrait.matches ? video.dataset.tall! : video.dataset.wide!) + fmt + '.mp4';
   const load = () => {
     const src = pick();
     if (video.getAttribute('src') === src) return;
@@ -304,6 +308,8 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
     video.play().catch(() => {});
   };
   video.addEventListener('playing', () => video.classList.add('on'));
+  // Si el formato ligero falla en este aparato, se pasa al H.264, que funciona en todos.
+  video.addEventListener('error', () => { if (fmt) { fmt = ''; load(); } });
   const startVideo = () => setTimeout(load, 300);
   if (document.readyState === 'complete') startVideo(); else window.addEventListener('load', startVideo, { once: true });
   // Si se gira el móvil o se cambia el tamaño de la ventana, se cambia de vídeo.
