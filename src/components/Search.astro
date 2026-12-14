@@ -136,7 +136,7 @@ const BUILD = Date.now().toString(36);
     load();
     box.hidden = false;
     document.documentElement.classList.add('sx-lock');
-    document.getElementById('nav')?.classList.remove('open');
+    document.getElementById('menu-close')?.click();
     requestAnimationFrame(() => { box.classList.add('on'); q.focus(); q.select(); });
   };
   const close = () => { box.classList.remove('on'); document.documentElement.classList.remove('sx-lock'); setTimeout(() => { box.hidden = true; }, 250); };

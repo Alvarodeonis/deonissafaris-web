@@ -52,6 +52,10 @@ const links = [
 // Títulos revisados a mano (src/data/meta-title.json) mandan sobre los automáticos.
 const fullTitle = metaTitle[stripLang(Astro.url.pathname)] ?? (!title ? 'de Onís Safaris · Safaris de caza internacional' : `${title} · de Onís Safaris`.length <= 62 ? `${title} · de Onís Safaris` : title);
 const isBow = /^\/(?:[a-z]{2}\/)?caza-con-arco(?:\/|$)/.test(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), ''));
+// Menú del móvil: una foto por destino (sin recortar cabezas: object-position ajustado a mano).
+const mobPics = { 'caza-en-africa': ['proyectos_43_mozambique_7-10-dias.jpg', 'center 40%'], 'caza-en-asia': ['proyectos_163_img_1061.jpg', 'center 30%'], 'caza-en-europa': ['proyectos_104_austria.jpg', 'center 35%'], 'caza-en-america': ['proyectos_77_british columbia programa general.jpg', 'center 40%'], 'caza-en-oceania': ['proyectos_148_nueva-zelanda.jpg', 'center 30%'], 'caza-con-arco': ['proyectos_150_namibia.jpg', 'center 30%'] };
+const mobTiles = ['caza-en-africa', 'caza-en-america', 'caza-en-asia', 'caza-en-europa', 'caza-en-oceania', 'caza-con-arco'].map((slug) => { const c = categories.find((x) => x.slug === slug); return { slug, label: slug === 'caza-con-arco' ? c.title : c.name, img: mobPics[slug][0], pos: mobPics[slug][1] }; });
+const mobPhone = isBow ? contact.bowPhone : contact.mobile;
 const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text=${encodeURIComponent('Hola, me gustaría información sobre un safari de caza.')}`;
 ---
 <!doctype html>
@@ -91,9 +95,8 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
     <div class="wrap">
       <a class="logo" href={u()} aria-label="de Onís Safaris, inicio"><img src={u('logo.png')} alt="de Onís Safaris · Born wild, free forever" width="150" height="166" /></a>
       <button class="sx-open sx-mob" type="button" data-sx-open aria-label="Buscar" set:html={lupa} />
-      <button class="menu-toggle" type="button" id="menu-open" aria-controls="nav" aria-expanded="false">Menú</button>
+      <button class="menu-toggle" type="button" id="menu-open" aria-controls="mnav" aria-expanded="false" aria-label="Menú"><i></i><i></i><i></i></button>
       <nav class="main-nav" id="nav" aria-label="Principal">
-        <button class="menu-toggle menu-close" type="button" id="menu-close">Cerrar</button>
         <div class="dropdown">
           <button type="button" aria-haspopup="true">Caza con rifle</button>
           <div class="dropdown-menu">
@@ -139,17 +142,48 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
             </div>
           </div>
         )}
-        {alternates.length > 1 && (
-          <label class="lang-sel">
-            <span class="sr">Idioma / Language</span>
-            <select aria-label="Idioma / Language" onchange="try{localStorage.setItem('lang-choice',this.selectedOptions[0].dataset.code)}catch(e){};location.href=this.value">
-              {alternates.map((a) => <option value={pathIn(a.code, relPath)} data-code={a.code} selected={a.code === L}>{a.name}</option>)}
-            </select>
-          </label>
-        )}
       </nav>
     </div>
   </header>
+
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="mnav-top">
+      <a class="mnav-logo" href={u()} aria-label="de Onís Safaris, inicio"><img src={u('logo.png')} alt="de Onís Safaris" width="64" height="71" /></a>
+      <button class="mnav-x" type="button" id="menu-close" aria-label="Cerrar"><i></i><i></i></button>
+    </div>
+    <div class="mnav-body">
+      <p class="mnav-h">Destinos</p>
+      <div class="mnav-tiles">
+        {mobTiles.map((x) => (
+          <a class:list={['mnav-tile', { bow: x.slug === 'caza-con-arco' }]} href={u(x.slug)}><img src={u(`media/images/${x.img}`)} alt="" loading="lazy" style={x.pos ? `object-position:${x.pos}` : undefined} /><span>{x.label}</span></a>
+        ))}
+      </div>
+      <p class="mnav-h">Por especie</p>
+      <div class="mnav-chips">
+        {groups.filter((g) => speciesIn(g.slug).length).map((g) => <a href={u(groupUrl(g))}>{g.name}</a>)}
+        <a href={u('especies')}>Todas las especies</a>
+      </div>
+      <nav class="mnav-links" aria-label="Principal">
+        <a href={u('fotos')}>Fotos</a>
+        <a href={u('videos')}>Películas</a>
+        <a href={u('articulos-revistas')}>Artículos / revistas</a>
+        <a href={u('sobre-nosotros')}>Sobre nosotros</a>
+      </nav>
+      <div class="mnav-cta">
+        <a class="mnav-contact" href={u('contacto')}>Contacto</a>
+        <a class="mnav-wa" href={wa} target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp</a>
+      </div>
+      <a class="mnav-tel" href={`tel:${mobPhone.replace(/\s/g, '')}`}>{mobPhone}</a>
+      {alternates.length > 1 && (
+        <label class="lang-sel">
+          <span class="sr">Idioma / Language</span>
+          <select aria-label="Idioma / Language" onchange="try{localStorage.setItem('lang-choice',this.selectedOptions[0].dataset.code)}catch(e){};location.href=this.value">
+            {alternates.map((a) => <option value={pathIn(a.code, relPath)} data-code={a.code} selected={a.code === L}>{a.name}</option>)}
+          </select>
+        </label>
+      )}
+    </div>
+  </div>
 
   <main><slot /></main>
 
@@ -249,9 +283,17 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
     const onScroll = () => header.classList.toggle('solid', window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    const nav = document.getElementById('nav');
+    const mnav = document.getElementById('mnav');
     const open = document.getElementById('menu-open');
-    open.addEventListener('click', () => { nav.classList.add('open'); open.setAttribute('aria-expanded', 'true'); });
+    const setMenu = (on: boolean) => {
+      if (on) { mnav.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => mnav.classList.add('open'))); }
+      else { mnav.classList.remove('open'); setTimeout(() => { if (!mnav.classList.contains('open')) mnav.hidden = true; }, 350); }
+      document.documentElement.classList.toggle('menu-on', on);
+      open.setAttribute('aria-expanded', String(on));
+    };
+    open.addEventListener('click', () => setMenu(true));
+    document.getElementById('menu-close').addEventListener('click', () => setMenu(false));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mnav.hidden) setMenu(false); });
     // Aviso de idioma: si el navegador está en otro idioma disponible, se sugiere (sin redirigir).
     const hint = document.getElementById('lang-hint');
     if (hint) {
@@ -271,7 +313,6 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
       }
       document.querySelectorAll<HTMLAnchorElement>('.lang-dd a[hreflang], .f-langs a').forEach((a) => a.addEventListener('click', () => store('lang-choice', a.dataset.code || '')));
     }
-    document.getElementById('menu-close').addEventListener('click', () => { nav.classList.remove('open'); open.setAttribute('aria-expanded', 'false'); });
   </script>
   <script is:inline>
     // Menú de arriba: si en algún idioma no cabe y el selector de idioma se sale por la derecha, se compacta.
