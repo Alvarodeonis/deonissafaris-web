@@ -9,10 +9,8 @@ import { programs, programUrl } from '../data/programs.js';
 import { categories, videos, team } from '../data/site.js';
 import { u } from '../lib/url.js';
 
-// Vídeo de portada elegido por Alvaro. Si YouTube no deja insertarlo, se cambia solo al de búfalos (fallback).
-const hero = { id: 'V5wtSFkVEYo', title: 'Lances de caza · de Onís Safaris', start: 0 };
-const fallback = videos.find((v) => v.id === 'Jk2uAbcHA9Q') ?? videos[0];
-// Foto de portada mientras carga el vídeo (y si el móvil no lo reproduce).
+// Vídeo de portada propio (dic. 2026): horizontal para ordenador y vertical para móvil.
+const heroVideo = { wide: u('video/portada.mp4'), tall: u('video/portada-movil.mp4') };
 const heroPoster = u('media/images/proyectos_85_dsc01123.jpg');
 const bySlug = (slug) => programs.find((p) => p.slug.startsWith(slug));
 // Mismo orden que la web actual.
@@ -28,16 +26,17 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   <section class="hero dark" id="hero">
     <div class="hero-media">
       <img class="poster" src={heroPoster} alt="" aria-hidden="true" fetchpriority="high" />
-      <iframe
+      <video
         id="hero-video"
-        data-start={hero.start ?? 0}
-        data-fallback={`https://www.youtube-nocookie.com/embed/${fallback.id}?autoplay=1&mute=1&loop=1&playlist=${fallback.id}&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1&vq=hd1080${fallback.start ? `&start=${fallback.start}` : ''}`}
-        data-fallback-start={fallback.start ?? 0}
-        data-src={`https://www.youtube-nocookie.com/embed/${hero.id}?autoplay=1&mute=1&loop=1&playlist=${hero.id}&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1&vq=hd1080${hero.start ? `&start=${hero.start}` : ''}`}
-        title="Lances de caza de de Onís Safaris"
-        allow="autoplay; encrypted-media"
+        data-wide={heroVideo.wide}
+        data-tall={heroVideo.tall}
+        poster={heroPoster}
+        muted
+        loop
+        playsinline
+        preload="none"
         tabindex="-1"
-        aria-hidden="true"></iframe>
+        aria-hidden="true"></video>
     </div>
     <div class="hero-shade"></div>
     <div class="wrap hero-content">
@@ -198,13 +197,11 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; padding: 0; overflow: hidden; display: flex; align-items: center; }
   .hero-media { position: absolute; inset: 0; background: var(--black) center / cover no-repeat; }
   .hero-media .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero-media iframe {
-    position: absolute; top: 50%; left: 50%; border: 0; pointer-events: none;
-    width: 122vw; height: 68.63vw; min-height: 122%; min-width: 216.9vh;
-    transform: translate(-50%, -50%);
+  .hero-media video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
     opacity: 0; transition: opacity 1.2s;
   }
-  .hero-media iframe.on { opacity: 1; }
+  .hero-media video.on { opacity: 1; }
   .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 35%, rgba(0,0,0,.4) 60%, rgba(13,14,13,.95) 100%); }
   .hero-content { position: relative; z-index: 1; width: 100%; padding-bottom: 0; text-align: center; display: flex; flex-direction: column; align-items: center; padding-top: 80px; }
   .hero h1 { font: 400 clamp(30px, 3.7vw, 68px)/1.15 'Montserrat', sans-serif; margin: 0 auto 26px; max-width: none; text-shadow: 0 2px 20px rgba(0,0,0,.4); }
@@ -293,34 +290,25 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
 </style>
 
 <script>
-  const iframe = document.getElementById('hero-video') as HTMLIFrameElement;
-  // Dejamos ver la miniatura mientras YouTube arranca y luego fundimos el vídeo.
-  // Solo se muestra cuando ya está reproduciendo, para que no se vea la interfaz de YouTube.
-  let START = Number(iframe.dataset.start || 0);
-  const listen = () => iframe.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'hero' }), '*');
-  iframe.addEventListener('load', () => { listen(); setTimeout(listen, 800); });
-  // El vídeo (más de 1 MB de YouTube) se carga cuando la página ya se ve, para no frenarla.
-  const startVideo = () => setTimeout(() => { if (!iframe.src || iframe.src === 'about:blank') iframe.src = iframe.dataset.src!; }, 300);
+  const video = document.getElementById('hero-video') as HTMLVideoElement;
+  // Pantalla vertical (móvil) → vídeo vertical; si no, el horizontal.
+  // Se carga cuando la página ya se ve, para no frenarla; mientras tanto se ve la foto del íbex.
+  const portrait = matchMedia('(orientation: portrait)');
+  const pick = () => (portrait.matches ? video.dataset.tall! : video.dataset.wide!);
+  const load = () => {
+    const src = pick();
+    if (video.getAttribute('src') === src) return;
+    const t = video.currentTime;
+    video.src = src;
+    video.addEventListener('loadedmetadata', () => { if (t) video.currentTime = t; }, { once: true });
+    video.play().catch(() => {});
+  };
+  video.addEventListener('playing', () => video.classList.add('on'));
+  const startVideo = () => setTimeout(load, 300);
   if (document.readyState === 'complete') startVideo(); else window.addEventListener('load', startVideo, { once: true });
-  window.addEventListener('message', (e) => {
-    if (!/youtube/.test(e.origin)) return;
-    try {
-      const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-      // Vídeo que no se puede insertar (errores 101/150) o no disponible: pasamos al de reserva.
-      if (d.event === 'onError' && iframe.dataset.fallback && iframe.src !== iframe.dataset.fallback) {
-        START = Number(iframe.dataset.fallbackStart || 0);
-        iframe.src = iframe.dataset.fallback; iframe.dataset.fallback = '';
-        return;
-      }
-      const st = d.event === 'onStateChange' ? d.info : d.info?.playerState;
-      if (st === 1) setTimeout(() => iframe.classList.add('on'), 400);
-      // Al repetirse, saltamos otra vez la entrada con letras.
-      const ct = d.info?.currentTime;
-      if (typeof ct === 'number' && ct < START - 1) iframe.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [START, true] }), '*');
-    } catch {}
-  });
+  // Si se gira el móvil o se cambia el tamaño de la ventana, se cambia de vídeo.
+  portrait.addEventListener('change', () => { if (video.getAttribute('src')) load(); });
   const btn = document.getElementById('sound')!;
-  const cmd = (func: string) => iframe.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
   document.getElementById('home-form')!.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = new FormData(e.target as HTMLFormElement);
@@ -328,8 +316,8 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
     location.href = `mailto:info@deonissafaris.com?subject=${encodeURIComponent('Solicitud de safari')}&body=${encodeURIComponent(body)}`;
   });
   const setSound = (on: boolean) => {
-    cmd(on ? 'unMute' : 'mute');
-    if (on) cmd('playVideo');
+    video.muted = !on;
+    if (on) video.play().catch(() => {});
     btn.setAttribute('aria-pressed', String(on));
     btn.querySelector('span')!.textContent = on ? 'Silenciar' : 'Activar sonido';
   };
