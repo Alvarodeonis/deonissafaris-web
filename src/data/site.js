@@ -9,8 +9,8 @@ export const contact = {
   bowPhone: '+34 647 686 891',
   email: 'info@deonissafaris.com',
   address: 'Calle Doctor Velázquez 10, Pozuelo de Alarcón (Madrid)',
-  // Número que recibe los presupuestos del simulador por WhatsApp.
-  whatsapp: '34647686891',
+  // WhatsApp de Arturo: botón flotante, simulador y «Pedir por WhatsApp».
+  whatsapp: '34629110612',
   offices: [
     { city: 'Madrid · Oficina central', phone: '+34 915 152 606', email: 'info@deonissafaris.com' },
     { city: 'Valencia', phone: '+34 630 020 770', email: 'tatay@deonissafaris.com' },

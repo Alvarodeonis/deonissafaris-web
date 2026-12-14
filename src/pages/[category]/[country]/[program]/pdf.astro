@@ -81,7 +81,7 @@ const web = (Astro.site?.href ?? '').replace(/\/$/, '') + u(`${p.category}/${p.c
   {d.blocks?.length > 0 && <ProgramDetails d={d} title={p.title} />}
   <LegalNote />
   <footer class="pdf-foot">
-    <b>Pedir presupuesto</b> · WhatsApp {contact.bowPhone} · {contact.email}<br />
+    <b>Pedir presupuesto</b> · WhatsApp {contact.mobile} · {contact.email}<br />
     {web}
   </footer>
 </body>
