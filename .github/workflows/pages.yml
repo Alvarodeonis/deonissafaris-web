@@ -24,8 +24,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Fotos de las últimas publicaciones de Instagram
-        run: node scripts/instagram-photos.mjs || true
       - run: npm run build
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io

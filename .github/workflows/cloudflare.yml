@@ -37,9 +37,6 @@ jobs:
       - if: env.HAS_TOKEN == 'true'
         run: npm ci
       - if: env.HAS_TOKEN == 'true'
-        name: Fotos de las últimas publicaciones de Instagram
-        run: node scripts/instagram-photos.mjs || true
-      - if: env.HAS_TOKEN == 'true'
         run: npm run build
         env:
           SITE_URL: https://www.deonissafaris.com
