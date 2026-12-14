@@ -1,0 +1,6 @@
+---
+import { speciesIcons, groupIcons, SPECIES_ICON_VIEWBOX } from '../data/species-icons.js';
+const { slug, group, class: cls } = Astro.props;
+const body = group ? groupIcons[group] : speciesIcons[slug];
+---
+{body && <svg class:list={['spic', cls]} viewBox={SPECIES_ICON_VIEWBOX} fill="currentColor" aria-hidden="true" set:html={body} />}

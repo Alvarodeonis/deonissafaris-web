@@ -1,5 +1,6 @@
 ---
 import ContinentIcon from '../components/ContinentIcon.astro';
+import SpeciesIcon from '../components/SpeciesIcon.astro';
 import Search from '../components/Search.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { groups, subgroups, speciesIn, speciesUrl, groupUrl } from '../data/species.js';
@@ -111,14 +112,14 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
           <div class="dropdown-menu mega">
             <div class="mcol">
               <a class="mh" href={u(groupUrl('big-five'))}>Big Five</a>
-              {speciesIn('big-five').map((s) => <a href={u(speciesUrl(s))}>{s.name}</a>)}
+              {speciesIn('big-five').map((s) => <a class="msp" href={u(speciesUrl(s))}><SpeciesIcon slug={s.slug} />{s.name}</a>)}
               <a class="mh" href={u(groupUrl('caza-menor'))}>Caza menor</a>
-              {speciesIn('caza-menor').map((s) => <a href={u(speciesUrl(s))}>{s.name}</a>)}
+              {speciesIn('caza-menor').map((s) => <a class="msp" href={u(speciesUrl(s))}><SpeciesIcon slug={s.slug} />{s.name}</a>)}
             </div>
             {mayorSubs.map((x) => (
               <div class="mcol">
                 <a class="mh" href={u(groupUrl('caza-mayor'))}>Caza mayor<small>{x}</small></a>
-                {speciesIn('caza-mayor', x).map((s) => <a href={u(speciesUrl(s))}>{s.name}</a>)}
+                {speciesIn('caza-mayor', x).map((s) => <a class="msp" href={u(speciesUrl(s))}><SpeciesIcon slug={s.slug} />{s.name}</a>)}
               </div>
             ))}
             <a class="mall" href={u('especies')}>Ver todas las especies →</a>
@@ -160,9 +161,12 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
       </div>
       <p class="mnav-h">Por especie</p>
       <div class="mnav-chips">
-        {groups.filter((g) => speciesIn(g.slug).length).map((g) => <a href={u(groupUrl(g))}>{g.name}</a>)}
-        <a href={u('especies')}>Todas las especies</a>
+        {groups.filter((g) => speciesIn(g.slug).length).map((g) => <a href={u(groupUrl(g))}><SpeciesIcon group={g.slug} />{g.name}</a>)}
       </div>
+      <div class="mnav-sp">
+        {groups.flatMap((g) => speciesIn(g.slug)).map((s) => <a href={u(speciesUrl(s))}><SpeciesIcon slug={s.slug} /><span>{s.name}</span></a>)}
+      </div>
+      <a class="mnav-all" href={u('especies')}>Ver todas las especies →</a>
       <nav class="mnav-links" aria-label="Principal">
         <a href={u('fotos')}>Fotos</a>
         <a href={u('videos')}>Películas</a>
