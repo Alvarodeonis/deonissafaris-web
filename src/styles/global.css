@@ -342,21 +342,3 @@ body:has(#ck:not([hidden])) .lang-hint { display: none; }
 @media (max-width: 560px) { .lang-hint { border-radius: 14px; flex-wrap: wrap; bottom: 90px; } }
 .f-langs { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 13px; }
 .f-langs a.on { color: var(--bone); }
-
-/* Últimas publicaciones de Instagram (encima del pie) */
-section.ig-feed { background: #1d1813; padding: 56px 0 48px; border-top: 1px solid rgba(255,255,255,.06); }
-.ig-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-.ig-head h2 { margin: 0; font: 500 clamp(26px, 3vw, 36px) var(--display); color: var(--bone); }
-.ig-user { font: 500 12px var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--stone); text-decoration: none; }
-.ig-user:hover { color: #d6249f; }
-.ig-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.ig-post { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 10px; background: #0f0d0a; }
-.ig-post img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ig-post .ig-blur { object-fit: cover; filter: blur(18px) brightness(.55); transform: scale(1.15); }
-.ig-post .ig-img { object-fit: contain; transition: transform .4s; }
-.ig-post:hover .ig-img { transform: scale(1.03); }
-.ig-mark { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; color: #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
-.ig-mark svg { width: 100%; height: 100%; fill: currentColor; }
-.ig-more { display: inline-block; margin-top: 22px; font: 500 11px var(--label); letter-spacing: .2em; text-transform: uppercase; padding: 11px 18px; border-radius: 99px; background: var(--bone); color: #090a09; text-decoration: none; }
-.ig-more:hover { background: #fff; }
-@media (max-width: 760px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ig-feed { padding: 40px 0 36px; } }

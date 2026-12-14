@@ -2,7 +2,6 @@
 import ContinentIcon from '../components/ContinentIcon.astro';
 import Search from '../components/Search.astro';
 import CookieConsent from '../components/CookieConsent.astro';
-import InstagramFeed from '../components/InstagramFeed.astro';
 import { groups, subgroups, speciesIn, speciesUrl, groupUrl } from '../data/species.js';
 import '../styles/global.css';
 import { categories, contact } from '../data/site.js';
@@ -187,8 +186,6 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
   </div>
 
   <main><slot /></main>
-
-  <InstagramFeed />
 
   <footer class="site-footer">
     <div class="f-hero">
