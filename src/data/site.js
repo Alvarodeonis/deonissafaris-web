@@ -14,7 +14,8 @@ export const contact = {
   // Caza con arco: WhatsApp de Álvaro (programas, simulador y botón flotante en las páginas de arco).
   bowWhatsapp: '34647686891',
   // Google Analytics 4 (ID de medición «G-…»). Vacío = sin Analytics y sin aviso de cookies.
-  analyticsId: (typeof process !== 'undefined' && process.env.GA_ID) || '',
+  // Solo en la web real (www.deonissafaris.com), no en la vista previa de GitHub. Cuenta: alvarodeonis@gmail.com.
+  analyticsId: typeof process === 'undefined' ? '' : (process.env.GA_ID || (/www\.deonissafaris\.com/.test(process.env.SITE_URL || '') ? 'G-1VWLTEPJ3Y' : '')),
   offices: [
     { city: 'Madrid · Oficina central', phone: '+34 915 152 606', email: 'info@deonissafaris.com' },
     { city: 'Valencia', phone: '+34 630 020 770', email: 'tatay@deonissafaris.com' },
