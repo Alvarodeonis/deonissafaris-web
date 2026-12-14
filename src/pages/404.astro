@@ -1,0 +1,25 @@
+---
+// Página para direcciones que no existen (Cloudflare la sirve con el código 404).
+import Layout from '../layouts/Layout.astro';
+import { u } from '../lib/url.js';
+---
+<Layout title="Página no encontrada" description="Esta página no existe o ha cambiado de dirección. Vea nuestros programas de caza con rifle y con arco en cinco continentes.">
+  <section class="nf">
+    <div class="wrap">
+      <h1>Página no encontrada</h1>
+      <p>Esta página no existe o ha cambiado de dirección.</p>
+      <p class="en" lang="en">Page not found.</p>
+      <div class="links">
+        <a class="btn" href={u()}>Ir al inicio</a>
+        <a class="btn outline" href={u('caza-con-arco')}>Caza con arco</a>
+        <a class="btn outline" href={u('contacto')}>Contacto</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .nf { padding-block: var(--page-top) 80px; text-align: center; }
+  h1 { font-size: clamp(40px, 4.4vw, 64px); margin: 14px 0 12px; }
+  p { color: var(--stone); margin: 0 0 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+</style>
