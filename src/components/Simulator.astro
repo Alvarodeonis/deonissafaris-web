@@ -6,7 +6,7 @@ import { contact } from '../data/site.js';
 import { travel } from '../data/travel.js';
 const { p } = Astro.props;
 const s = p.simulator;
-const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryName} · ${p.title}`, whatsapp: contact.whatsapp, email: contact.email };
+const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryName} · ${p.title}`, whatsapp: p.category === 'caza-con-arco' ? contact.bowWhatsapp : contact.whatsapp, email: contact.email };
 ---
 <section class="sim" id="simulador">
   <div class="wrap">

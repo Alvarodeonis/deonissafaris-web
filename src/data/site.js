@@ -11,6 +11,8 @@ export const contact = {
   address: 'Calle Doctor Velázquez 10, Pozuelo de Alarcón (Madrid)',
   // WhatsApp de Arturo: botón flotante, simulador y «Pedir por WhatsApp».
   whatsapp: '34629110612',
+  // Caza con arco: WhatsApp de Álvaro (programas, simulador y botón flotante en las páginas de arco).
+  bowWhatsapp: '34647686891',
   offices: [
     { city: 'Madrid · Oficina central', phone: '+34 915 152 606', email: 'info@deonissafaris.com' },
     { city: 'Valencia', phone: '+34 630 020 770', email: 'tatay@deonissafaris.com' },

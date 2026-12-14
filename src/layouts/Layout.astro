@@ -50,7 +50,8 @@ const links = [
 ];
 // Títulos revisados a mano (src/data/meta-title.json) mandan sobre los automáticos.
 const fullTitle = metaTitle[stripLang(Astro.url.pathname)] ?? (!title ? 'de Onís Safaris · Safaris de caza internacional' : `${title} · de Onís Safaris`.length <= 62 ? `${title} · de Onís Safaris` : title);
-const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hola, me gustaría información sobre un safari de caza.')}`;
+const isBow = /^\/(?:[a-z]{2}\/)?caza-con-arco(?:\/|$)/.test(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), ''));
+const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text=${encodeURIComponent('Hola, me gustaría información sobre un safari de caza.')}`;
 ---
 <!doctype html>
 <html lang={langInfo(L).hreflang}>

@@ -50,7 +50,7 @@ const videos = pool.filter((f, i) => pool.findIndex((o) => o.id === f.id) === i)
 const photos = [...new Set([p.hero, ...(galleries[p.slug] ?? p.gallery)])];
 const lodge = (lodging[p.slug] ?? []).map((f) => u(f));
 const related = [...programs.filter((o) => o !== p && o.country === p.country), ...programs.filter((o) => o !== p && o.country !== p.country && o.category === p.category)].slice(0, 3);
-const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, me gustaría recibir un presupuesto del programa «${p.title}» en ${p.countryName}.`)}`;
+const wa = `https://wa.me/${p.category === 'caza-con-arco' ? contact.bowWhatsapp : contact.whatsapp}?text=${encodeURIComponent(`Hola, me gustaría recibir un presupuesto del programa «${p.title}» en ${p.countryName}.`)}`;
 const facts = [
   ['Temporada', p.season],
   ['Duración', p.duration],
