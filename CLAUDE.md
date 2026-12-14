@@ -8,6 +8,10 @@ háblales en español, claro y breve, sin jerga técnica, y confirma siempre lo 
 
 - Cada `push` a la rama `main` publica la web sola en unos 5 minutos (GitHub Actions → GitHub Pages).
   Vista previa: https://alvarodeonis.github.io/deonissafaris-web/
+- Además, cada `push` a `main` publica la web en **Cloudflare Pages** (proyecto `deonissafaris`, flujo
+  `.github/workflows/cloudflare.yml`), compilada para el dominio real `https://www.deonissafaris.com`. Necesita los
+  secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en GitHub; sin ellos ese paso se salta.
+  Las redirecciones 301 de la web antigua (`src/data/redirects.json`) se convierten solas en `_redirects`.
 - Trabaja directamente en `main` (no hace falta pull request), con commits pequeños y un mensaje en español
   que diga qué ha cambiado. Antes de hacer push: `git pull --rebase origin main`, porque otra persona
   puede estar cambiando la web a la vez.
