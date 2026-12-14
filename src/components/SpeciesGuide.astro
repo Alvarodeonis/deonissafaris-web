@@ -1,0 +1,105 @@
+---
+// Guía larga y visual de una especie: datos clave, secciones con foto (sin recortar), paquetes, preguntas y botón de WhatsApp.
+import { u } from '../lib/url.js';
+import { contact } from '../data/site.js';
+const { data } = Astro.props;
+const md = (s) => s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, href) => `<a href="${u(href)}">${t}</a>`);
+const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, me interesa: ${data.heading}.`)}`;
+---
+<section class="guide">
+  <div class="wrap">
+    <header class="g-head">
+      <h2>{data.heading}</h2>
+      <p class="g-intro">{data.intro}</p>
+    </header>
+
+    <ul class="facts">
+      {data.facts.map(([big, small]) => <li><b>{big}</b><span>{small}</span></li>)}
+    </ul>
+
+    {data.sections.map((s, i) => (
+      <article class:list={['g-row', { flip: i % 2 }]}>
+        <figure><img src={u(encodeURI(s.img))} alt={s.alt} loading="lazy" /></figure>
+        <div class="g-text">
+          <span class="g-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.h}</h3>
+          {s.p.map((p) => <p set:html={md(p)} />)}
+          {s.cards && (
+            <div class="cards">
+              {s.cards.map(([name, price, text, href]) => (
+                <a class="card" href={u(href)}>
+                  <span class="c-name">{name}</span>
+                  <span class="c-price">{price}</span>
+                  <span class="c-text">{text}</span>
+                </a>
+              ))}
+            </div>
+          )}
+          {s.link && <a class="g-link" href={u(s.link[1])}>{s.link[0]} →</a>}
+        </div>
+      </article>
+    ))}
+
+    {data.faq?.length > 0 && (
+      <div class="faq">
+        <h2>Preguntas frecuentes</h2>
+        {data.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p set:html={md(f.a)} />
+          </details>
+        ))}
+      </div>
+    )}
+
+    <div class="g-cta">
+      <p>¿Quiere que le preparemos un presupuesto?</p>
+      <a class="btn" href={wa} target="_blank" rel="noopener">Pedir presupuesto por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guide { margin-top: 56px; padding: 56px 0 32px; border-top: 1px solid var(--line); }
+  .g-head { max-width: 860px; margin: 0 auto; text-align: center; }
+  .g-head h2 { font-size: clamp(32px, 3.2vw, 50px); margin: 0 0 16px; }
+  .g-intro { margin: 0; font: 500 clamp(19px, 1.6vw, 23px)/1.45 var(--display); color: var(--bone); }
+  .facts { list-style: none; padding: 0; margin: 40px 0 16px; display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
+  .facts li { padding: 22px 12px; text-align: center; }
+  .facts li + li { border-left: 1px solid var(--line); }
+  .facts b { display: block; font: 500 clamp(26px, 2.4vw, 38px)/1.1 var(--display); color: var(--red-hi); }
+  .facts span { display: block; margin-top: 6px; font: 500 11px var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--stone); }
+  .g-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(28px, 3.4vw, 52px); }
+  .g-row + .g-row { border-top: 1px solid var(--line); }
+  .g-row.flip figure { order: 2; }
+  figure { margin: 0; background: #0d0b09; }
+  figure img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; }
+  .g-num { display: block; font: 500 12px var(--label); letter-spacing: .24em; color: var(--red); margin-bottom: 8px; }
+  .g-text h3 { font: 500 clamp(26px, 2.2vw, 34px)/1.15 var(--display); margin: 0 0 14px; color: var(--bone); }
+  .g-text p { margin: 0 0 12px; font-size: 16px; line-height: 1.7; color: var(--stone); }
+  .g-text p :global(a), .faq p :global(a) { color: var(--red-hi); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .cards { display: grid; gap: 10px; margin-top: 18px; }
+  .card { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 16px; border: 1px solid var(--line); text-decoration: none; color: inherit; transition: border-color .2s; }
+  .card:hover { border-color: var(--red); }
+  .c-name { font: 500 20px/1.2 var(--display); color: var(--bone); }
+  .c-price { font: 500 20px/1.2 var(--display); color: var(--red-hi); white-space: nowrap; }
+  .c-text { grid-column: 1 / -1; font-size: 14px; line-height: 1.5; color: var(--stone); }
+  .g-link { display: inline-block; margin-top: 10px; font: 500 11px var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--red-hi); text-decoration: none; }
+  .faq { max-width: 860px; margin: 40px auto 0; }
+  .faq h2 { font-size: clamp(28px, 2.6vw, 40px); margin: 0 0 16px; text-align: center; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; position: relative; font: 500 19px/1.3 var(--display); color: var(--bone); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 4px; top: 14px; font: 400 22px var(--label); color: var(--red-hi); }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 0 0 16px; padding-right: 32px; font-size: 16px; line-height: 1.7; color: var(--stone); }
+  .g-cta { margin: 48px auto 0; text-align: center; }
+  .g-cta p { margin: 0 0 14px; font: 500 24px/1.3 var(--display); color: var(--bone); }
+  @media (max-width: 860px) {
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .facts li:nth-child(3) { border-left: 0; }
+    .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .g-row { grid-template-columns: 1fr; }
+    .g-row.flip figure { order: 0; }
+  }
+</style>
