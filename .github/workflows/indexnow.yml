@@ -1,0 +1,41 @@
+name: Avisar a Bing (IndexNow)
+
+# Después de publicar en Cloudflare, avisa a Bing, Yandex, Seznam y Naver de todas las páginas
+# del sitemap (Bing alimenta también a ChatGPT y Copilot). Se puede lanzar a mano.
+on:
+  workflow_run:
+    workflows: ["Publicar en Cloudflare"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 30
+          python3 - <<'PY'
+          import json, re, urllib.request, urllib.error
+          UA = {'User-Agent': 'Mozilla/5.0 (compatible; deonissafaris-indexnow/1.0)'}
+          site = 'https://www.deonissafaris.com'
+          key = 'bc9c2ce286c97059c15f90f8540f3d6d'
+          xml = urllib.request.urlopen(urllib.request.Request(f'{site}/sitemap.xml', headers=UA), timeout=60).read().decode()
+          urls = re.findall(r'<loc>(.*?)</loc>', xml) + [f'{site}/llms.txt']
+          print(len(urls), 'URLs en el sitemap')
+          ok = False
+          for api in ['https://api.indexnow.org/indexnow', 'https://www.bing.com/indexnow']:
+              for i in range(0, len(urls), 9000):
+                  body = json.dumps({'host': 'www.deonissafaris.com', 'key': key, 'keyLocation': f'{site}/{key}.txt', 'urlList': urls[i:i + 9000]}).encode()
+                  req = urllib.request.Request(api, data=body, headers={**UA, 'Content-Type': 'application/json; charset=utf-8'})
+                  try:
+                      r = urllib.request.urlopen(req, timeout=60)
+                      print(api, r.status); ok = True
+                  except urllib.error.HTTPError as e:
+                      print(api, e.code, e.read()[:300])
+              if ok:
+                  break
+          PY
