@@ -1,0 +1,103 @@
+---
+// Mapa interactivo (SVG generado al compilar, sin servicios externos) con un punto por programa.
+// Al pasar o tocar un punto se resalta su ficha, y al revés.
+import { geoMercator, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-50m.json';
+import { u } from '../lib/url.js';
+
+const { map, title = 'Dónde cazamos' } = Astro.props;
+const W = 720, H = 760;
+const [x0, y0, x1, y1] = map.bbox;
+const box = { type: 'MultiPoint', coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] };
+const proj = geoMercator().fitExtent([[0, 0], [W, H]], box);
+const path = geoPath(proj);
+const land = feature(world, world.objects.countries).features
+  .filter((f) => { const [[a, b], [c, d]] = geoPath().bounds(f); return c > x0 - 5 && a < x1 + 5 && d > y0 - 5 && b < y1 + 5; });
+const on = new Set(map.countries);
+// Nombre de los países resaltados, en su centro.
+const labels = land.filter((f) => on.has(f.properties.name)).map((f) => {
+  const [x, y] = path.centroid(f);
+  const es = { Namibia: 'Namibia', 'South Africa': 'Sudáfrica', Mozambique: 'Mozambique' }[f.properties.name] ?? f.properties.name;
+  const dy = { Namibia: 70 }[f.properties.name] ?? 0;
+  return { x, y: y + dy, name: es };
+});
+const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); return { ...p, i, x, y }; });
+---
+<div class="smap" data-smap>
+  <div class="smap-svg">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
+      <defs>
+        <radialGradient id="pinglow"><stop offset="0" stop-color="#d81e2a" stop-opacity=".55" /><stop offset="1" stop-color="#d81e2a" stop-opacity="0" /></radialGradient>
+      </defs>
+      <g>
+        {land.map((f) => <path d={path(f)} class:list={['c', { on: on.has(f.properties.name) }]} />)}
+      </g>
+      {labels.map((l) => <text x={l.x} y={l.y} class="lbl" text-anchor="middle">{l.name}</text>)}
+      {pins.map((p) => (
+        <a href={u(p.href)} class="pin" data-i={p.i} aria-label={`${p.name}, ${p.place}`}>
+          <circle cx={p.x} cy={p.y} r="26" fill="url(#pinglow)" class="glow" />
+          <circle cx={p.x} cy={p.y} r="9" class="dot" />
+          <text x={p.x + 14} y={p.y + 6} class="num">{p.i + 1}</text>
+        </a>
+      ))}
+    </svg>
+  </div>
+  <ol class="smap-list">
+    {pins.map((p) => (
+      <li>
+        <a href={u(p.href)} data-i={p.i}>
+          <span class="thumb"><img src={u(encodeURI(p.img))} alt={p.name} loading="lazy" /></span>
+          <span class="meta">
+            <span class="n">{p.i + 1}</span>
+            <b>{p.name}</b>
+            <small>{p.place} · {p.note}</small>
+          </span>
+          <span class="pr">{p.price}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-smap]').forEach((root) => {
+    const set = (i: string | null) => root.querySelectorAll<HTMLElement | SVGElement>('[data-i]').forEach((el) => el.classList.toggle('act', el.dataset.i === i));
+    root.querySelectorAll<HTMLElement | SVGElement>('[data-i]').forEach((el) => {
+      el.addEventListener('mouseenter', () => set(el.dataset.i ?? null));
+      el.addEventListener('focus', () => set(el.dataset.i ?? null));
+    });
+    root.addEventListener('mouseleave', () => set(null));
+  });
+</script>
+
+<style>
+  .smap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; }
+  .smap-svg svg { display: block; width: 100%; height: auto; }
+  .c { fill: rgba(242, 239, 232, .06); stroke: rgba(242, 239, 232, .16); stroke-width: .7; }
+  .c.on { fill: rgba(191, 18, 29, .16); stroke: rgba(216, 30, 42, .55); stroke-width: 1; }
+  .lbl { fill: rgba(242, 239, 232, .5); font: 500 13px var(--label); letter-spacing: .22em; text-transform: uppercase; pointer-events: none; }
+  .pin { cursor: pointer; }
+  .pin .dot { fill: #d81e2a; stroke: #f2efe8; stroke-width: 2; transition: r .2s; }
+  .pin .glow { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  .pin .num { fill: #f2efe8; font: 600 17px var(--label); pointer-events: none; paint-order: stroke; stroke: #0f0c0a; stroke-width: 3px; }
+  .pin.act .dot, .pin:hover .dot { r: 13; }
+  @keyframes pulse { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+  .smap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .smap-list a { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; padding: 8px 14px 8px 8px; border: 1px solid rgba(242, 239, 232, .12); color: #f2efe8; text-decoration: none; transition: border-color .2s, background .2s; }
+  .smap-list a.act, .smap-list a:hover { border-color: #d81e2a; background: rgba(191, 18, 29, .1); }
+  .thumb { width: 76px; height: 56px; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: baseline; }
+  .meta .n { grid-row: span 2; font: 600 12px var(--label); color: #d81e2a; }
+  .meta b { font: 500 19px/1.2 var(--display); }
+  .meta small { font-size: 13px; line-height: 1.35; color: rgba(242, 239, 232, .6); }
+  .pr { font: 500 18px var(--display); color: #e8545d; white-space: nowrap; }
+  @media (max-width: 860px) {
+    .smap { grid-template-columns: 1fr; }
+    .smap-svg { max-width: 520px; margin: 0 auto; width: 100%; }
+    .smap-list a { grid-template-columns: 64px 1fr; }
+    .thumb { width: 64px; height: 48px; }
+    .pr { grid-column: 2; font-size: 16px; }
+  }
+</style>

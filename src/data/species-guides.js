@@ -5,6 +5,40 @@ const M = 'media/images/';
 export const speciesGuides = {
   antilopes: {
     heading: 'Caza de antílopes en África',
+    // Mapa: dónde está cada programa (lon, lat aproximados de la zona de caza).
+    map: {
+      bbox: [9, -35.5, 42, -8],
+      countries: ['Namibia', 'South Africa', 'Mozambique'],
+      pins: [
+        { name: 'Paquete Windhoek', place: 'Windhoek, Namibia', price: '3.200 €', lon: 17.0, lat: -21.9, href: 'caza-en-africa/namibia/namibia-paquete-windhoek', img: 'img/namibia-kudu.jpg', note: 'Seis días 1×1, siete trofeos' },
+        { name: 'Paquete económico', place: 'Windhoek, Namibia', price: '1.800 €', lon: 18.3, lat: -22.6, href: 'caza-en-africa/namibia/namibia-paquete-economico', img: `${M}proyectos_52_captura de pantalla 2022-09-09 a las 16.21.49.png`, note: 'Cuatro días, órix y dos springbok' },
+        { name: 'Caza con arco', place: 'Windhoek, Namibia', price: '2.700 €', lon: 16.5, lat: -23.3, href: 'caza-con-arco/namibia/namibia-caza-con-arco-africa', img: `${M}proyectos_150_namibia.jpg`, note: 'Dos fincas solo para arco' },
+        { name: 'Extensión Kalahari', place: 'Kalahari, Namibia', price: '950 €', lon: 19.2, lat: -24.9, href: 'caza-en-africa/namibia/namibia-paquete-windhoek', img: `${M}proyectos_52_captura de pantalla 2022-09-09 a las 16.22.13.png`, note: 'Dos springbok y un blesbok' },
+        { name: 'Lodge de lujo en Limpopo', place: 'Limpopo, Sudáfrica', price: '3.500 €', lon: 30.9, lat: -24.2, href: 'caza-en-africa/sudafrica/sudafrica-limpopo-paquetes-en-lodge-de-lujo', img: `${M}proyectos_62_img_7715.jpg`, note: 'Unas 34 especies, junto al Kruger' },
+        { name: 'Coutada 10', place: 'Marromeu, Mozambique', price: 'US$ 15.250', lon: 35.9, lat: -18.4, href: 'caza-en-africa/mozambique/mozambique-bufalos-pack-7-y-10-dias', img: `${M}proyectos_43_dscf3056.jpg`, note: 'Búfalo con antílopes, delta del Zambeze' },
+      ],
+    },
+    // Tasas de abate de cada especie según el programa (las de Mozambique, en dólares).
+    prices: {
+      head: ['Especie', 'Namibia', 'Sudáfrica', 'Mozambique'],
+      rows: [
+        ['Kudu', '1.950 €', '3.900 €', '—'],
+        ['Órix', '500 €', '2.300 €', '—'],
+        ['Springbok', '350 €', '740 €', '—'],
+        ['Impala', '600 €', '450 €', 'US$ 850'],
+        ['Blesbok', '600 €', '500 €', '—'],
+        ['Hartebeest', '700 €', '—', 'US$ 2.700'],
+        ['Ñu azul', '1.000 €', '1.300 €', '—'],
+        ['Ñu negro', '1.200 €', '1.300 €', '—'],
+        ['Waterbuck', '1.800 €', '2.850 €', 'US$ 2.500'],
+        ['Eland', '2.200 €', '5.450 €', 'US$ 5.000'],
+        ['Nyala', '2.500 €', '2.700 €', 'US$ 4.500'],
+        ['Sable', '4.500 €', '5.700 €', 'US$ 7.600'],
+        ['Bushbuck', '—', '1.400 €', 'US$ 1.700'],
+      ],
+      note: 'Precio por animal abatido, además del paquete o de los días de caza.',
+    },
+    hero: `${M}proyectos_52_img00009-20110524-1100 - copia.jpg`,
     intro: 'Los antílopes son la caza más agradecida de África. Se cazan andando, a rececho, y en un mismo viaje se pueden juntar cinco o seis especies distintas. Los organizamos en Namibia, Sudáfrica y Mozambique, en cazaderos en los que hemos estado nosotros.',
     facts: [
       ['1.800 €', 'desde, con 5 trofeos'],
