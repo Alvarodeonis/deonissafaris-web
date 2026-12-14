@@ -8,7 +8,7 @@ import { LANGS, ACTIVE } from '../i18n/index.js';
 export function GET({ site }) {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const statics = Object.keys(pages)
-    .filter((f) => !f.includes('[') && !f.startsWith('./['))
+    .filter((f) => !f.includes('[') && !f.startsWith('./[') && f !== './404.astro')
     .map((f) => f.replace(/^\.\//, '').replace(/\.astro$/, '').replace(/(^|\/)index$/, ''));
   const urls = [
     ...statics.map((p) => [p, p === '' ? '1.0' : '0.5']),
