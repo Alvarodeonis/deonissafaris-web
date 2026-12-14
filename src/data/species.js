@@ -80,17 +80,13 @@ export const countriesOfSpecies = (s) => new Set(s.programs.map((p) => p.country
 // Foto de portada: la de un programa vigente cuyo título nombra la especie.
 export const speciesCover = (s) => s.cover ?? (s.programs.find((p) => isCurrent(p) && s.re.test(p.title)) ?? s.programs.find((p) => s.re.test(p.title)) ?? s.programs[0])?.hero;
 
-// Programas agrupados por país. Primero los países recomendados para la especie (en el orden
-// que indica Alvaro, con la etiqueta "Recomendado"); después, los que tienen más programas.
-export const byCountry = (list, recommended = []) => {
-  const m = new Map();
-  for (const p of list) {
-    if (!m.has(p.country)) m.set(p.country, { slug: p.country, name: p.countryName, category: p.category, programs: [] });
-    const c = m.get(p.country);
-    if (c.category === 'caza-con-arco' && p.category !== 'caza-con-arco') c.category = p.category;
-    c.programs.push(p);
-  }
-  const rank = (c) => { const i = recommended.indexOf(c.slug); return i < 0 ? recommended.length : i; };
-  for (const c of m.values()) c.rec = recommended.includes(c.slug);
-  return [...m.values()].sort((a, b) => rank(a) - rank(b) || b.programs.length - a.programs.length || a.name.localeCompare(b.name, 'es'));
+// Programas de una especie, uno a uno. Primero los de los países recomendados (en el orden
+// que indica Alvaro, con la etiqueta "Recomendado"); dentro de cada bloque, los vigentes antes
+// que los de temporadas anteriores, y los que nombran la especie en el título antes que el resto.
+export const speciesPrograms = (s) => {
+  const rec = s.recommended ?? [];
+  const rank = (p) => { const i = rec.indexOf(p.country); return i < 0 ? rec.length : i; };
+  return s.programs
+    .map((p, i) => ({ p, i, rec: rec.includes(p.country) }))
+    .sort((a, b) => rank(a.p) - rank(b.p) || isCurrent(b.p) - isCurrent(a.p) || s.re.test(b.p.title) - s.re.test(a.p.title) || a.i - b.i);
 };

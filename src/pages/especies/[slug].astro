@@ -1,9 +1,9 @@
 ---
 import { speciesPaths } from '../../lib/routes.js';
 import Layout from '../../layouts/Layout.astro';
-import CountryPrograms from '../../components/CountryPrograms.astro';
+import ProgramCard from '../../components/ProgramCard.astro';
 import SpeciesTiles from '../../components/SpeciesTiles.astro';
-import { groups, subgroups, activeSpecies, speciesIn, groupOf, groupUrl, speciesUrl, speciesCover, byCountry, countriesOfSpecies } from '../../data/species.js';
+import { groups, subgroups, activeSpecies, speciesIn, groupOf, groupUrl, speciesUrl, speciesCover, speciesPrograms, countriesOfSpecies } from '../../data/species.js';
 import { u } from '../../lib/url.js';
 import SeoText from '../../components/SeoText.astro';
 import seoEs from '../../data/seo-species.json';
@@ -38,7 +38,7 @@ const faqSchema = seo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: seo.faq.
 
   {sp && (
     <section class="sec">
-      <div class="wrap"><CountryPrograms list={byCountry(sp.programs, sp.recommended)} /></div>
+      <div class="wrap"><div class="grid-3">{speciesPrograms(sp).map((x) => <ProgramCard p={x.p} rec={x.rec} arco />)}</div></div>
     </section>
   )}
 
@@ -50,7 +50,7 @@ const faqSchema = seo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: seo.faq.
           <div class="wrap">
             <div class="divider"><span>{s.name}</span></div>
             <p class="intro">{s.intro} <a href={u(speciesUrl(s))}>Ver página de {s.name.toLowerCase()}</a></p>
-            <CountryPrograms list={byCountry(s.programs, s.recommended)} />
+            <div class="grid-3">{speciesPrograms(s).map((x) => <ProgramCard p={x.p} rec={x.rec} arco />)}</div>
           </div>
         </section>
       ))}
