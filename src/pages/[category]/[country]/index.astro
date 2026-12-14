@@ -13,9 +13,11 @@ const { cat, c } = Astro.props;
 const arco = cat.slug === 'caza-con-arco';
 const seo = seoTexts[`${cat.slug}/${c.slug}`];
 const faqSchema = seo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
+// Lista de programas del país en datos estructurados (Google y asistentes de IA).
+const itemList = { '@type': 'ItemList', name: `${cat.place ?? (arco ? 'Caza con arco en' : 'Caza en')} ${c.name}`, itemListElement: c.programs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: new URL(u(programUrl(p)).replace(/\/?$/, '/'), Astro.site).href })) };
 const place = cat.place ?? (arco ? 'Caza con arco en' : 'Caza en');
 ---
-<Layout title={`${place} ${c.name}`} description={`${place} ${c.name} con de Onís Safaris: ${c.programs.map((p) => p.title).join(', ')}. Precios, temporadas y presupuesto a medida.`} image={c.programs[0].hero} crumbs={[[cat.title, cat.slug], [c.name, `${cat.slug}/${c.slug}`]]} schema={faqSchema} canonicalPath={c.programs.length === 1 ? programUrl(c.programs[0]) : undefined}>
+<Layout title={`${place} ${c.name}`} description={`${place} ${c.name} con de Onís Safaris: ${c.programs.map((p) => p.title).join(', ')}. Precios, temporadas y presupuesto a medida.`} image={c.programs[0].hero} crumbs={[[cat.title, cat.slug], [c.name, `${cat.slug}/${c.slug}`]]} schema={[itemList, ...faqSchema]} canonicalPath={c.programs.length === 1 ? programUrl(c.programs[0]) : undefined}>
   <section class="head">
     <div class="wrap">
       <div class="crumbs"><a href={u()}>Inicio</a><span>/</span><a href={u(cat.slug)}>{cat.title}</a><span>/</span><span>{c.name}</span></div>

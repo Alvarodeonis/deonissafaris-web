@@ -74,7 +74,7 @@ export const translateHtml = (html, dict, lang) => {
   return html.split(/(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>)/i).map((part, i) => {
     if (i % 2) {
       if (!/application\/ld\+json/.test(part)) return part;
-      return part.replace(/("(?:name|description|text)":)"((?:[^"\\]|\\.)*)"/g, (m, k, v) => {
+      return part.replace(/("(?:name|description|text|jobTitle)":)"((?:[^"\\]|\\.)*)"/g, (m, k, v) => {
         let s; try { s = JSON.parse(`"${v}"`); } catch { return m; }
         const t = tr(s); return t ? k + JSON.stringify(t).replace(/</g, '\\u003c') : m;
       });

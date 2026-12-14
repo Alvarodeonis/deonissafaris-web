@@ -14,9 +14,10 @@ const total = list.reduce((n, c) => n + c.programs.length, 0);
 // Portada de cada país: el primer programa con foto propia.
 const seo = seoTexts[cat.slug];
 const faqSchema = seo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
+const itemList = { '@type': 'ItemList', name: cat.title, itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: new URL(u(c.programs.length === 1 ? programUrl(c.programs[0]) : `${cat.slug}/${c.slug}`).replace(/\/?$/, '/'), Astro.site).href })) };
 const cover = (c) => c.programs.find((p) => p.gallery?.length)?.hero ?? c.programs[0].hero;
 ---
-<Layout title={cat.title} description={`${cat.title} con de Onís Safaris: ${cat.tagline} Programas en ${list.map((c) => c.name).join(', ')}.`} image={cover(list[0])} crumbs={[[cat.title, cat.slug]]} schema={faqSchema}>
+<Layout title={cat.title} description={`${cat.title} con de Onís Safaris: ${cat.tagline} Programas en ${list.map((c) => c.name).join(', ')}.`} image={cover(list[0])} crumbs={[[cat.title, cat.slug]]} schema={[itemList, ...faqSchema]}>
   <section class="head">
     <div class="wrap">
       <div class="crumbs"><a href={u()}>Inicio</a><span>/</span><span>{cat.title}</span></div>

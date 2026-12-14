@@ -63,6 +63,7 @@ const unit = cat.unit ?? 'cazador';
 const trip = {
   '@type': 'TouristTrip', name: `${p.title} · ${p.countryName}`, description: p.summary, image: photos.slice(0, 6).map((x) => new URL(x, Astro.site).href),
   touristType: p.category === 'caza-con-arco' ? 'Cazadores con arco' : p.category === 'pesca' ? 'Pescadores' : p.category === 'safaris-fotograficos' ? 'Viajeros' : 'Cazadores',
+  url: new URL(u(programUrl(p)).replace(/\/?$/, '/'), Astro.site).href,
   provider: { '@id': new URL(u().replace(/\/?$/, '/'), Astro.site).href + '#org' },
   itinerary: { '@type': 'Place', name: p.area ? `${p.area}, ${p.countryName}` : p.countryName },
   ...(from && cur ? { offers: { '@type': 'Offer', price: from.amount, priceCurrency: ['USD', 'GBP'].includes(from.currency) ? from.currency : 'EUR', availability: 'https://schema.org/InStock', url: new URL(u(programUrl(p)).replace(/\/?$/, '/'), Astro.site).href } } : {}),

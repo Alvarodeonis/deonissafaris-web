@@ -4,7 +4,7 @@ import Search from '../components/Search.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { groups, subgroups, speciesIn, speciesUrl, groupUrl } from '../data/species.js';
 import '../styles/global.css';
-import { categories, contact } from '../data/site.js';
+import { categories, contact, team } from '../data/site.js';
 import { u } from '../lib/url.js';
 import { LANGS, ACTIVE, lang, langInfo, stripLang, pathIn, t } from '../i18n/index.js';
 import { countries as countriesOf } from '../data/programs.js';
@@ -38,7 +38,25 @@ const org = {
   telephone: contact.phone, email: contact.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Calle Doctor Velázquez 10', addressLocality: 'Pozuelo de Alarcón', addressRegion: 'Madrid', addressCountry: 'ES' },
   sameAs: Object.values(contact.social),
+  // Datos para que Google y los asistentes de IA entiendan quién es la empresa (todo real, sin reseñas inventadas).
+  alternateName: ['De Onís Safaris', 'Deonis Safaris', 'deonissafaris'],
+  description: 'Safaris de caza internacional a medida en cinco continentes. Más de 30 años organizando cacerías en destinos que conocemos en persona.',
+  slogan: 'Born wild · Free forever',
+  areaServed: 'Worldwide',
+  knowsLanguage: ['es', 'en', 'fr', 'it'],
+  knowsAbout: [...categories.filter((c) => ['caza-en-africa', 'caza-en-america', 'caza-en-asia', 'caza-en-europa', 'caza-en-oceania', 'caza-con-arco'].includes(c.slug)).map((c) => c.title), 'Big Five', 'CITES'].map((name) => ({ '@type': 'Thing', name })),
+  founder: { '@type': 'Person', name: 'Arturo de Onís', jobTitle: team[0].role },
+  employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role, ...(m.email ? { email: m.email } : {}) })),
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'customer service', telephone: contact.phone, email: contact.email, availableLanguage: ['es', 'en', 'it'] },
+    { '@type': 'ContactPoint', contactType: 'sales', telephone: contact.mobile, availableLanguage: ['es', 'en', 'it'], url: `https://wa.me/${contact.whatsapp}` },
+    { '@type': 'ContactPoint', contactType: 'sales', name: 'Caza con arco', telephone: contact.bowPhone, availableLanguage: ['es', 'en'] },
+  ],
+  department: contact.offices.slice(1).map((o) => ({ '@type': 'TravelAgency', name: `de Onís Safaris ${o.city}`, telephone: o.phone, email: o.email, address: { '@type': 'PostalAddress', addressRegion: o.city, addressCountry: 'ES' } })),
 };
+// La ficha completa de la empresa solo en portada, Sobre nosotros y Contacto; en el resto, la versión corta con el mismo @id.
+const fullOrg = ['', 'sobre-nosotros', 'contacto'].includes(relPath);
+if (!fullOrg) for (const k of ['founder', 'employee', 'contactPoint', 'department', 'knowsAbout', 'knowsLanguage', 'slogan']) delete org[k];
 const ld = [org, { '@type': 'WebSite', '@id': home + '#web', name: 'de Onís Safaris', url: home, inLanguage: langInfo(L).hreflang, publisher: { '@id': org['@id'] } }];
 if (crumbs.length) ld.push({ '@type': 'BreadcrumbList', itemListElement: [['Inicio', ''], ...crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(u(path).replace(/\/?$/, '/'), site).href })) });
 ld.push(...schema);
@@ -70,6 +88,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="de Onís Safaris" />
   <meta property="og:locale" content={langInfo(L).og} />
+  {alternates.filter((a) => a.code !== L).map((a) => <meta property="og:locale:alternate" content={a.og} />)}
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
   <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
   <meta property="og:url" content={canonical} />
