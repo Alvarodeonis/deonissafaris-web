@@ -18,11 +18,17 @@ const localMedia = () => ({
       let n = 0;
       for (const f of walk(out)) {
         const src = readFileSync(f, 'utf8');
-        const res = src.replace(/https:\/\/www\.deonissafaris\.com\/((?:media|assets)\/[^"'\s<>\\]+)/g, (m, rel) => {
+        // En la página, las fotos van con ruta relativa al dominio (/media/…): así se ven igual en
+        // cualquier dirección (vista previa, *.pages.dev, dominio real). Las etiquetas para redes y
+        // Google (meta, JSON-LD, sitemap) necesitan la dirección completa.
+        const fix = (text, abs) => text.replace(/https:\/\/www\.deonissafaris\.com\/((?:media|assets)\/[^"'\s<>\\]+)/g, (m, rel) => {
           let file; try { file = join(out, decodeURIComponent(rel.replace(/&amp;/g, '&'))); } catch { return m; }
           if (!existsSync(file)) return m;
-          n++; return `${site}${base}${rel}`;
+          n++; return abs ? `${site}${base}${rel}` : `${base}${rel}`;
         });
+        const res = f.endsWith('.html')
+          ? src.split(/(<meta\b[^>]*>|<script type="application\/ld\+json"[\s\S]*?<\/script>)/).map((part, i) => fix(part, i % 2 === 1)).join('')
+          : fix(src, f.endsWith('.xml'));
         if (res !== src) writeFileSync(f, res);
       }
       console.log(`[local-media] ${n} enlaces apuntan a la copia propia`);
