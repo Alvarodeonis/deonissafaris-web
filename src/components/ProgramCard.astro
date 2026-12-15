@@ -13,7 +13,7 @@ const cur = isCurrent(p);
   {isRec ? <span class="rec-badge">★ Recomendado</span> : p.tag && <span class="tag">{p.tag}</span>}
   <div class="info">
     <div class="eyebrow">{p.countryName}{cur && year ? ` · Tarifas ${year}` : ''}</div>
-    <h3>{p.title}{arco && p.category === 'caza-con-arco' && <em> · con arco</em>}</h3>
+    <h3>{p.title}{arco && p.category === 'caza-con-arco' && !/arco/i.test(p.title) && <em> · con arco</em>}</h3>
     <div class="meta">{[p.duration, p.season].filter(Boolean).join(' · ') || 'Temporada y precios a consultar'}</div>
     {from ? <div class="price">Desde <b>{money(from.amount, from.currency)}</b></div> : <div class="price">{cur ? 'Precio a consultar' : 'Consultar disponibilidad y precio'}</div>}
   </div>

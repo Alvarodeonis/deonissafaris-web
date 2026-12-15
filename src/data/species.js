@@ -24,8 +24,10 @@ export const species = [
 
   // Caza mayor · África
   { slug: 'antilopes', cover: 'https://www.deonissafaris.com/media/images/proyectos_52_img-20160623-wa0012.jpg', group: 'caza-mayor', sub: 'África', name: 'Antílopes', re: /antílope|antilope|plains game|sable|roan|kudu|órix|orix|oryx|gemsbok|impala|springb|nyala|eland|ñu\b|hartebeest|blesb|waterbuck|duiker|dik.?dik|steenb|klipspring|sitatunga/i,
-    add: ['namibia-paquete-windhoek', 'namibia-programa-general-windhoek', 'sudafrica-limpopo-paquetes-en-lodge-de-lujo', 'sudafrica-arco-lodge-de-lujo', 'sudafrica-limpopo-programa-general'],
+    add: ['namibia-paquete-windhoek', 'namibia-caza-con-arco-africa', 'namibia-programa-general-windhoek', 'sudafrica-limpopo-paquetes-en-lodge-de-lujo', 'sudafrica-arco-lodge-de-lujo', 'sudafrica-limpopo-programa-general'],
     skip: ['argentina-chanchos-y-antilopes', 'argentina-programa-general', 'nueva-zelanda-programa-general', 'nueva-zelanda-arco-ciervos'],
+    // Alvaro (2026-12-15): solo estos programas llevan "Recomendado", en este orden.
+    recommendedPrograms: ['namibia-paquete-economico', 'namibia-paquete-windhoek', 'sudafrica-limpopo-paquetes-en-lodge-de-lujo', 'namibia-caza-con-arco-africa', 'sudafrica-arco-lodge-de-lujo'],
     recommended: ['namibia'], intro: 'Kudu, órix, sable, roan, impala, springbok y los cuatro pequeños (dik-dik de Damara, steenbok, duiker y klipspringer) en Namibia, Sudáfrica, Mozambique, Tanzania, Zambia y Zimbabwe.' },
   { slug: 'facochero', group: 'caza-mayor', sub: 'África', name: 'Facochero', re: /facochero|facóquero|facoquero/i, intro: 'Facocheros en Mauritania y Sudáfrica, con paquetes de varios animales por cazador.' },
   { slug: 'felinos', group: 'caza-mayor', sub: 'África', name: 'Guepardo y otros felinos', re: /guepardo|puma|lince|gato montés/i, recommended: ['namibia'], intro: 'Guepardo en Namibia, y puma, lince y gato montés en British Columbia (Canadá).' },
@@ -84,9 +86,12 @@ export const speciesCover = (s) => s.cover ?? (s.programs.find((p) => isCurrent(
 // que indica Alvaro, con la etiqueta "Recomendado"); dentro de cada bloque, los vigentes antes
 // que los de temporadas anteriores, y los que nombran la especie en el título antes que el resto.
 export const speciesPrograms = (s) => {
-  const rec = s.recommended ?? [];
-  const rank = (p) => { const i = rec.indexOf(p.country); return i < 0 ? rec.length : i; };
+  // `recommendedPrograms` (programas concretos) manda sobre `recommended` (países).
+  const byProg = s.recommendedPrograms;
+  const rec = byProg ?? s.recommended ?? [];
+  const key = (p) => (byProg ? p.slug : p.country);
+  const rank = (p) => { const i = rec.indexOf(key(p)); return i < 0 ? rec.length : i; };
   return s.programs
-    .map((p, i) => ({ p, i, rec: rec.includes(p.country) }))
+    .map((p, i) => ({ p, i, rec: rec.includes(key(p)) }))
     .sort((a, b) => rank(a.p) - rank(b.p) || isCurrent(b.p) - isCurrent(a.p) || s.re.test(b.p.title) - s.re.test(a.p.title) || a.i - b.i);
 };
