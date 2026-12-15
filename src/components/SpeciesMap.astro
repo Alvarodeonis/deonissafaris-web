@@ -1,16 +1,21 @@
 ---
 // Mapa interactivo (SVG generado al compilar, sin servicios externos) con un punto por programa.
 // Al pasar o tocar un punto se resalta su ficha, y al revés.
-import { geoMercator, geoPath } from 'd3-geo';
+import { geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-50m.json';
 import { u } from '../lib/url.js';
 
 const { map, title = 'Dónde cazamos' } = Astro.props;
-const W = 720, H = 760;
 const [x0, y0, x1, y1] = map.bbox;
-const box = { type: 'MultiPoint', coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] };
-const proj = geoMercator().fitExtent([[0, 0], [W, H]], box);
+// Regiones grandes (varios continentes): proyección del mundo; si no, Mercator. El alto se ajusta a la zona.
+const wide = x1 - x0 > 80;
+const W = wide ? 1100 : 720;
+const box = { type: 'MultiPoint', coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [(x0 + x1) / 2, y0], [(x0 + x1) / 2, y1]] };
+const proj = (wide ? geoNaturalEarth1() : geoMercator()).fitWidth(W, box);
+const [[, by0], [, by1]] = geoPath(proj).bounds(box);
+const H = Math.round(Math.min(Math.max(by1 - by0, 320), 900));
+proj.fitExtent([[0, 0], [W, H]], box);
 const path = geoPath(proj);
 const land = feature(world, world.objects.countries).features
   .filter((f) => { const [[a, b], [c, d]] = geoPath().bounds(f); return c > x0 - 5 && a < x1 + 5 && d > y0 - 5 && b < y1 + 5; });
@@ -18,13 +23,13 @@ const on = new Set(map.countries);
 // Nombre de los países resaltados, en su centro.
 const labels = land.filter((f) => on.has(f.properties.name)).map((f) => {
   const [x, y] = path.centroid(f);
-  const es = { Namibia: 'Namibia', 'South Africa': 'Sudáfrica', Mozambique: 'Mozambique' }[f.properties.name] ?? f.properties.name;
-  const dy = { Namibia: 70 }[f.properties.name] ?? 0;
+  const es = map.names?.[f.properties.name] ?? { Namibia: 'Namibia', 'South Africa': 'Sudáfrica', Mozambique: 'Mozambique' }[f.properties.name] ?? f.properties.name;
+  const dy = { Namibia: 70 }[f.properties.name] ?? 30;
   return { x, y: y + dy, name: es };
 });
 const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); return { ...p, i, x, y }; });
 ---
-<div class="smap" data-smap>
+<div class:list={['smap', { wide }]} data-smap>
   <div class="smap-svg">
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
       <defs>
@@ -47,7 +52,7 @@ const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); retur
     {pins.map((p) => (
       <li>
         <a href={u(p.href)} data-i={p.i}>
-          <span class="thumb"><img src={u(encodeURI(p.img))} alt={p.name} loading="lazy" /></span>
+          <span class="thumb"><img src={/^(https?:|\/)/.test(p.img) ? p.img : u(encodeURI(p.img))} alt={p.name} loading="lazy" /></span>
           <span class="meta">
             <span class="n">{p.i + 1}</span>
             <b>{p.name}</b>
@@ -73,6 +78,9 @@ const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); retur
 
 <style>
   .smap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; }
+  .smap.wide { grid-template-columns: 1fr; }
+  .smap.wide .smap-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .smap.wide .smap-svg { max-width: 1100px; margin: 0 auto; width: 100%; }
   .smap-svg svg { display: block; width: 100%; height: auto; }
   .c { fill: rgba(242, 239, 232, .06); stroke: rgba(242, 239, 232, .16); stroke-width: .7; }
   .c.on { fill: rgba(191, 18, 29, .16); stroke: rgba(216, 30, 42, .55); stroke-width: 1; }

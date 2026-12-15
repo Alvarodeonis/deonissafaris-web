@@ -8,6 +8,7 @@ import { u } from '../../lib/url.js';
 import SeoText from '../../components/SeoText.astro';
 import SpeciesGuide from '../../components/SpeciesGuide.astro';
 import { speciesGuides } from '../../data/species-guides.js';
+import { autoGuide } from '../../lib/species-guide.js';
 import seoEs from '../../data/seo-species.json';
 import seoEn from '../../data/seo-species.en.json';
 import { lang } from '../../i18n/index.js';
@@ -22,8 +23,8 @@ const title = sp ? `Caza de ${sp.name.toLowerCase()}` : g.title;
 const lead = sp ? sp.intro : g.lead;
 const subs = subgroups[g.slug];
 const seo = (['en', 'sw'].includes(lang()) ? seoEn : seoEs)[sp ? sp.slug : g.slug];
-// Guía larga (de momento solo en español; los demás idiomas siguen con el texto corto hasta traducirla).
-const guide = lang() === 'es' ? speciesGuides[sp ? sp.slug : g.slug] : undefined;
+// Antílopes tiene una guía escrita a mano en español; el resto (y los demás idiomas), la automática.
+const guide = sp ? ((lang() === 'es' && speciesGuides[sp.slug]) || autoGuide(sp, seo)) : undefined;
 const faqSrc = guide ?? seo;
 const faqSchema = faqSrc?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: faqSrc.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
 ---
