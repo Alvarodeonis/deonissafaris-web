@@ -167,4 +167,111 @@ export const handGuides = {
       { q: '¿Hace falta estar en forma para el puma?', a: 'Sí. En British Columbia se anda mucho en la nieve detrás de los perros.' },
     ],
   },
+  ibex: {
+    heading: 'Caza del íbex',
+    intro: 'El íbex es la caza de montaña por excelencia: días de rececho a pie o a caballo, muchas horas de prismáticos y un disparo largo al final. Lo organizamos en Kazajistán y Turquía, que son los destinos que más recomendamos, y también en Tayikistán, Kirguizia, Mongolia, Irán y Austria.',
+    sections: [
+      S('Kazajistán, el íbice siberiano', [
+        'Se caza en Dzungarian Alatau, Narynkol y Kegen, a pie, a caballo y desde campamentos volantes. Se duerme en yurtas, caravanas o tiendas, y hace falta un saco de dormir caliente. La temporada va del 1 de agosto al 15 de noviembre.',
+        'El programa son nueve días, siete de caza, por 3.600 € desde Almaty. El trofeo se paga por longitud: 3.500 € hasta 110 cm, 5.000 € entre 125 y 130 cm y 7.500 € a partir de 135 cm.',
+      ], ['Ver el íbice en Kazajistán', 'caza-en-asia/kazakhstan/kazakhstan-ibex-zonas-premium']),
+      S('Turquía, el íbex bezoar', [
+        'En el sur y el este de Turquía se caza a rececho, con una expectativa muy alta de abatir un trofeo de 100 a 110 cm. La mejor época es noviembre y diciembre.',
+        'En la última tarifa publicada, el programa de cinco días costaba 4.000 € y el íbex, 15.000 €. Un consejo práctico: en la escala de Estambul retiran las ópticas que van en la mochila, así que deben viajar en el maletín del rifle.',
+      ], ['Ver el íbex bezoar', 'caza-en-asia/turquia/turquia-ibex-bezoar']),
+      S('Tayikistán y Kirguizia', [
+        'En Tayikistán se caza en las montañas de Girgatol, a 250 km de Dusambé, entre 2.000 y 2.500 metros. Hay trofeos de un metro a 135 cm, y en la misma zona se puede cazar jabalí y lobo.',
+        'En Kirguizia se sube a 3.500 y 3.700 metros, con caballos hasta donde se puede llegar. La mejor época va de septiembre a diciembre.',
+      ], ['Ver el íbex en Tayikistán', 'caza-en-asia/tayikistan/tayikistan-ibex']),
+      S('Mongolia, Irán y los Alpes', [
+        'En Mongolia se caza el íbex del Altái o el del Gobi desde campamentos de yurtas, y se puede juntar con gacela de cola negra. En Irán organizamos íbex, carneros y uriales, y en la Baja Austria, el íbex alpino.',
+      ], ['Ver el íbex en Mongolia', 'caza-en-asia/mongolia/mongolia-ibex']),
+    ],
+    faq: [
+      { q: '¿Cuánto cuesta cazar un íbex?', a: 'En Kazajistán, 3.600 € el programa más la tasa del trofeo, desde 3.500 € hasta 110 cm. Es el destino con mejor relación entre precio y trofeo.' },
+      { q: '¿Hace falta buena forma física?', a: 'Sí. Es caza de alta montaña, y en Kirguizia se pasa de los 3.500 metros.' },
+      { q: '¿Se puede combinar con otras especies?', a: 'En Tayikistán, con jabalí y lobo. En Mongolia, con gacela de cola negra.' },
+      { q: '¿Puedo ir con acompañante?', a: 'Sí. En Kazajistán el acompañante paga 2.700 €, más 200 € de documentación.' },
+    ],
+  },
+
+  rebeco: {
+    heading: 'Caza del rebeco',
+    intro: 'El rebeco se caza a rececho en casi todas las montañas de Europa, y cada cordillera tiene el suyo: alpino, carpático, balcánico, pirenaico y cantábrico. Lo organizamos en Rumanía, Macedonia, Eslovenia, Croacia, Bulgaria, Italia, Austria, Francia y España, y también en Nueva Zelanda.',
+    sections: [
+      S('Rumanía, el rebeco carpático', [
+        'Es el rebeco más grande del mundo en cuerpo y en trofeo. Se caza entre 1.500 y 2.400 metros, en los Cárpatos de Hunedoara, Vrancea, Argeș, Vâlcea, Brașov y Sibiu.',
+        'El programa son tres días de caza por 1.700 €, con pensión completa. El trofeo se paga por puntos CIC: 1.300 € hasta 90 puntos. La temporada va del 1 de septiembre al 15 de diciembre, y lo mejor es de septiembre a noviembre.',
+      ], ['Ver el rebeco carpático', 'caza-en-europa/rumania/rumania-rebeco-carpatico']),
+      S('Eslovenia, el rebeco alpino', [
+        'En los Alpes eslovenos se caza con guía 1×1 y 4×4, y los trofeos rondan los 90 a 100 puntos CIC. Tres días de caza y cuatro noches de hotel cuestan 1.790 €.',
+        'La tasa del trofeo va de 1.400 € hasta 85 puntos a 3.900 € entre 105 y 110. Los mejores meses son agosto y noviembre.',
+      ], ['Ver el rebeco alpino', 'caza-en-europa/eslovenia/eslovenia-rebeco-alpino']),
+      S('Macedonia, Croacia y Bulgaria', [
+        'En Macedonia, el rebeco balcánico se caza en el coto alpino de Karadzitza, a 50 km de Skopie, y en la última tarifa el paquete con un rebeco sin límite de puntos costaba 4.190 €.',
+        'En Croacia se caza en el Parque Regional de Biokovo, con alojamiento en la costa de Makarska, y también en enero, cuando el resto de zonas ya ha cerrado. En Bulgaria, en los Ródopes, entre 1.500 y 2.000 metros.',
+      ], ['Ver el rebeco en Macedonia', 'caza-en-europa/macedonia/macedonia-caza-de-rebecos']),
+      S('Italia, España y Nueva Zelanda', [
+        'En los Alpes italianos cazamos en Moncenisio, cerca de Turín. En España, el rebeco pirenaico en Benasque y el Pirineo catalán, de mayo al 15 de junio, y el cantábrico en la cordillera Cantábrica.',
+        'En la Isla Sur de Nueva Zelanda el rebeco se caza en alta montaña, normalmente con helicóptero, y el mejor mes es mayo.',
+      ]),
+    ],
+    faq: [
+      { q: '¿Cuánto cuesta cazar un rebeco?', a: 'En Rumanía, 1.700 € los tres días de caza más el trofeo, desde 1.300 €. En Eslovenia, 1.790 € más el trofeo, desde 1.400 €.' },
+      { q: '¿Cuándo es la mejor época?', a: 'En casi toda Europa, de septiembre a noviembre. El pirenaico, en mayo y junio.' },
+      { q: '¿Cuántos días hacen falta?', a: 'Dos o tres días de caza.' },
+      { q: '¿Qué pasa si el rebeco queda herido?', a: 'Depende del país. En Rumanía, un rebeco herido y no cobrado cuesta 1.300 €, y en Eslovenia, 1.100 €.' },
+    ],
+  },
+
+  'macho-montes': {
+    heading: 'Caza del macho montés',
+    intro: 'El macho montés de Gredos es uno de los grandes trofeos de montaña de Europa, y lo tenemos en casa. Lo cazamos en una finca privada de la Sierra de Gredos, a rifle y con arco, con guía, caballerías y los mejores guardas.',
+    sections: [
+      S('Gredos, en finca privada', [
+        'El programa incluye la recogida en el aeropuerto, el guía de caza y las caballerías. Son dos o tres días, y la temporada va de septiembre a marzo. Se duerme en una casa rural cerca de la finca, que paga el cazador directamente.',
+        'Los días de caza cuestan 1.000 €. El macho hasta 79 cm, 6.900 €, y el de más de 79 cm, 9.400 €. Al reservar se deja un depósito de 3.250 €.',
+      ], ['Ver el macho montés en Gredos', 'caza-en-europa/espana/espana-macho-montes-gredos-finca-privada']),
+      S('Con arco', [
+        'Es uno de los grandes retos del arco en España, en la misma finca y con las mismas condiciones. En la última tarifa publicada, el macho de más de 79 cm costaba 8.900 € con arco.',
+      ], ['Ver el macho montés con arco', 'caza-con-arco/espana/espana-arco-macho-montes']),
+      S('Otras piezas en la finca', [
+        'Una vez cazado el macho, se puede añadir una hembra por 500 €, un ciervo por 1.900 € o un jabalí por 900 €.',
+        'Si el macho queda herido y no se cobra, se paga el importe completo del animal contratado. Los cazadores extranjeros pagan además la licencia, 100 €, y pueden alquilar rifle y munición por 120 €.',
+      ]),
+    ],
+    faq: [
+      { q: '¿Cuánto cuesta cazar un macho montés?', a: 'Desde 7.900 €: 1.000 € de los días de caza y 6.900 € del macho hasta 79 cm.' },
+      { q: '¿Dónde se caza?', a: 'En una finca privada de la Sierra de Gredos.' },
+      { q: '¿Cuánto dura?', a: 'Dos o tres días.' },
+      { q: '¿Cuál es la temporada?', a: 'De septiembre a marzo.' },
+    ],
+  },
+
+  'cabras-y-carneros': {
+    heading: 'Cabras y carneros de montaña',
+    intro: 'Aquí están los trofeos de montaña que no son íbex ni rebeco: el Marco Polo del Pamir, el tur del Cáucaso, el tahr de Nueva Zelanda, el carnero de Dall del Yukón, los uriales de Irán y, en España, el boc balear de Mallorca.',
+    sections: [
+      S('Marco Polo en Tayikistán y Kirguizia', [
+        'En el Pamir de Tayikistán, a seis horas de Jorog, la zona lleva un 100 % de éxito en los últimos 12 años, con trofeos medios de 55 a 56 pulgadas. Se caza por encima de 4.000 metros, con disparos de 300 a 400 metros.',
+        'En la última tarifa, la caza costaba 20.000 € y el Marco Polo de unas 55 pulgadas, 18.000 €. En Kirguizia, en el Tian Shan, se caza a caballo entre 3.000 y 3.500 metros.',
+      ], ['Ver el Marco Polo en Tayikistán', 'caza-en-asia/tayikistan/tayikistan-marco-polo']),
+      S('Tur del Cáucaso', [
+        'Se caza a pie o a caballo en Azerbaiyán, Osetia del Norte y Rusia, en grupos de uno a cuatro cazadores. Las tarifas fueron de 3.400 € a 4.000 € por cazador, según el tamaño del grupo, y el primer tur, 3.600 €.',
+      ], ['Ver el tur del Cáucaso', 'caza-en-asia/azerbaiyan/azerbaiyan-caucaso-tur']),
+      S('Tahr en Nueva Zelanda', [
+        'El tahr del Himalaya se caza en la alta montaña de los Alpes neozelandeses, dentro del programa general de la Isla Sur. Cuesta US$ 6.000, y el helicóptero para llegar a él, de US$ 2.000 a US$ 2.500 por animal.',
+      ], ['Ver el programa de Nueva Zelanda', 'caza-en-oceania/nueva-zelanda/nueva-zelanda-programa-general']),
+      S('Dall, uriales y boc balear', [
+        'En el Yukón, el carnero de Dall se caza en diez días 1×1, con avioneta y caballos. En Irán organizamos carneros y uriales.',
+        'En Mallorca, el boc balear se caza todo el año, aunque lo mejor es noviembre, marzo y abril. En la última tarifa, el día de caza costaba 150 € y el trofeo, de 1.800 € a 4.500 € según la medalla.',
+      ], ['Ver el boc balear', 'caza-en-europa/espana/espana-boc-balear']),
+    ],
+    faq: [
+      { q: '¿Cuál es la mejor época para el Marco Polo?', a: 'De septiembre a mediados de diciembre, y también en febrero y marzo.' },
+      { q: '¿Y para el boc balear?', a: 'Se caza todo el año. Lo mejor es noviembre, marzo y abril.' },
+      { q: '¿Hace falta buena forma física para el Marco Polo?', a: 'Sí. El rececho final es a pie, por encima de 4.000 metros.' },
+      { q: '¿Se puede cazar el tahr sin helicóptero?', a: 'Se puede ir a pie, aunque se recomienda el helicóptero.' },
+    ],
+  },
 };
