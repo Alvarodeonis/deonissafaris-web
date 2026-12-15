@@ -96,9 +96,11 @@ export function autoGuide(sp, seo, hand = {}) {
   const used = new Set([base(speciesCover(sp))]);
   // Solo portadas de programa: en las galerías hay fotos de habitaciones y paisajes.
   const pool = all.map((p) => ({ p, img: p.hero }));
-  const pick = (text) => {
+  const pick = (text, href) => {
     const free = (x) => !used.has(base(x.img));
-    const hit = pool.find((x) => free(x) && text && new RegExp(x.p.countryName, 'i').test(text)) ?? pool.find(free);
+    // Primero, la portada del programa al que enlaza la sección; luego, uno del país que nombra el texto.
+    const hit = (href && pool.find((x) => free(x) && programUrl(x.p).replace(/\/$/, '').endsWith(href.replace(/\/$/, ''))))
+      ?? pool.find((x) => free(x) && text && new RegExp(x.p.countryName, 'i').test(text)) ?? pool.find(free);
     if (!hit) return null;
     used.add(base(hit.img));
     return { img: hit.img, alt: `${hit.p.title} · ${hit.p.countryName}` };
@@ -106,7 +108,7 @@ export function autoGuide(sp, seo, hand = {}) {
   for (const s of hand.sections || []) if (s.img) used.add(base(s.img));
   const sections = hand.sections ? hand.sections.map((s) => {
     if (s.img || s.noImg) return s;
-    const ph = pick(`${s.h} ${s.p.join(' ')}`);
+    const ph = pick(`${s.h} ${s.p.join(' ')}`, s.link?.[1]);
     return { ...s, img: ph?.img, alt: s.alt ?? ph?.alt };
   }) : (seo?.sections || []).map((s) => {
     const ph = pick(`${s.h} ${s.p.join(' ')}`);
