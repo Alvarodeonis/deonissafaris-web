@@ -23,8 +23,8 @@ const on = new Set(map.countries);
 // Nombre de los países resaltados, en su centro.
 const labels = land.filter((f) => on.has(f.properties.name)).map((f) => {
   const [x, y] = path.centroid(f);
-  const es = map.names?.[f.properties.name] ?? { Namibia: 'Namibia', 'South Africa': 'Sudáfrica', Mozambique: 'Mozambique' }[f.properties.name] ?? f.properties.name;
-  const dy = { Namibia: 70 }[f.properties.name] ?? 30;
+  const es = map.names?.[f.properties.name] ?? { Mauritania: 'Mauritania', Namibia: 'Namibia', 'South Africa': 'Sudáfrica', Mozambique: 'Mozambique' }[f.properties.name] ?? f.properties.name;
+  const dy = { Namibia: 70, Mauritania: -12 }[f.properties.name] ?? 30;
   return { x, y: y + dy, name: es };
 });
 const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); return { ...p, i, x, y }; });
@@ -40,7 +40,7 @@ const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); retur
       </g>
       {labels.map((l) => <text x={l.x} y={l.y} class="lbl" text-anchor="middle">{l.name}</text>)}
       {pins.map((p) => (
-        <a href={u(p.href)} class="pin" data-i={p.i} aria-label={`${p.name}, ${p.place}`}>
+        <a href={u(p.href)} class="pin" data-i={p.i} aria-label={`${p.name} · ${p.place}`}>
           <circle cx={p.x} cy={p.y} r="26" fill="url(#pinglow)" class="glow" />
           <circle cx={p.x} cy={p.y} r="9" class="dot" />
           <text x={p.x + 14} y={p.y + 6} class="num">{p.i + 1}</text>

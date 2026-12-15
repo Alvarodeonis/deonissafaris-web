@@ -93,4 +93,97 @@ export const speciesGuides = {
       { q: '¿Hace falta CITES para traer los trofeos?', a: 'Para kudu, órix, springbok, impala, ñu o eland, no. Sí lo necesitan el leopardo o el guepardo. Todos los trofeos llevan permiso de exportación y trámites veterinarios. Le orientamos, y el papeleo corre a cargo del cazador.' },
     ],
   },
+  facochero: {
+    heading: 'Caza del facochero',
+    intro: 'El facochero es una de las cazas más entretenidas de África: se ve mucho, se caza andando y, en un buen sitio, se pueden abatir varios en un mismo viaje. Lo organizamos sobre todo en Mauritania, a rifle y con arco, y también dentro de los paquetes de Namibia y Sudáfrica.',
+    facts: [
+      ['3.500 €', '4 días con 5 facocheros'],
+      ['Nov – mar', 'temporada en Mauritania'],
+      ['Sin malaria', 'en la zona de caza'],
+      ['Rifle y arco', 'las dos modalidades'],
+    ],
+    map: {
+      bbox: [-30, -36, 44, 27],
+      countries: ['Mauritania', 'Namibia', 'South Africa', 'Mozambique'],
+      names: { Mauritania: 'Mauritania', Namibia: 'Namibia', 'South Africa': 'Sudáfrica', Mozambique: 'Mozambique' },
+      pins: [
+        { name: 'Especial facocheros', place: 'Sur de Mauritania', price: '3.500 €', lon: -16.0, lat: 17.0, href: 'caza-en-africa/mauritania/mauritania-especial-facocheros', img: `${M}proyectos_49_img-20170113-wa0001.jpg`, note: 'Cuatro días, cinco facocheros' },
+        { name: 'Facocheros con arco', place: 'Sur de Mauritania', price: '3.500 €', lon: -15.2, lat: 17.9, href: 'caza-con-arco/mauritania/mauritania-arco-facochero', img: `${M}proyectos_154_img_3177.jpg`, note: 'A rececho, mañana y tarde' },
+        { name: 'Paquete Windhoek', place: 'Windhoek, Namibia', price: '3.200 €', lon: 17.0, lat: -21.9, href: 'caza-en-africa/namibia/namibia-paquete-windhoek', img: 'img/namibia-kudu.jpg', note: 'Facochero entre siete trofeos' },
+        { name: 'Caza con arco en Namibia', place: 'Windhoek, Namibia', price: '2.700 €', lon: 16.4, lat: -23.4, href: 'caza-con-arco/namibia/namibia-caza-con-arco-africa', img: `${M}proyectos_150_facochero alvaro namibia.jpg`, note: 'Facochero y dos animales más' },
+        { name: 'Limpopo · paquetes en lodge de lujo', place: 'Limpopo, Sudáfrica', price: '3.500 €', lon: 30.9, lat: -24.2, href: 'caza-en-africa/sudafrica/sudafrica-limpopo-paquetes-en-lodge-de-lujo', img: `${M}proyectos_62_img_7715.jpg`, note: 'Paquete nº 4 con facochero' },
+      ],
+    },
+    prices: {
+      head: ['Trofeo', 'País', 'Programa', 'Precio'],
+      linked: true,
+      rows: [
+        ['Cinco facocheros incluidos', 'Mauritania', 'Especial facocheros', '3.500 €', 'caza-en-africa/mauritania/mauritania-especial-facocheros'],
+        ['Facochero extra', 'Mauritania', 'Especial facocheros', '350 €', 'caza-en-africa/mauritania/mauritania-especial-facocheros'],
+        ['Facochero incluido en el paquete', 'Namibia', 'Paquete Windhoek', '3.200 €', 'caza-en-africa/namibia/namibia-paquete-windhoek'],
+        ['Facochero extra', 'Namibia', 'Paquete Windhoek', '390 €', 'caza-en-africa/namibia/namibia-paquete-windhoek'],
+        ['Facochero incluido en el paquete nº 4', 'Sudáfrica', 'Limpopo · paquetes en lodge de lujo', '3.500 €', 'caza-en-africa/sudafrica/sudafrica-limpopo-paquetes-en-lodge-de-lujo'],
+        ['Facochero extra', 'Sudáfrica', 'Limpopo · paquetes en lodge de lujo', '550 €', 'caza-en-africa/sudafrica/sudafrica-limpopo-paquetes-en-lodge-de-lujo'],
+        ['Facochero de 8" o más', 'Sudáfrica', 'Limpopo · paquetes en lodge de lujo', '700 €', 'caza-en-africa/sudafrica/sudafrica-limpopo-paquetes-en-lodge-de-lujo'],
+        ['Facochero', 'Mozambique', 'Búfalos Pack 7 y 10 días', 'US$ 1.100', 'caza-en-africa/mozambique/mozambique-bufalos-pack-7-y-10-dias'],
+      ],
+      note: 'Los paquetes incluyen también los días de caza; los facocheros extra se pagan por animal abatido.',
+    },
+    hero: `${M}proyectos_49_img-20170212-wa0024.jpg`,
+    sections: [
+      {
+        h: 'Mauritania, el especial facocheros',
+        img: `${M}proyectos_49_img-20170113-wa0001.jpg`, alt: 'Cazador con dos facocheros en Mauritania',
+        p: [
+          'En el sur de Mauritania, a 110 km de Nuakchot y a 20 km de la costa, está una de las mejores zonas de facocheros que conocemos. Se caza 1×1, un cazador con un profesional, con vehículo y ayudantes.',
+          'El paquete son cuatro días de caza con cinco facocheros incluidos por cazador, todo incluido, por 3.500 €. Cada facochero extra cuesta 350 €, también si queda herido. La ley permite cobrar como máximo diez por cazador.',
+        ],
+        cards: [
+          ['Especial facocheros', '3.500 €', 'Cuatro días 1×1 a rifle, con cinco facocheros incluidos. De noviembre a marzo.', 'caza-en-africa/mauritania/mauritania-especial-facocheros'],
+          ['Facocheros con arco', '3.500 €', 'Las mismas condiciones, a rececho con arco.', 'caza-con-arco/mauritania/mauritania-arco-facochero'],
+        ],
+      },
+      {
+        h: 'El campamento y el viaje',
+        img: `${M}proyectos_49_img-20190123-wa0035.jpg`, alt: 'Facocheros abatidos en el campamento de Mauritania',
+        p: [
+          'Se duerme en un campamento de lujo con pensión completa, salvo la cena del último día. La zona es segura y no hay malaria. El vuelo llega a Nuakchot.',
+          'Aparte se pagan el visado (55 €), el certificado sanitario (125 €) y el acompañante, si lo hay (600 €). Si no quiere viajar con su arma, el alquiler de rifle cuesta 50 € al día y la munición, 6 € por bala. Tenga en cuenta que el alcohol está prohibido en todo el país.',
+        ],
+      },
+      {
+        h: 'Con arco',
+        img: `${M}proyectos_154_img_3177.jpg`, alt: 'Facochero cazado con arco en Mauritania',
+        p: [
+          'Para el arquero, Mauritania es un sitio excelente. Se caza a rececho por la mañana y por la tarde, acercándose a los facocheros mientras comen. El precio y las condiciones son los mismos que a rifle.',
+          'En Namibia, el programa de arco incluye un facochero y dos animales a elegir entre órix, hartebeest rojo y ñu, en seis días, por 2.700 €.',
+        ],
+        link: ['Ver los facocheros con arco', 'caza-con-arco/mauritania/mauritania-arco-facochero'],
+      },
+      {
+        h: 'Namibia y Sudáfrica, dentro de un safari',
+        img: `${M}proyectos_150_facochero alvaro namibia.jpg`, alt: 'Facochero cazado con arco en Namibia',
+        p: [
+          'Si va a cazar antílopes, el facochero suele venir incluido. El paquete Windhoek 1 de Namibia, de 3.200 €, lleva un facochero entre sus siete trofeos; uno extra cuesta 390 €.',
+          'En Limpopo, Sudáfrica, el paquete más sencillo, de 3.500 €, incluye blesbuck, impala, facochero y duiker gris. Allí un facochero adicional cuesta 550 €, y 700 € si pasa de 8 pulgadas.',
+        ],
+        link: ['Ver el paquete Windhoek', 'caza-en-africa/namibia/namibia-paquete-windhoek'],
+      },
+      {
+        h: 'Cómo se caza',
+        img: `${M}proyectos_49_img-20170214-wa0014.jpg`, alt: 'Facochero abatido en Mauritania',
+        p: [
+          'A rececho, andando con el profesional, en las horas en que el facochero sale a comer. Es un animal desconfiado: hay que acercarse despacio y con el viento a favor.',
+          'El trofeo son los colmillos. En Mauritania, la preparación del cráneo cuesta 50 € por animal, y la de la piel, de 75 € a 100 €.',
+        ],
+      },
+    ],
+    faq: [
+      { q: '¿Cuántos facocheros puedo cazar?', a: 'En Mauritania el paquete incluye cinco por cazador, y puede añadir más a 350 € cada uno. La ley permite cobrar como máximo diez.' },
+      { q: '¿Cuándo es la temporada?', a: 'En Mauritania, de noviembre a marzo. En Namibia, de febrero a noviembre.' },
+      { q: '¿Puedo ir con acompañante?', a: 'Sí. En Mauritania el acompañante paga 600 € por los cuatro días, y cada día adicional, 150 €.' },
+      { q: '¿Hay malaria en la zona?', a: 'No. La zona de caza de Mauritania está libre de malaria.' },
+      { q: '¿Puedo llevar mi propia arma?', a: 'Sí. Si lleva una segunda arma, el permiso cuesta 150 € más. También puede alquilar un rifle por 50 € al día.' },
+    ],
+  },
 };
