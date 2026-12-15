@@ -26,9 +26,10 @@ export const species = [
   { slug: 'antilopes', cover: 'https://www.deonissafaris.com/media/images/proyectos_52_img-20160623-wa0012.jpg', group: 'caza-mayor', sub: 'África', name: 'Antílopes', re: /antílope|antilope|plains game|sable|roan|kudu|órix|orix|oryx|gemsbok|impala|springb|nyala|eland|ñu\b|hartebeest|blesb|waterbuck|duiker|dik.?dik|steenb|klipspring|sitatunga/i,
     add: ['namibia-paquete-windhoek', 'namibia-caza-con-arco-africa', 'namibia-programa-general-windhoek', 'sudafrica-limpopo-paquetes-en-lodge-de-lujo', 'sudafrica-arco-lodge-de-lujo', 'sudafrica-limpopo-programa-general'],
     skip: ['argentina-chanchos-y-antilopes', 'argentina-programa-general', 'nueva-zelanda-programa-general', 'nueva-zelanda-arco-ciervos'],
-    // Alvaro (2026-12-15): solo estos programas llevan "Recomendado", en este orden.
-    recommendedPrograms: ['namibia-paquete-economico', 'namibia-paquete-windhoek', 'sudafrica-limpopo-paquetes-en-lodge-de-lujo', 'namibia-caza-con-arco-africa', 'sudafrica-arco-lodge-de-lujo'],
-    recommended: ['namibia'], intro: 'Kudu, órix, sable, roan, impala, springbok y los cuatro pequeños (dik-dik de Damara, steenbok, duiker y klipspringer) en Namibia, Sudáfrica, Mozambique, Tanzania, Zambia y Zimbabwe.' },
+    // Alvaro (2026-12-15): solo estos programas, todos con "Recomendado" y en este orden; el resto no sale.
+    onlyRecommended: true,
+    recommendedPrograms: ['namibia-paquete-windhoek', 'namibia-paquete-economico', 'sudafrica-limpopo-paquetes-en-lodge-de-lujo', 'namibia-caza-con-arco-africa', 'sudafrica-arco-lodge-de-lujo'],
+    recommended: ['namibia'], intro: 'Kudu, órix, sable, roan, impala, springbok y los cuatro pequeños (dik-dik de Damara, steenbok, duiker y klipspringer) en Namibia y Sudáfrica.' },
   { slug: 'facochero', group: 'caza-mayor', sub: 'África', name: 'Facochero', re: /facochero|facóquero|facoquero/i, intro: 'Facocheros en Mauritania y Sudáfrica, con paquetes de varios animales por cazador.' },
   { slug: 'felinos', group: 'caza-mayor', sub: 'África', name: 'Guepardo y otros felinos', re: /guepardo|puma|lince|gato montés/i, recommended: ['namibia'], intro: 'Guepardo en Namibia, y puma, lince y gato montés en British Columbia (Canadá).' },
 
@@ -65,6 +66,7 @@ const generic = (p) => !anySpecies.test(p.title);
 for (const s of species) {
   s.programs = programs.filter((p) => {
     if (!isHunting(p.category)) return false;
+    if (s.onlyRecommended) return s.recommendedPrograms.includes(p.slug);
     if (s.skip?.includes(p.slug)) return false;
     if (s.add?.includes(p.slug)) return true;
     if (s.onlyCountry && p.country !== s.onlyCountry) return false;
