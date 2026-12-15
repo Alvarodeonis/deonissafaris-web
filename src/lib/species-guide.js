@@ -46,7 +46,9 @@ const priceRows = (sp, p) => {
   return out;
 };
 
-export function autoGuide(sp, seo) {
+// hand: guía escrita a mano sin mapa ni tabla propios (species-guides.js); sus textos sustituyen a los automáticos
+// y las secciones sin foto reciben una portada de programa.
+export function autoGuide(sp, seo, hand = {}) {
   const all = speciesPrograms(sp).map((x) => x.p).filter((p) => !['pesca', 'safaris-fotograficos'].includes(p.category));
   const cur = all.filter(isCurrent);
   const list = [...cur, ...all.filter((p) => !isCurrent(p))].slice(0, 16);
@@ -101,7 +103,12 @@ export function autoGuide(sp, seo) {
     used.add(base(hit.img));
     return { img: hit.img, alt: `${hit.p.title} · ${hit.p.countryName}` };
   };
-  const sections = (seo?.sections || []).map((s) => {
+  for (const s of hand.sections || []) if (s.img) used.add(base(s.img));
+  const sections = hand.sections ? hand.sections.map((s) => {
+    if (s.img || s.noImg) return s;
+    const ph = pick(`${s.h} ${s.p.join(' ')}`);
+    return { ...s, img: ph?.img, alt: s.alt ?? ph?.alt };
+  }) : (seo?.sections || []).map((s) => {
     const ph = pick(`${s.h} ${s.p.join(' ')}`);
     const link = all.find((p) => new RegExp(p.countryName, 'i').test(s.h));
     return { h: s.h, p: s.p, img: ph?.img, alt: ph?.alt, link: link && !s.p.some((x) => x.includes('](')) ? [`${link.title} · ${link.countryName}`, programUrl(link)] : undefined };
@@ -121,10 +128,11 @@ export function autoGuide(sp, seo) {
   const prices = rows.length ? { head: ['Trofeo', 'País', 'Programa', 'Precio'], rows: rows.slice(0, 24), linked: true, note: 'Tasa de abate por animal, aparte del paquete o de los días de caza. Precios de la temporada vigente de cada programa.' } : undefined;
 
   return {
-    heading: seo?.heading ?? sp.name,
-    intro: sp.intro,
-    facts, map, sections, prices,
-    faq: seo?.faq ?? [],
-    hero: speciesCover(sp),
+    heading: hand.heading ?? seo?.heading ?? sp.name,
+    intro: hand.intro ?? sp.intro,
+    facts: hand.facts ?? facts, map, sections,
+    prices: prices && hand.priceNote ? { ...prices, note: hand.priceNote } : prices,
+    faq: hand.faq ?? seo?.faq ?? [],
+    hero: hand.hero ?? speciesCover(sp),
   };
 }

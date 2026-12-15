@@ -24,7 +24,8 @@ const lead = sp ? sp.intro : g.lead;
 const subs = subgroups[g.slug];
 const seo = (['en', 'sw'].includes(lang()) ? seoEn : seoEs)[sp ? sp.slug : g.slug];
 // Antílopes tiene una guía escrita a mano (traducida en <idioma>/81-antilopes.json); el resto, la automática.
-const guide = sp ? (speciesGuides[sp.slug] ?? autoGuide(sp, seo)) : undefined;
+const hand = sp ? speciesGuides[sp.slug] : undefined;
+const guide = sp ? (hand?.map ? hand : autoGuide(sp, seo, hand)) : undefined;
 const faqSrc = guide ?? seo;
 const faqSchema = faqSrc?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: faqSrc.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
 ---
