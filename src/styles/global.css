@@ -5,7 +5,7 @@
   --char: #eee8dc;
   --char-2: #e4ddcd;
   --bone: #1c1b18;
-  --stone: #6c675d;
+  --stone: #4a463f;
   --red: #bf121d;
   --page-top: 200px;
   --red-hi: #d81e2a;
@@ -23,7 +23,7 @@ section.dark { background: var(--black); color: var(--bone); }
   --char: #161816;
   --char-2: #1f221f;
   --bone: #f2efe8;
-  --stone: #a7a49b;
+  --stone: #c2beb4;
   --line: rgba(242, 239, 232, 0.14);
   color-scheme: dark;
   color: var(--bone);
@@ -37,7 +37,7 @@ body { overflow-wrap: break-word;
   color: var(--bone);
   font-family: var(--body);
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
@@ -302,7 +302,7 @@ body:has(.program-hero) .site-header .logo img { width: 92px; }
 .ck {
   position: fixed; left: 20px; bottom: 20px; z-index: 45; max-width: 460px; padding: 18px 20px;
   background: #2a211b; color: var(--bone, #efe6d8); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(0,0,0,.45);
-  font: 300 14px/1.5 var(--body, sans-serif);
+  font: 400 14px/1.5 var(--body, sans-serif);
 }
 .ck[hidden] { display: none; }
 .ck p { margin: 0 0 14px; color: #efe6d8; }
