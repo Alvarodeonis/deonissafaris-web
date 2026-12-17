@@ -97,12 +97,23 @@ export const details = {
 
   'turquia-jabali-vip-caza-nocturna': {
     blocks: [
-      { title: 'El programa', list: ['Rececho y espera nocturna en cebaderos naturales o artificiales, caza 100 % natural.', '8 reservas en Turquía, 7 de ellas exclusivas, muchas sin presión de caza.', 'Programa pensado para cazadores que quieren abatir 6 jabalíes o más.', 'Todo el año; mejor época de marzo a septiembre.', '7 días, 6 noches de alojamiento y 5 noches de caza. Máximo 4 cazadores.', 'Hoteles de 4 estrellas o casa de caza. Solo Toyota Hilux.', '120 cámaras de control en los cebaderos. Media de colmillo en las últimas temporadas superior a 23 cm, con machos de 30-31 cm.'] },
-      { title: 'Precios', table: { head: ['Modalidad', 'Para quién', 'Precio'], rows: [['1×1 · un guía por cazador', 'Quien busca 6-10 machos grandes', '750 € / cazador'], ['2×1 · dos cazadores por guía y vehículo', 'Quien busca 4-5 machos grandes cada uno', '750 € / cazador'], ['Acompañante en habitación compartida', '', '690 €'], ['Acompañante en habitación individual', '', '990 €']] } },
+      { title: 'El programa', list: ['Rececho y espera nocturna en cebaderos naturales o artificiales, caza 100 % natural.', '8 reservas en Turquía, 7 de ellas exclusivas, muchas sin presión de caza.', 'Programa pensado para cazadores que quieren abatir 6 jabalíes o más.', 'Todo el año; mejor época de marzo a septiembre.', '7 días, 6 noches de alojamiento y 5 noches de caza. Máximo 4 cazadores.', 'Hoteles de 4 estrellas o casa de caza. Solo Toyota Hilux.', '120 cámaras de control en los cebaderos. Media de colmillo en las últimas temporadas superior a 23 cm, con machos de 30-31 cm.', 'Solo se cobran los machos de más de 20 cm: si por error se abate uno más pequeño, no se factura.'] },
+      { title: 'Precios 2026', table: { head: ['Modalidad', 'Para quién', 'Precio'], rows: [['1×1 · un guía por cazador', 'Quien busca 6-10 machos grandes', '750 € / cazador'], ['2×1 · dos cazadores por guía y vehículo', 'Quien busca 4-5 machos grandes cada uno, con amigos o familia', '750 € / cazador'], ['Acompañante en habitación compartida', '', '690 €'], ['Acompañante en habitación individual', '', '990 €']] } },
       { title: 'Tasas de abate', rows: [['Machos de 20 a 24 cm', '1.190 €'], ['Machos de más de 24 cm', '1.490 €'], ['Machos de menos de 20 cm y hembras', 'Gratis']] },
-      { title: 'Incluye', list: ['Guía profesional con experiencia.', 'Alojamiento y comidas durante la cacería.', 'Transporte durante la cacería.', 'Intérprete.'] },
-      { title: 'No incluye', rows: [['Vuelos y alojamiento antes o después', ''], ['Tasas de aeropuerto', ''], ['Importación de armas', '40 € / persona'], ['Documentación de caza', '80 €'], ['Bebidas alcohólicas y con gas', ''], ['Propinas', '60 € / jabalí abatido'], ['Preparación de colmillos', '60 €'], ['Suplemento habitación individual', '35 € / noche'], ['Gastos personales', '']] },
+      { title: 'Incluye', list: ['Guía de caza con experiencia.', 'Alojamiento y comidas durante la cacería.', 'Transporte durante la cacería.', '7 días de estancia con 5 noches de caza.', 'Intérprete.'] },
+      { title: 'No incluye', rows: [['Vuelos y alojamiento antes o después', ''], ['Tasas de aeropuerto e importación de armas', '40 € / persona'], ['Documentación de caza', '80 €'], ['Bebidas alcohólicas y con gas', ''], ['Propinas', '60 € / jabalí abatido'], ['Preparación de colmillos', '60 €'], ['Suplemento habitación individual', '35 € / noche'], ['Gastos personales', '']] },
       { title: 'Normas', list: ['Máximo 50 balas.', 'En la escala de Estambul las lentes deben ir en el maletín del rifle, no en la mochila (se requisan).', 'Condiciones de cancelación según outfitter.'] },
+    ],
+  },
+
+  'turquia-jabali-paquetes-caza-nocturna': {
+    blocks: [
+      { title: 'La cacería', list: ['Esperas y recechos nocturnos en cebaderos naturales o artificiales. Caza 100 % natural, con navajas que llegan a 30-31 cm.', '8 reservas en Turquía, 7 de ellas en exclusiva; muchas zonas están vírgenes.', 'Se caza todo el año; la mejor época va de marzo a septiembre.'] },
+      { title: 'Paquetes 2026', table: { head: ['Paquete', 'Duración', 'Precio'], rows: [['Paquete 1 · 6 jabalíes', '5 días, 4 jornadas de caza', '6.750 €'], ['Paquete 2 · 10 jabalíes', '7 días, 6 jornadas de caza', '10.750 €']] } },
+      { title: 'Jabalíes y tarifas', rows: [['Jabalíes del paquete', 'Colmillos de 20 cm o más'], ['Jabalí adicional con colmillos de 20 cm o más', '1.000 €'], ['Machos con colmillos de menos de 20 cm y hembras', 'Sin coste'], ['Jabalí del paquete sin ocasión de disparo', 'Se devuelven 800 €'], ['Acompañante (observador)', '1.000 €'], ['Preparación de colmillos', '50 € / jabalí'], ['Propina recomendada', '60 € / jabalí']] },
+      { title: 'Heridos y fallados', list: ['Una vez completado el paquete, los jabalíes heridos o fallados no cuentan y no se cobran. Cada jabalí adicional de 20 cm o más se factura a 1.000 €.', 'Si el paquete no se completa por jabalíes heridos o fallados, sean cuales sean las circunstancias, se cobra el paquete entero.'] },
+      { title: 'Incluye', list: ['Alojamiento en pensión completa.', 'Recogida y traslado al aeropuerto.', 'Los 6 o 10 jabalíes del paquete.', 'Hembras y machos de menos de 20 cm.'] },
+      { title: 'Normas', list: ['En la escala de Estambul las lentes deben ir en el maletín del rifle, no en la mochila (se requisan).', 'Condiciones de cancelación según outfitter.'] },
     ],
   },
 
