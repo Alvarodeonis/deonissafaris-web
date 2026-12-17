@@ -42,7 +42,7 @@ body { overflow-wrap: break-word;
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--red-hi); outline-offset: 3px; }
 

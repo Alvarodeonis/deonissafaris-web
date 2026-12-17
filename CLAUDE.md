@@ -55,6 +55,10 @@ Las páginas se escriben en español y se traducen al compilar con diccionarios
 - Si cambias o añades **cualquier texto en español** (título, resumen, fila de tarifa, etc.), añade su
   traducción a `src/i18n/text/<idioma>/00.json` en los **11 idiomas**. Si no lo haces, ese texto saldrá
   en español en las demás versiones.
+- Títulos y descripciones para Google: si la traducción de una descripción pasa de 165 caracteres (o un título de 65),
+  escribe una versión corta en `src/i18n/text/<idioma>/55-meta-corta.json` con la clave `⟨desc⟩texto en español`
+  (o `⟨title⟩título en español`). Solo cambia lo que ve Google, no el texto de la página.
+- Las fotos de los programas llevan solas un texto alternativo «Caza en País · Programa · Foto N», traducido.
 - Los precios con números (`1.800 €`, `US$ 3.200`) se adaptan solos a cada idioma; no hace falta traducirlos.
 - Para comprobarlo, compila con `LANGS=es,en,de` y busca el texto nuevo en `dist/en/...` y `dist/de/...`.
   No debe aparecer en español.

@@ -36,7 +36,7 @@ const principles = [
       <div class="people">
         {team.map((t) => (
           <article>
-            <img src={t.photo} alt={t.name} loading="lazy" />
+            <img src={t.photo} alt={`${t.name} · ${t.role}`} loading="lazy" />
             <h3>{t.name}</h3>
             <p>{t.role}</p>
             <div class="langs">Español{t.langs.replace('ES', '').trim() ? ` · ${t.langs.replace('ES', '').trim().replace(/EN/, 'Inglés').replace(/FR/, 'Francés').replace(/IT/, 'Italiano')}` : ''}</div>

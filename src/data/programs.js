@@ -388,6 +388,13 @@ programs.push(...catalog);
 const byName = (a, b) => a.name.localeCompare(b.name, 'es');
 
 // Año de la tarifa: el más reciente que aparezca en temporada, título o PDF. Los programas sin año van al final.
+// Texto alternativo de las fotos de un programa: dice qué es (caza, arco, pesca…) y dónde.
+// Cada parte va separada por « · » para que se traduzca sola en todos los idiomas.
+export const photoAlt = (p) => {
+  const where = { 'caza-con-arco': 'Caza con arco en', pesca: 'Pesca en', 'safaris-fotograficos': 'Safari fotográfico en' }[p.category] ?? 'Caza en';
+  const lead = `${where} ${p.countryName}`;
+  return p.title.includes(p.countryName) ? p.title : `${lead} · ${p.title}`;
+};
 export const programYear = (p) => {
   const txt = decodeURIComponent([p.season, p.title, p.details?.pdf, fullDetails[p.slug]?.pdf].filter(Boolean).join(' '));
   const ys = [...txt.matchAll(/\b20(1\d|2\d)\b/g)].map((m) => Number(m[0]));

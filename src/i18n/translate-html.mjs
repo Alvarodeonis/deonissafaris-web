@@ -65,7 +65,12 @@ export const translateHtml = (html, dict, lang) => {
     for (let i = 0; i < parts.length;) {
       let j = parts.length;
       for (; j > i; j--) { const t = tr1(parts.slice(i, j).join(' · ')); if (t) { out.push(t); hit = true; break; } }
-      if (j === i) { out.push(parts[i]); j = i + 1; }
+      if (j === i) {
+        // «Foto 3»: se busca la plantilla «Foto {n}» del diccionario.
+        const q = parts[i].match(/^(.*\D) (\d+)$/), w = q && tr1(`${q[1]} {n}`);
+        if (w) { out.push(w.replace('{n}', q[2])); hit = true; } else out.push(parts[i]);
+        j = i + 1;
+      }
       i = j;
     }
     return hit ? out.join(' · ') : undefined;
@@ -95,6 +100,12 @@ export const translateHtml = (html, dict, lang) => {
       done.push(`<${tag}${attrs}>${body}</${tag}>`);
       return String.fromCharCode(0xE000 + done.length - 1);
     });
+    // Descripción para Google: si la traducción del texto de la página queda larga (>165), se usa
+    // la versión corta escrita a mano (clave «⟨desc⟩texto en español», en <lang>/55-meta-corta.json).
+    part = part.replace(/(<meta (?:name="description"|property="og:description") content=")([^"]*)"/g, (m, a, v) => {
+      const t = tr1('⟨desc⟩' + unesc(v)); return t ? `${a}${escAttr(t)}"` : m;
+    });
+    part = part.replace(/(<meta property="(?:og:title|og:image:alt)" content=")([^"]*)"/g, (m, a, v) => { const t = tr1('⟨title⟩' + unesc(v)); return t ? `${a}${escAttr(t)}"` : m; });
     part = part.replace(/(\s(?:alt|aria-label|title|placeholder|data-title|content)=")([^"]*)"/g, (m, a, v) => {
       const t = tr(unesc(v)); return t ? `${a}${escAttr(t)}"` : m;
     });
@@ -109,7 +120,12 @@ export const translateHtml = (html, dict, lang) => {
       }
       return t ? `${a}${escAttr(encodeURIComponent(t))}"` : m;
     });
-    part = part.replace(/<title>([^<]*)<\/title>/, (m, v) => { const t = tr(unesc(v)); return t ? `<title>${escText(t)}</title>` : m; });
+    // Títulos con versión corta escrita a mano (clave «⟨title⟩título en español», en 55-meta-corta.json).
+    part = part.replace(/<title>([^<]*)<\/title>/, (m, v) => { const t = tr1('⟨title⟩' + unesc(v)) || tr(unesc(v)); return t ? `<title>${escText(t)}</title>` : m; });
+    // Títulos traducidos de más de 65 letras: Google los corta, así que sobra la marca del final.
+    const short = (t) => (t.length > 65 && t.endsWith(' · de Onís Safaris') ? t.slice(0, -18) : t);
+    part = part.replace(/<title>([^<]*)<\/title>/, (m, v) => `<title>${escText(short(unesc(v)))}</title>`);
+    part = part.replace(/(<meta property="(?:og:title|og:image:alt)" content=")([^"]*)"/g, (m, a, v) => `${a}${escAttr(short(unesc(v)))}"`);
     part = part.replace(/>([^<]+)</g, (m, v) => {
       if (!/\S/.test(v.replace(/[-]/g, ''))) return m;
       const t = tr(unesc(v));

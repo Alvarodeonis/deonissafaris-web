@@ -33,18 +33,30 @@ export const shrinkMedia = async (out, dirs = ['media/images', 'img']) => {
   const files = dirs.filter((d) => existsSync(join(out, d))).flatMap((d) => readdirSync(join(out, d)).filter((f) => IMG.test(f)).map((f) => `${d}/${f}`));
   const dup = new Set(); const seen = new Set();
   for (const r of files) { const k = r.replace(IMG, '').toLowerCase(); if (seen.has(k)) dup.add(k); seen.add(k); }
+  // Nombre limpio para Google Imágenes: sin espacios, corchetes ni acentos («Onganja Sept 2010 [hdtv].jpg» -> onganja-sept-2010-hdtv).
+  const used = new Set();
+  const cleanName = (stem) => {
+    const i = stem.lastIndexOf('/'), dir = stem.slice(0, i + 1);
+    let b = stem.slice(i + 1).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'foto';
+    if (/-800$/.test(b)) b += '-f'; // «-800» queda reservado para la versión de móvil
+    let n = dir + b, k = 2;
+    while (used.has(n)) n = `${dir}${b}-${k++}`;
+    used.add(n);
+    return n;
+  };
+  const names = {};
+  for (const r of [...files].sort()) { const k = r.replace(IMG, '').toLowerCase(); names[r] = cleanName(dup.has(k) ? r : r.replace(IMG, '')); }
   const info = {};
   let before = 0, after = 0, i = 0;
   const one = async (rel) => {
     const p = join(out, rel), buf = readFileSync(p); before += buf.length;
-    const stem = rel.replace(IMG, ''), k = stem.toLowerCase();
-    const name = dup.has(k) ? rel : stem; // si existen x.jpg y x.png, se usa x.jpg.webp
+    const name = names[rel]; // si existen x.jpg y x.png, se usa x-jpg.webp
     try {
       const base = sharp(buf, { failOn: 'none' }).rotate();
       const big = await base.clone().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
         .webp({ quality: 76, effort: 5 }).toBuffer({ resolveWithObject: true });
       writeFileSync(join(out, `${name}.webp`), big.data); after += big.data.length;
-      const it = { webp: `${name}.webp`, w: big.info.width };
+      const it = { webp: `${name}.webp`, w: big.info.width, h: big.info.height };
       if (big.info.width > 900) {
         const sm = await base.clone().resize({ width: 800 }).webp({ quality: 70, effort: 5 }).toBuffer({ resolveWithObject: true });
         writeFileSync(join(out, `${name}-800.webp`), sm.data); after += sm.data.length;
@@ -64,7 +76,19 @@ export const shrinkMedia = async (out, dirs = ['media/images', 'img']) => {
   // 3. Reescribir las referencias (menos las de redes sociales) y añadir srcset a <img>.
   const toWebp = (m, dir, name) => {
     const it = info[dec(dir + name)]; if (!it) return m;
-    return it.webp === `${dec(dir + name).replace(IMG, '')}.webp` ? `${dir}${name.replace(IMG, '')}.webp` : `${dir}${name}.webp`;
+    return it.webp; // nombre limpio: no lleva caracteres que haya que codificar
+  };
+  // Medidas de las fotos para width/height (evita saltos al cargar). Las de subcarpetas (img/instagram/…)
+  // no se convierten: se leen tal cual.
+  const dims = new Map(Object.values(info).map((x) => [x.webp, [x.w, x.h]]));
+  const other = walk(out, /\.(jpe?g|png|webp)$/i).map((f) => relative(out, f).split('\\').join('/')).filter((r) => /^(img|media\/images|assets\/images)\//.test(r) && !dims.has(r));
+  await Promise.all(other.map(async (r) => {
+    try { const m = await sharp(join(out, r)).metadata(); dims.set(r, (m.orientation ?? 1) >= 5 ? [m.height, m.width] : [m.width, m.height]); } catch {}
+  }));
+  const YT = { maxresdefault: [1280, 720], hqdefault: [480, 360], mqdefault: [320, 180], sddefault: [640, 480] };
+  const sizeOf = (url) => {
+    const y = url.match(/i\.ytimg\.com\/vi\/[^/]+\/(\w+)\.jpg/); if (y) return YT[y[1]];
+    const r = url.match(/((?:media\/images|assets\/images|img)\/[^"?#]+)/); return r ? dims.get(dec(r[1])) : undefined;
   };
   const byWebp = new Map(Object.values(info).map((x) => [x.webp, x]));
   let refs = 0, sets = 0;
@@ -74,6 +98,12 @@ export const shrinkMedia = async (out, dirs = ['media/images', 'img']) => {
     res = res.replace(REF, (m, dir, name) => { const r = toWebp(m, dir, name); if (r !== m) refs++; return r; });
     res = res.replace(/\u0000/g, '.');
     if (f.endsWith('.html')) {
+      // width/height reales en las fotos que no los llevan (el CSS manda en el tamaño: img { height: auto }).
+      res = res.replace(/<img\b[^>]*>/g, (tag) => {
+        if (/\swidth=/.test(tag) || /\sheight=/.test(tag)) return tag;
+        const s = tag.match(/\ssrc="([^"]+)"/); const d = s && sizeOf(s[1]);
+        return d ? tag.replace(/^<img\b/, `<img width="${d[0]}" height="${d[1]}"`) : tag;
+      });
       res = res.replace(/<img\b[^>]*>/g, (tag) => {
         if (/\ssrcset=/.test(tag)) return tag;
         const s = tag.match(/\ssrc="([^"]+)"/); if (!s) return tag;

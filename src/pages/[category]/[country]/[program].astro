@@ -16,7 +16,7 @@ import { seoTexts } from '../../../data/seo-texts.js';
 import { details } from '../../../data/details.js';
 import { galleries } from '../../../data/galleries.js';
 import { allCategories as categories } from '../../../data/site.js';
-import { programs, programUrl, fromPrice, money, isCurrent, programYear } from '../../../data/programs.js';
+import { programs, programUrl, fromPrice, money, isCurrent, programYear, photoAlt } from '../../../data/programs.js';
 import { u } from '../../../lib/url.js';
 import { contact } from '../../../data/site.js';
 import { needsOwnPdf, pdfName } from '../../../lib/own-pdf.js';
@@ -30,7 +30,7 @@ const countrySeo = onlyOne ? seoTexts[`${p.category}/${p.country}`] : null;
 const countryFaq = countrySeo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: countrySeo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
 const from = fromPrice(p);
 const cur = isCurrent(p);
-const imgAlt = p.title.includes(p.countryName) ? p.title : `${p.title} · ${p.countryName}`;
+const imgAlt = photoAlt(p);
 const oldYear = programYear(p);
 const sim = p.simulator;
 const d0 = details[p.slug] ?? p.details;
@@ -129,7 +129,7 @@ const trip = {
         <div class="gallery">
           {photos.slice(1).map((g, i) => (
             <button type="button" data-lb="prog" data-src={g} aria-label={`Ampliar foto ${i + 2} de ${photos.length}`}>
-              <img src={g} alt={imgAlt} loading="lazy" />
+              <img src={g} alt={`${imgAlt} · Foto ${i + 2}`} loading="lazy" />
             </button>
           ))}
         </div>
@@ -144,9 +144,9 @@ const trip = {
         <button type="button" class="gal-arrow prev" data-gal="-1" aria-label="Fotos anteriores">‹</button>
         <button type="button" class="gal-arrow next" data-gal="1" aria-label="Fotos siguientes">›</button>
         <div class="gallery">
-          {lodge.map((g) => (
+          {lodge.map((g, i) => (
             <button type="button" data-lb="aloj" data-src={g} aria-label="Ampliar foto">
-              <img src={g} alt="Alojamiento" loading="lazy" width="563" height="1000" />
+              <img src={g} alt={`Alojamiento · ${p.title} · Foto ${i + 1}`} loading="lazy" width="563" height="1000" />
             </button>
           ))}
         </div>

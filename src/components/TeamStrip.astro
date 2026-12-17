@@ -12,7 +12,7 @@ import { u } from '../lib/url.js';
     <div class="ts-grid">
       {team.map((t) => (
         <a class="ts" href={u('sobre-nosotros')}>
-          <img src={t.photo} alt={t.name} loading="lazy" />
+          <img src={t.photo} alt={`${t.name} · ${t.role}`} loading="lazy" />
           <b>{t.name}</b>
           <small>{t.role}</small>
         </a>

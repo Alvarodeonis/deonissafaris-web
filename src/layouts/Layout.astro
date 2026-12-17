@@ -16,6 +16,8 @@ import instagram from '../data/instagram.json';
 import { existsSync } from 'node:fs';
 // Solo salen las publicaciones que tienen su foto en public/img/instagram/<código>.jpg.
 const igPosts = (instagram.posts || []).map((p) => ({ ...p, img: `img/instagram/${p.code}.jpg`, text: p.caption ? (typeof p.caption === 'string' ? p.caption : p.caption[lang()] || p.caption.es) : '', when: p.date ? new Intl.DateTimeFormat(lang() === 'es' ? 'es-ES' : lang(), { day: 'numeric', month: 'long' }).format(new Date(p.date + 'T12:00:00Z')) : '' })).filter((p) => existsSync(`public/${p.img}`)).slice(0, 4);
+// Texto alternativo de cada foto de Instagram: su propio pie de foto (sin @ ni #), no una frase repetida.
+const igAlt = (t) => { const c = String(t || '').replace(/[@#][\p{L}\p{N}_.]+/gu, '').replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').replace(/\s+/g, ' ').replace(/\s+([.,!?])/g, '$1').trim(); return !c ? 'Publicación de Instagram de de Onís Safaris' : c.length > 125 ? c.slice(0, 122).replace(/[\s,;:]+\S*$/, '') + '…' : c; };
 const arcoCountries = countriesOf('caza-con-arco');
 const sg = (slug) => groups.find((g) => g.slug === slug);
 const mayorSubs = subgroups['caza-mayor'].filter((x) => speciesIn('caza-mayor', x).length);
@@ -28,6 +30,8 @@ const clean = (t) => String(t).replace(/\s+/g, ' ').trim();
 let description = clean(metaDesc[stripLang(Astro.url.pathname)] ?? rawDesc);
 if (description.length < 90) description = `${description.replace(/\.?$/, '.')} Safaris de caza a medida con de Onís Safaris, más de 30 años de experiencia.`;
 if (description.length > 160) description = description.slice(0, 157).replace(/[\s,;:·.(]+[^\s]*$/, '') + '…';
+// Títulos revisados a mano (src/data/meta-title.json) mandan sobre los automáticos.
+const fullTitle = metaTitle[stripLang(Astro.url.pathname)] ?? (!title ? 'de Onís Safaris · Safaris de caza internacional' : `${title} · de Onís Safaris`.length <= 62 ? `${title} · de Onís Safaris` : title);
 const site = Astro.site ?? new URL('https://www.deonissafaris.com');
 const canonical = new URL((canonicalPath ? u(canonicalPath) : Astro.url.pathname).replace(/\/?$/, '/'), site).href;
 // La vista previa en github.io no debe indexarse: duplicaría la web real.
@@ -64,7 +68,10 @@ const org = {
 const fullOrg = ['', 'sobre-nosotros', 'contacto'].includes(relPath);
 if (!fullOrg) for (const k of ['founder', 'employee', 'contactPoint', 'department', 'knowsAbout', 'knowsLanguage', 'slogan']) delete org[k];
 const ld = [org, { '@type': 'WebSite', '@id': home + '#web', name: 'de Onís Safaris', url: home, inLanguage: langInfo(L).hreflang, publisher: { '@id': org['@id'] } }];
-if (crumbs.length) ld.push({ '@type': 'BreadcrumbList', itemListElement: [['Inicio', ''], ...crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(u(path).replace(/\/?$/, '/'), site).href })) });
+if (crumbs.length) ld.push({ '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumb', itemListElement: [['Inicio', ''], ...crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(u(path).replace(/\/?$/, '/'), site).href })) });
+// La página en sí, con su foto principal (Google la usa para elegir la imagen del resultado).
+const ogImage = abs(image) ?? abs(u('img/namibia-kudu.jpg'));
+ld.push({ '@type': 'WebPage', '@id': canonical, url: canonical, name: fullTitle, description, inLanguage: langInfo(L).hreflang, isPartOf: { '@id': home + '#web' }, primaryImageOfPage: { '@type': 'ImageObject', url: ogImage }, ...(crumbs.length ? { breadcrumb: { '@id': canonical + '#breadcrumb' } } : {}) });
 ld.push(...schema);
 const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c');
 const links = [
@@ -73,8 +80,6 @@ const links = [
   ['Ministerio de Asuntos Exteriores', 'https://www.exteriores.gob.es/'],
   ['Convertidor de divisas', 'https://www.xe.com/es/'],
 ];
-// Títulos revisados a mano (src/data/meta-title.json) mandan sobre los automáticos.
-const fullTitle = metaTitle[stripLang(Astro.url.pathname)] ?? (!title ? 'de Onís Safaris · Safaris de caza internacional' : `${title} · de Onís Safaris`.length <= 62 ? `${title} · de Onís Safaris` : title);
 const isBow = /^\/(?:[a-z]{2}\/)?caza-con-arco(?:\/|$)/.test(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), ''));
 // Menú del móvil: una foto por destino (sin recortar cabezas: object-position ajustado a mano).
 const mobPics = { 'caza-en-africa': ['proyectos_43_mozambique_7-10-dias.jpg', 'center 40%'], 'caza-en-asia': ['proyectos_163_img_1061.jpg', 'center 30%'], 'caza-en-europa': ['proyectos_104_austria.jpg', 'center 35%'], 'caza-en-america': ['proyectos_77_british columbia programa general.jpg', 'center 40%'], 'caza-en-oceania': ['proyectos_148_nueva-zelanda.jpg', 'center 30%'], 'caza-con-arco': ['proyectos_150_namibia.jpg', 'center 30%'] };
@@ -100,7 +105,8 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={abs(image) ?? abs(u('img/namibia-kudu.jpg'))} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={fullTitle} />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={jsonld} />
   <script id="i18n-data" type="application/json">{}</script>
@@ -260,7 +266,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
                 </span>
                 <span class="f-ig-post">
                   <img class="f-ig-blur" src={u(p.img)} alt="" aria-hidden="true" loading="lazy" />
-                  <img class="f-ig-img" src={u(p.img)} alt="Publicación de Instagram de de Onís Safaris" loading="lazy" />
+                  <img class="f-ig-img" src={u(p.img)} alt={igAlt(p.text)} loading="lazy" />
                   {p.video && <span class="f-ig-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>}
                   {p.album && <span class="f-ig-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h11v13H4zM8 3h12v13h-2V5H8z"/></svg></span>}
                 </span>
