@@ -68,7 +68,10 @@ export const translateHtml = (html, dict, lang) => {
       if (j === i) {
         // «Foto 3»: se busca la plantilla «Foto {n}» del diccionario.
         const q = parts[i].match(/^(.*\D) (\d+)$/), w = q && tr1(`${q[1]} {n}`);
-        if (w) { out.push(w.replace('{n}', q[2])); hit = true; } else out.push(parts[i]);
+        // «10 países»: plantilla «{n} países» (con plurales) o, si no hay, la palabra sola.
+        const q2 = !w && parts[i].match(/^(\d+) (\D+)$/);
+        const w2 = q2 && (tr1(`{n} ${q2[2]}`) ? pluralPick(tr1(`{n} ${q2[2]}`), +q2[1], lang).replace('{n}', q2[1]) : tr1(q2[2]) ? `${q2[1]} ${tr1(q2[2])}` : undefined);
+        if (w) { out.push(w.replace('{n}', q[2])); hit = true; } else if (w2) { out.push(w2); hit = true; } else out.push(parts[i]);
         j = i + 1;
       }
       i = j;

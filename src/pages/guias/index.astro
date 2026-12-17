@@ -27,13 +27,13 @@ const [first, ...rest] = guides;
           <span class="pill">{first.kicker}</span>
           <h2>{first.title}</h2>
           <p>{first.desc}</p>
-          <div class="foot"><span>{readMinutes(first)} min de lectura</span><span class="more">Leer la guía →</span></div>
+          <div class="foot"><span>{readMinutes(first)}<span> min de lectura</span></span><span class="more">Leer la guía →</span></div>
         </div>
       </a>
       {rest.length > 0 && <div class="grid">{rest.map((g) => (
         <a href={u(guideUrl(g))}>
           <div class="ph"><NewsPhoto src={g.image} alt={g.imageAlt} /></div>
-          <div class="mt"><span class="pill sm">{g.kicker}</span><b>{g.title}</b><span class="d">{g.desc}</span><span class="m">{readMinutes(g)} min de lectura</span></div>
+          <div class="mt"><span class="pill sm">{g.kicker}</span><b>{g.title}</b><span class="d">{g.desc}</span><span class="m">{readMinutes(g)}<span> min de lectura</span></span></div>
         </a>
       ))}</div>}
     </div>

@@ -12,7 +12,7 @@ import { programs, programUrl } from './programs.js';
 import { u } from '../lib/url.js';
 
 // GUIDES_DRAFT = true: noindex, solo en español y fuera del menú y del mapa del sitio (borrador para revisar).
-export const GUIDES_DRAFT = true;
+export const GUIDES_DRAFT = !process.env.GUIDES_PUBLIC; // GUIDES_PUBLIC=1 al compilar: prueba local de la versión publicada
 export const guides = [calibres, marcas, rececho, batida, espera, consejos];
 export const guideUrl = (g) => `guias/${g.slug}`;
 export const guideLangs = () => (GUIDES_DRAFT ? ['es'] : undefined);

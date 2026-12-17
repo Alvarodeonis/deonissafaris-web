@@ -42,7 +42,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
       <div class="wrap hgrid">
         <div class="htxt">
           <div class="crumbs"><a href={u()}>Inicio</a><span>/</span><a href={u('guias')}>Guías de caza</a></div>
-          <div class="pills"><span class="pill">{g.kicker}</span><span class="pill ghost">{mins} min de lectura</span></div>
+          <div class="pills"><span class="pill">{g.kicker}</span><span class="pill ghost">{mins}<span> min de lectura</span></span></div>
           <h1>{g.title}</h1>
           <p class="hlead">{g.lead}</p>
           <div class="byline">Por el equipo de Onís Safaris, cazadores · Madrid</div>
@@ -170,7 +170,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
   .byline { margin-top: 18px; font: 500 14px var(--label); color: #cfc9bd; }
   .hpic { margin: 0; display: flex; justify-content: center; }
   .hpic img { display: block; width: auto; max-width: 100%; height: auto; max-height: 500px; border-radius: 16px; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
-  .facts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 46px; background: rgba(255,255,255,.12); border-radius: 16px 16px 0 0; overflow: hidden; }
+  .facts { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; margin-top: 46px; background: rgba(255,255,255,.12); border-radius: 16px 16px 0 0; overflow: hidden; }
   .facts div { background: rgba(20,18,16,.72); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
   .facts b { font: 600 34px/1 var(--label); color: #fff; }
   .facts span { font-size: 14.5px; color: #cfc9bd; }

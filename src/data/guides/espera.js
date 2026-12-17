@@ -48,7 +48,7 @@ export default {
     ],
     '## La óptica: ver de noche',
     'En la espera nocturna, la óptica es tan importante como el rifle. Un visor con lente de objetivo grande, de 50 o 56 mm, recoge más luz, y el punto o la cruz iluminados permiten apuntar cuando la retícula negra ya no se ve. Unos prismáticos luminosos, de 8×56, le dejan juzgar el animal antes de levantar el arma.',
-    'Los visores térmicos y de visión nocturna cambian por completo la espera, pero su uso para cazar está muy regulado: en España depende de la comunidad autónoma, y en muchos casos solo se autorizan para controles de daños. Fuera de España, cada país tiene su norma. Pregunte antes de llevar uno.',
+    'Los visores térmicos y de visión nocturna cambian por completo la espera, pero su uso para cazar está muy regulado. En España depende de la comunidad autónoma: Castilla y León, por ejemplo, los permite desde 2026 en rececho y espera de caza mayor, y de noche solo para el jabalí; otras solo los autorizan para controles de daños. Fuera de España, cada país tiene su norma. Pregunte antes de llevar uno.',
     '## El tiro',
     'El animal llega. Ahora toca no precipitarse. Lo normal es que el primer jabalí que sale al cebadero sea una hembra o un animal joven, y que el macho grande espere en la sombra a ver si todo está tranquilo.',
     [
@@ -75,7 +75,7 @@ export default {
     ['¿Qué diferencia hay entre espera y aguardo?', 'Ninguna: son dos nombres para la misma modalidad. El cazador se queda quieto en un puesto y espera a que llegue el animal.'],
     ['¿Cuál es la mejor luna para la espera de jabalí?', 'Las noches de luna llena o casi llena con el cielo despejado. Dan luz suficiente para identificar al animal y tirar con seguridad.'],
     ['¿A qué hora hay que llegar al puesto?', 'Al menos una hora antes de que anochezca, para colocarse, preparar el rifle y que la zona se tranquilice antes de que salgan los animales.'],
-    ['¿Se pueden usar visores térmicos para cazar?', 'Depende del país y, en España, de la comunidad autónoma. En muchos casos solo se autorizan para controles de daños. Consulte la norma antes de usarlos.'],
+    ['¿Se pueden usar visores térmicos para cazar?', 'Depende del país y, en España, de la comunidad autónoma. Castilla y León los permite desde 2026 en rececho y espera de caza mayor; otras comunidades solo para controles de daños. Consulte la norma antes de usarlos.'],
     ['¿Qué se hace si el animal se va herido de noche?', 'No se sigue hasta que haya luz, y siempre con el guarda y un perro de rastro. Marque bien el sitio y la dirección por la que se fue.'],
   ],
 };
