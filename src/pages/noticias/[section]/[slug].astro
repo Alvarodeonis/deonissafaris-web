@@ -6,7 +6,6 @@ import ProgramCard from '../../../components/ProgramCard.astro';
 import NewsPhoto from '../../../components/NewsPhoto.astro';
 import { DRAFT, news, sectionOf, tags, newsUrl, sectionUrl, tagUrl, fmtDate, sorted } from '../../../data/news.js';
 import { programs } from '../../../data/programs.js';
-import { contact } from '../../../data/site.js';
 import { u } from '../../../lib/url.js';
 
 export const getStaticPaths = () => news.map((n) => ({ params: { section: n.section, slug: n.slug }, props: { n } }));
@@ -36,7 +35,6 @@ const schema = [{
   contentLocation: { '@type': 'Place', name: n.region },
   citation: n.sources.map(([name, href]) => ({ '@type': 'CreativeWork', name, url: href })),
 }];
-const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, tengo una duda sobre la noticia «${n.title}».`)}`;
 ---
 <Layout title={n.title} description={n.desc} image={n.image} ogType="article" noindex={DRAFT} onlyLangs={['es']} schema={schema} transparentHeader
   crumbs={[['Noticias', 'noticias'], [sec.name, sectionUrl(sec)], [n.title, newsUrl(n)]]}>
@@ -81,9 +79,10 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, t
 
       <aside class="side">
         <div class="ask">
-          <h3>¿Tiene dudas?</h3>
-          <p>Somos cazadores. Si esta norma le afecta en una cacería, pregúntenos.</p>
-          <a class="btn" href={wa} target="_blank" rel="noopener">Escríbanos por WhatsApp</a>
+          <h3>¿Piensa en su próxima cacería?</h3>
+          <p>Organizamos cacerías en los cinco continentes, en destinos que conocemos en persona.</p>
+          {n.country && progs.length > 0 && <a class="btn" href={u(n.country)}>Ver programas en {progs[0].countryName}</a>}
+          <a class:list={['btn', { alt: n.country && progs.length > 0 }]} href={u() + '#destinos'}>Ver destinos de caza</a>
         </div>
       </aside>
     </div>
@@ -146,7 +145,9 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, t
   .side .ask { position: sticky; top: 140px; border-radius: 18px; padding: 26px; background: #191714; color: #f2efe8; }
   .ask h3 { font: 600 22px var(--label); margin-bottom: 8px; color: #fff; }
   .ask p { font-size: 15.5px; color: #d6d1c6; margin-bottom: 18px; }
-  .btn { display: block; text-align: center; background: #1f8f4e; color: #fff; padding: 13px 16px; border-radius: 999px; text-decoration: none; font: 600 13px var(--label); letter-spacing: .06em; }
+  .btn + .btn { margin-top: 10px; }
+  .btn.alt { background: transparent; border: 1px solid rgba(255,255,255,.35); }
+  .btn { display: block; text-align: center; background: var(--red); color: #fff; padding: 13px 16px; border-radius: 999px; text-decoration: none; font: 600 13px var(--label); letter-spacing: .06em; }
   .progs, .more { margin-top: 64px; }
   .progs h2, .more h2 { font-size: 36px; margin-bottom: 22px; }
   .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
