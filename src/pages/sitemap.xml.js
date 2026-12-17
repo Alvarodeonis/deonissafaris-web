@@ -9,7 +9,7 @@ import { DRAFT, sorted, newsUrl, sections, inSection, usedTags, tagUrl, newsLang
 export function GET({ site }) {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const statics = Object.keys(pages)
-    .filter((f) => !f.includes('[') && !f.startsWith('./[') && f !== './404.astro' && !f.startsWith('./noticias/'))
+    .filter((f) => !f.includes('[') && !f.startsWith('./[') && f !== './404.astro' && !f.startsWith('./noticias/') && !f.startsWith('./guias/'))
     .map((f) => f.replace(/^\.\//, '').replace(/\.astro$/, '').replace(/(^|\/)index$/, ''));
   const urls = [
     ...statics.map((p) => [p, p === '' ? '1.0' : '0.5']),
