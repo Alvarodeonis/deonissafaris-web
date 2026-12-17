@@ -91,7 +91,7 @@ export const NUI = {
       destinos: ['Jagdreiseziele', 'Neues aus den Ländern, in denen wir jagen: Jagdzeiten, Quoten und Einreiseregeln.'],
     },
     tags: {
-      deutschland: 'Deutschland', austria: 'Österreich', hessen: 'Hessen', 'baja-austria': 'Niederösterreich',
+      deutschland: 'Deutschland', baviera: 'Bayern', austria: 'Österreich', hessen: 'Hessen', 'baja-austria': 'Niederösterreich',
       'union-europea': 'Europäische Union', lobo: 'Wolf', municion: 'Munition', plomo: 'Bleischrot', 'licencia-de-armas': 'Waffenrecht',
       corzo: 'Rehwild', chacal: 'Goldschakal', cites: 'CITES', sudafrica: 'Südafrika', bontebok: 'Buntbock', tayikistan: 'Tadschikistan',
     },
@@ -126,7 +126,7 @@ export const NUI = {
       destinos: ['Destinations', 'Nouvelles des pays où nous chassons : saisons, quotas et règles d’entrée.'],
     },
     tags: {
-      francia: 'France', 'union-europea': 'Union européenne', lobo: 'Loup', urogallo: 'Grand tétras', lagopodo: 'Lagopède alpin',
+      francia: 'France', paloma: 'Pigeon ramier', 'union-europea': 'Union européenne', lobo: 'Loup', urogallo: 'Grand tétras', lagopodo: 'Lagopède alpin',
       tortola: 'Tourterelle des bois', 'aves-acuaticas': 'Gibier d’eau', 'gestion-adaptativa': 'Gestion adaptative', 'especies-protegidas': 'Espèces protégées',
       municion: 'Munitions', plomo: 'Grenaille de plomb', cites: 'CITES', sudafrica: 'Afrique du Sud', bontebok: 'Bontebok', tayikistan: 'Tadjikistan',
     },
