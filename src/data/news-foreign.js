@@ -8,4 +8,7 @@ import { newsRo } from './news-ro.js';
 import { newsCs } from './news-cs.js';
 import { newsHu } from './news-hu.js';
 import { newsPt } from './news-pt.js';
-export const foreign = [...newsEn, ...newsDe, ...newsFr, ...newsIt, ...newsPl, ...newsRo, ...newsCs, ...newsHu, ...newsPt];
+import { newsRu } from './news-ru.js';
+import { newsZh } from './news-zh.js';
+import { newsSw } from './news-sw.js';
+export const foreign = [...newsEn, ...newsDe, ...newsFr, ...newsIt, ...newsPl, ...newsRo, ...newsCs, ...newsHu, ...newsPt, ...newsRu, ...newsZh, ...newsSw];
