@@ -230,12 +230,12 @@ export const programs = [
       currency: 'EUR',
       hunters: { min: 1, max: 4 },
       packages: [
-        { id: '1x1', label: '1×1 · un guía por cazador', days: 7, price: 1750 },
-        { id: '2x1', label: '2×1 · dos cazadores por guía', days: 7, price: 1450, hunterStep: 2 },
+        { id: '1x1', label: '1×1 · un guía por cazador', days: 7, price: 750 },
+        { id: '2x1', label: '2×1 · dos cazadores por guía', days: 7, price: 750, hunterStep: 2 },
       ],
       companions: [
-        { label: 'Acompañante en habitación compartida', price: 600, per: 'trip' },
-        { label: 'Acompañante en habitación individual', price: 900, per: 'trip' },
+        { label: 'Acompañante en habitación compartida', price: 690, per: 'trip' },
+        { label: 'Acompañante en habitación individual', price: 990, per: 'trip' },
       ],
       trophies: [
         { name: 'Macho de 20 a 24 cm', price: 1190 },
@@ -247,7 +247,7 @@ export const programs = [
         { id: 'tips', label: 'Propinas (60 € por jabalí)', price: 60, per: 'trophy', optional: true, checked: true },
         { id: 'tusks', label: 'Preparación de colmillos', price: 60, per: 'trophy', optional: true },
       ],
-      notes: ['Machos de menos de 20 cm y hembras, gratis.', 'Con 6 o más jabalíes por cazador en 1×1 (4 o más en 2×1) la cuota de caza baja a 750 €.'],
+      notes: ['Machos de menos de 20 cm y hembras, gratis.'],
     },
   },
   {
