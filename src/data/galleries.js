@@ -257,7 +257,6 @@ export const galleries = {
     'proyectos_144_dsc00882.jpg',
     'proyectos_144_macedonia-lobo-batida.jpg',
     'proyectos_144_dsc00892.jpg',
-    'proyectos_144_macedonia_130.jpg',
     'proyectos_144_20191206_233816.jpg',
     'proyectos_144_img-20191218-wa0048.jpg',
     'proyectos_144_escanear0004.jpg',

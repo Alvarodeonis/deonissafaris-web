@@ -16,7 +16,9 @@ const walk = (d, re) => readdirSync(d).flatMap((f) => {
 });
 const dec = (s) => { try { return decodeURIComponent(s.replace(/&amp;/g, '&')); } catch { return s; } };
 
-export const shrinkMedia = async (out, dirs = ['media/images', 'img']) => {
+// keep: fotos de la web antigua que Google conoce por su dirección .jpg (src/data/old-media.json).
+// En vez de borrarlas se dejan como JPEG de 1600 px, para que esas direcciones no den error 404.
+export const shrinkMedia = async (out, dirs = ['media/images', 'img'], keep = new Set()) => {
   let sharp; try { sharp = (await import('sharp')).default; } catch { console.log('[shrink-media] sharp no disponible'); return; }
   const texts = walk(out, /\.(html|json|xml|js|css|svg|txt)$/);
 
@@ -123,6 +125,19 @@ export const shrinkMedia = async (out, dirs = ['media/images', 'img']) => {
   const still = new Set();
   for (const f of texts) for (const r of readFileSync(f, 'utf8').matchAll(REF)) still.add(dec(r[1] + r[2]));
   let removed = 0;
-  for (const rel of Object.keys(info)) if (!still.has(rel)) { unlinkSync(join(out, rel)); removed++; }
+  let kept = 0;
+  for (const rel of Object.keys(info)) {
+    if (still.has(rel)) continue;
+    if (keep.has(rel)) {
+      const p = join(out, rel);
+      try {
+        const img = sharp(readFileSync(p), { failOn: 'none' }).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true });
+        writeFileSync(p, await (/\.png$/i.test(rel) ? img.png({ compressionLevel: 9 }) : img.jpeg({ quality: 80, mozjpeg: true })).toBuffer());
+      } catch { /* si no se puede reducir, se queda la original */ }
+      kept++; continue;
+    }
+    unlinkSync(join(out, rel)); removed++;
+  }
+  if (kept) console.log(`[shrink-media] ${kept} fotos de la web antigua se quedan en JPEG ligero (sus direcciones siguen funcionando)`);
   console.log(`[shrink-media] ${files.length} fotos (${(before / 1e6).toFixed(0)} MB) -> WebP ${(after / 1e6).toFixed(0)} MB; ${refs} enlaces, ${sets} srcset, ${removed} originales borrados, ${still.size} siguen en JPEG`);
 };

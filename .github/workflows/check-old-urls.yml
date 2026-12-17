@@ -1,0 +1,32 @@
+name: Comprobar direcciones antiguas
+
+# Pide a www.deonissafaris.com todas las direcciones de la web antigua que conoce Google
+# (páginas, fotos y PDF) y avisa de las que dan error 404. Se lanza a mano.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node -e '
+            const r = require("./src/data/redirects.json");
+            const m = require("./src/data/old-media.json");
+            const fs = require("fs");
+            const out = [...Object.keys(r), ...m.map((p) => "/" + encodeURI(p))];
+            for (const f of fs.readdirSync("src/data/catalog")) {
+              const p = JSON.parse(fs.readFileSync("src/data/catalog/" + f, "utf8"));
+              const x = (p.pdf || "").match(/^https:\/\/www\.deonissafaris\.com(\/media\/files\/.+\.pdf)$/i);
+              if (x) out.push(x[1].replace(/ /g, "%20"));
+            }
+            fs.writeFileSync("urls.txt", [...new Set(out)].map((u) => "https://www.deonissafaris.com" + u).join("\n") + "\n");
+          '
+          wc -l urls.txt
+          xargs -P 8 -I{} curl -s -o /dev/null -L --max-redirs 5 -A "Mozilla/5.0 (comprobacion deonissafaris)" -w "%{http_code} {}\n" "{}" < urls.txt > result.txt
+          echo "Resumen:"; cut -d' ' -f1 result.txt | sort | uniq -c
+          echo "Con error:"; grep -v '^200 ' result.txt || echo "ninguna"

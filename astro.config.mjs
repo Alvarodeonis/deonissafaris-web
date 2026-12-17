@@ -34,7 +34,9 @@ const localMedia = () => ({
       console.log(`[local-media] ${n} enlaces apuntan a la copia propia`);
       const langs = (process.env.LANGS || 'es').split(',').filter((l) => l !== 'es');
       translateDist(out, langs, process.cwd());
-      await shrinkMedia(out);
+      // En el dominio real, las fotos que enlazaba la web antigua siguen en su dirección .jpg (Google las conoce).
+      const oldMedia = base === '/' ? new Set(JSON.parse(readFileSync(join(process.cwd(), 'src/data/old-media.json'), 'utf8'))) : new Set();
+      await shrinkMedia(out, undefined, oldMedia);
       await makePdfs(out.replace(/\/$/, ''), base);
       cloudflareFiles(out, base, process.cwd());
     },
