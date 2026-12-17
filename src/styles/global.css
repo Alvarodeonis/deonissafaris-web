@@ -231,6 +231,7 @@ body:has(.program-hero) .site-header .logo img { width: 92px; }
 .f-nav a:hover { color: var(--red-hi); }
 .site-footer .cols { display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr; gap: 32px; }
 .site-footer h4 { color: var(--bone); font: 500 11px var(--label); letter-spacing: .28em; text-transform: uppercase; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.site-footer h4.f-h4-2 { margin-top: 28px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .site-footer .contacts { gap: 16px; }
 .site-footer .contacts b { display: block; font: 500 19px var(--display); color: var(--bone); line-height: 1.2; }

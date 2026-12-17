@@ -162,7 +162,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
         </div>
         <a href={u('fotos')}>Fotos</a>
         <a href={u('videos')}>Películas</a>
-        <a href={u('articulos-revistas')}>Artículos / revistas</a>
+        {L === 'es' && <a href={u('noticias')}>Noticias</a>}
         <a href={u('sobre-nosotros')}>Sobre nosotros</a>
         <a class="nav-cta" href={u('contacto')}>Contacto</a>
         <button class="sx-open sx-desk" type="button" data-sx-open aria-label="Buscar (tecla /)" set:html={lupa} />
@@ -201,7 +201,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
       <nav class="mnav-links" aria-label="Principal">
         <a href={u('fotos')}>Fotos</a>
         <a href={u('videos')}>Películas</a>
-        <a href={u('articulos-revistas')}>Artículos / revistas</a>
+        {L === 'es' && <a href={u('noticias')}>Noticias</a>}
         <a href={u('sobre-nosotros')}>Sobre nosotros</a>
       </nav>
       <div class="mnav-cta">
@@ -301,6 +301,11 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
           <ul>
             <li><a href={u('pesca')}>Viajes de pesca</a></li>
             <li><a href={u('safaris-fotograficos')}>Safaris fotográficos</a></li>
+          </ul>
+          <h4 class="f-h4-2">En la prensa</h4>
+          <ul>
+            <li><a href={u('articulos-revistas')}>Artículos y revistas</a></li>
+            {L === 'es' && <li><a href={u('noticias')}>Noticias de caza</a></li>}
           </ul>
         </div>
         <div>

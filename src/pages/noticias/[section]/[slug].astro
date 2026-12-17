@@ -13,7 +13,9 @@ export const getStaticPaths = () => news.map((n) => ({ params: { section: n.sect
 const { n } = Astro.props;
 const sec = sectionOf(n.section);
 const progs = n.programs.map((s) => programs.find((p) => p.slug === s)).filter(Boolean);
-const more = sorted().filter((x) => x.slug !== n.slug).slice(0, 3);
+// Más noticias: primero las que comparten temas o sección con esta.
+const score = (x) => x.tags.filter((t) => n.tags.includes(t)).length * 2 + (x.section === n.section ? 1 : 0);
+const more = sorted().filter((x) => x.slug !== n.slug).map((x, i) => [x, score(x), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 3).map(([x]) => x);
 const site = Astro.site ?? new URL('https://www.deonissafaris.com');
 const url = new URL(u(newsUrl(n)) + '/', site).href;
 const home = new URL(u().replace(/\/?$/, '/'), site).href;
@@ -88,7 +90,7 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, t
 
     {progs.length > 0 && (
       <section class="wrap progs">
-        <h2>Nuestros programas en {progs[0].countryName}</h2>
+        <h2>{new Set(progs.map((p) => p.countryName)).size === 1 ? `Nuestros programas en ${progs[0].countryName}` : 'Nuestros programas relacionados'}</h2>
         <div class="pgrid">{progs.map((p) => <ProgramCard p={p} />)}</div>
         {n.country && <a class="all" href={u(n.country)}>Ver todos los programas de caza en {progs[0].countryName} →</a>}
       </section>
