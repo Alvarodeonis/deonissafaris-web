@@ -222,24 +222,25 @@ export const programs = [
     summary: 'Rececho y espera nocturna en cebaderos de 8 reservas, 7 de ellas exclusivas, con 120 cámaras de control. Media de colmillo superior a 23 cm en las últimas temporadas.',
     season: 'Todo el año (mejor marzo – septiembre)', duration: '7 días · 5 noches de caza', area: '8 reservas en Turquía',
     lodging: 'Hotel de 4 estrellas o casa de caza',
+    year: 2026,
     hero: `${M}proyectos_98_img-20210915-wa0098.jpg`,
     gallery: ['proyectos_98_20210619_131306.jpg', 'proyectos_98_img-20190116-wa0047.jpg', 'proyectos_98_img-20211208-wa0054.jpg', 'proyectos_98_20200127_095229.jpg'].map((f) => M + f),
-    video: 'E8NKrpsEOj4',
+    video: 'gkRD3cjzYf8',
     includes: [], excludes: [],
     simulator: {
       currency: 'EUR',
       hunters: { min: 1, max: 4 },
       packages: [
-        { id: '1x1', label: '1×1 · un guía por cazador', days: 7, price: 1750 },
-        { id: '2x1', label: '2×1 · dos cazadores por guía', days: 7, price: 1450, hunterStep: 2 },
+        { id: '1x1', label: '1×1 · un guía por cazador', days: 7, price: 750, minTrophies: 6, minHint: 'En 1×1 se cazan como mínimo 6 machos por cazador. Indique cuántos espera de cada medida: cada macho paga su tasa de abate.' },
+        { id: '2x1', label: '2×1 · dos cazadores por guía', days: 7, price: 750, hunterStep: 2, minTrophies: 4, minHint: 'En 2×1 se cazan como mínimo 4 machos por cazador. Indique cuántos espera de cada medida: cada macho paga su tasa de abate.' },
       ],
       companions: [
-        { label: 'Acompañante en habitación compartida', price: 600, per: 'trip' },
-        { label: 'Acompañante en habitación individual', price: 900, per: 'trip' },
+        { label: 'Acompañante en habitación compartida', price: 690, per: 'trip' },
+        { label: 'Acompañante en habitación individual', price: 990, per: 'trip' },
       ],
       trophies: [
-        { name: 'Macho de 20 a 24 cm', price: 1190 },
-        { name: 'Macho de más de 24 cm', price: 1490 },
+        { name: 'Macho de 20 a 24 cm', price: 1190, max: 40 },
+        { name: 'Macho de más de 24 cm', price: 1490, max: 40 },
       ],
       fees: [
         { id: 'docs', label: 'Documentación de caza', price: 80, per: 'hunter' },
@@ -247,7 +248,36 @@ export const programs = [
         { id: 'tips', label: 'Propinas (60 € por jabalí)', price: 60, per: 'trophy', optional: true, checked: true },
         { id: 'tusks', label: 'Preparación de colmillos', price: 60, per: 'trophy', optional: true },
       ],
-      notes: ['Machos de menos de 20 cm y hembras, gratis.', 'Con 6 o más jabalíes por cazador en 1×1 (4 o más en 2×1) la cuota de caza baja a 750 €.'],
+      notes: ['Machos de menos de 20 cm y hembras, gratis. Si por error se abate un macho menor de 20 cm, no se cobra.', 'Habitación individual del cazador: 35 € por noche.'],
+    },
+  },
+  {
+    slug: 'turquia-jabali-paquetes-caza-nocturna',
+    category: 'caza-en-asia', country: 'turquia', countryName: 'Turquía',
+    title: 'Jabalí: paquetes de caza nocturna',
+    summary: 'Precio cerrado por 6 o 10 machos con colmillos de 20 cm o más, en esperas y recechos nocturnos. Si no hay ocasión de disparar a alguno, se devuelven 800 € por jabalí.',
+    season: 'Todo el año (mejor marzo – septiembre)', duration: '5 días (4 jornadas) o 7 días (6 jornadas)', area: '8 reservas en Turquía',
+    lodging: 'Pensión completa, con traslados al aeropuerto',
+    year: 2026,
+    hero: u('img/turquia-jabali-paquetes/grupo-colmillos.jpg'),
+    gallery: ['colmillos-puerto.jpg', 'jabali-noche-1.jpg', 'colmillos-mesa.jpg', 'jabali-noche-2.jpg', 'colmillos-terraza.jpg', 'jabali-noche-3.jpg', 'mapa-reservas.jpg'].map((f) => u(`img/turquia-jabali-paquetes/${f}`)),
+    video: '4m0iVlq4L3M',
+    includes: ['Alojamiento en pensión completa', 'Recogida y traslado al aeropuerto', 'Los jabalíes del paquete (colmillos de 20 cm o más)', 'Hembras y machos de menos de 20 cm'],
+    excludes: ['Vuelos', 'Preparación de colmillos', 'Propinas', 'Gastos personales'],
+    simulator: {
+      currency: 'EUR',
+      hunters: { min: 1, max: 4 },
+      packages: [
+        { id: 'p6', label: 'Paquete 1 · 6 jabalíes, 5 días con 4 jornadas de caza', days: 5, price: 6750, includedTrophies: 6 },
+        { id: 'p10', label: 'Paquete 2 · 10 jabalíes, 7 días con 6 jornadas de caza', days: 7, price: 10750, includedTrophies: 10 },
+      ],
+      companions: [{ label: 'Acompañante (observador)', price: 1000, per: 'trip' }],
+      trophies: [{ name: 'Jabalí adicional con colmillos de 20 cm o más', price: 1000 }],
+      fees: [
+        { id: 'tips', label: 'Propinas (60 € por jabalí)', price: 60, per: 'trophy', optional: true, checked: true },
+        { id: 'tusks', label: 'Preparación de colmillos (50 € por jabalí)', price: 50, per: 'trophy', optional: true },
+      ],
+      notes: ['Hembras y machos de menos de 20 cm, sin coste.', 'Por cada jabalí del paquete que no se consiga por no haber tenido ocasión de disparar, se devuelven 800 €.', 'Si no se completa el paquete por jabalíes heridos o fallados, se cobra el paquete entero.'],
     },
   },
   {
@@ -464,7 +494,9 @@ export const fromPrice = (p) => {
       .map((r) => parsePrice(r[1] || '')).filter((x) => x && x.amount >= 500);
     return ps.length ? ps.reduce((a, c) => (c.amount < a.amount ? c : a)) : null;
   }
-  const prices = s.packages.flatMap((k) => (k.tiers ? k.tiers.map((t) => t.price) : [k.price]));
+  // Si el paquete obliga a un mínimo de animales (p. ej. 6 machos en 1×1), el «desde» los incluye.
+  const cheapest = Math.min(...(s.trophies || []).map((t) => t.price));
+  const prices = s.packages.flatMap((k) => (k.tiers ? k.tiers.map((t) => t.price) : [k.price + (k.minTrophies ? k.minTrophies * cheapest : 0)]));
   return { amount: Math.min(...prices), currency: s.currency };
 };
 
