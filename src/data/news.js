@@ -12,7 +12,8 @@ import { bodies } from './news-bodies.js';
 import { bodies2 } from './news-bodies-2.js';
 import { bodies3 } from './news-bodies-3.js';
 import { bodies4 } from './news-bodies-4.js';
-const allBodies = { ...bodies, ...bodies2, ...bodies3, ...bodies4 };
+import { bodies5 } from './news-bodies-5.js';
+const allBodies = { ...bodies, ...bodies2, ...bodies3, ...bodies4, ...bodies5 };
 
 // Secciones fijas. `slug` va en la dirección: /noticias/<seccion>/<noticia>/
 export const sections = [
@@ -54,6 +55,7 @@ export const tags = {
   navarra: 'Navarra',
   'comunitat-valenciana': 'Comunitat Valenciana',
   'region-de-murcia': 'Región de Murcia',
+  'visores-termicos': 'Visores térmicos',
 };
 
 // Ámbito: es = España (o una comunidad), eu = Unión Europea (se traducirá a todos los idiomas).
@@ -569,6 +571,130 @@ export const news = [
       ['Orden de periodos hábiles de caza 2026/2027 en la Región de Murcia (BORM núm. 98, 30/04/2026)', 'https://www.borm.es/services/anuncio/ano/2026/numero/1897/pdf?id=842579'],
     ],
     tags: ['region-de-murcia', 'vedas-2026-2027'],
+    programs: [],
+  },  {
+    slug: 'licencia-interautonomica-caza-70-euros-diez-comunidades',
+    section: 'armas-y-licencias',
+    scope: 'es',
+    region: 'España',
+    date: '2026-12-17',
+    title: 'Licencia interautonómica de caza: 70 euros para cazar en diez comunidades',
+    desc: 'El convenio publicado en el BOE el 10 de marzo de 2026 crea una licencia de caza única para diez comunidades autónomas. Precio, requisitos, validez y dónde se pide.',
+    lead: 'Con una sola licencia de 70 euros ya se puede cazar en diez comunidades autónomas. El Ministerio de Agricultura y esas diez comunidades firmaron el convenio el 18 de febrero de 2026, y el BOE lo publicó el 10 de marzo.',
+    image: M + 'proyectos_157_macho-montes.png',
+    imageAlt: 'Cazador con un macho montés en España',
+    changes: [
+      'Una licencia de caza válida en Andalucía, Aragón, Castilla-La Mancha, Castilla y León, Madrid, Comunitat Valenciana, Extremadura, Galicia, Asturias y Murcia.',
+      'Precio: 70 euros la de caza y 25 euros la de pesca continental.',
+      'Válida un año desde que se expide.',
+      'Se pide en cualquiera de las diez comunidades, con declaración responsable.',
+      'Requisitos: tener licencia en vigor de una de ellas o haber aprobado allí el examen del cazador, no estar inhabilitado y tener seguro de responsabilidad civil.',
+      'No sustituye a las licencias autonómicas, que siguen existiendo.',
+    ],
+    sources: [
+      ['Resolución de 26 de febrero de 2026 por la que se publica el Convenio para el reconocimiento de las licencias interautonómicas de caza y pesca (BOE núm. 61, 10/03/2026)', 'https://boe.es/boe/dias/2026/03/10/pdfs/BOE-A-2026-5597.pdf'],
+      ['Gobierno de Aragón · Licencias interautonómicas', 'https://www.aragon.es/licencias-de-caza-y-pesca-en-aragon/informacion-general-y-requisitos/licencias-interautonomicas'],
+    ],
+    tags: ['normativa-espana', 'licencia-de-caza'],
+    programs: [],
+  },
+  {
+    slug: 'castilla-y-leon-visores-termicos-caza-mayor-orden-agr-962-2026',
+    section: 'normativa',
+    scope: 'es',
+    region: 'Castilla y León',
+    date: '2026-12-17',
+    title: 'Castilla y León permite los visores térmicos en rececho y espera, y de noche en el jabalí',
+    desc: 'La Orden AGR/962/2026 autoriza visores térmicos y nocturnos para jabalí, ciervo, corzo, gamo y muflón en rececho y espera. En octubre se quitó el permiso nominativo del coto.',
+    lead: 'Desde el 30 de septiembre de 2026, en Castilla y León se pueden usar visores térmicos y de visión nocturna para cazar jabalí, ciervo, corzo, gamo y muflón en rececho y en espera. De noche, solo para el jabalí, y montados en el arma.',
+    image: M + 'proyectos_131_rumania%20jabali%20en%20espera.jpg',
+    imageAlt: 'Jabalí abatido en una espera nocturna',
+    changes: [
+      'De día (rececho y espera): visores térmicos o con amplificador de imagen para jabalí, ciervo, corzo, gamo y muflón, sin montarlos en el arma.',
+      'De noche: solo jabalí en aguardo o espera, y el visor puede ir montado en el arma.',
+      'Prohibidos en caza menor, cabra montés, rebeco, montería, gancho, al salto y en mano.',
+      'No se puede disparar solo por la imagen térmica: hay que identificar especie, edad y sexo.',
+      'Desde el 22 de octubre ya no hace falta la autorización nominativa del titular del coto.',
+      'Fuera de su uso, el visor apagado y en su funda; en el coche, fuera del alcance de los ocupantes.',
+    ],
+    sources: [
+      ['Orden AGR/962/2026, de 25 de septiembre (BOCYL de 29/09/2026), y Orden AGR/1091/2026, de 16 de octubre, que la modifica (BOCYL de 21/10/2026)', 'https://laadministracionaldia.inap.es/noticia.asp?id=1270386'],
+      ['Diario de León · Luz verde a los visores diurnos para caza mayor y nocturnos para el jabalí (29/09/2026)', 'https://www.diariodeleon.es/leon/provincia/260929/2098793/luz-verde-visores-diurnos-caza-mayor-nocturnos-jabali.html'],
+    ],
+    tags: ['castilla-y-leon', 'jabali', 'visores-termicos'],
+    programs: [],
+  },
+  {
+    slug: 'aragon-decreto-ley-7-2025-peste-porcina-jabali-visores-30-euros',
+    section: 'normativa',
+    scope: 'es',
+    region: 'Aragón',
+    date: '2026-12-17',
+    title: 'Aragón contra la peste porcina: visores térmicos, espera nocturna todo el año y 30 euros por jabalí',
+    desc: 'El Decreto-ley 7/2025 de Aragón, publicado en el BOE el 24 de enero de 2026, permite visores térmicos para el jabalí, ayuda 30 euros por pieza y agiliza las batidas.',
+    lead: 'Aragón aprobó en diciembre de 2025 un decreto-ley contra la peste porcina africana centrado en el jabalí. Permite el visor térmico montado en el arma, la espera nocturna todo el año y paga 30 euros por jabalí abatido al titular del coto.',
+    image: M + 'proyectos_135_rumania-batida-jabali.jpg',
+    imageAlt: 'Cazadores con jabalíes tras una batida',
+    changes: [
+      'Visor térmico montado en el arma permitido para el jabalí en aguardo y espera en todo Aragón.',
+      'Espera nocturna al jabalí permitida todo el año, también en zonas no cinegéticas con permiso del propietario.',
+      'Batidas en reservas y cotos sociales: autorización en 7 días naturales, sin tasa.',
+      'Ayuda de 30 euros por jabalí abatido para el titular del coto, y 25 euros por jabalí entregado a gestor.',
+      'Si encuentra un jabalí muerto: no lo toque, quédese a 5 metros y llame al 112.',
+      'Multas de 3.000 a 10.000 euros, y hasta 100.000 si se contribuye a propagar la enfermedad.',
+    ],
+    sources: [
+      ['Decreto-ley 7/2025, de 3 de diciembre, del Gobierno de Aragón, de medidas para la prevención y lucha contra la peste porcina africana en jabalí (BOE de 24/01/2026)', 'https://www.boe.es/boe/dias/2026/01/24/pdfs/BOE-A-2026-1683.pdf'],
+    ],
+    tags: ['aragon', 'jabali', 'peste-porcina', 'visores-termicos'],
+    programs: [],
+  },
+  {
+    slug: 'comite-de-caza-ministerio-agricultura-orden-apa-150-2026',
+    section: 'normativa',
+    scope: 'es',
+    region: 'España',
+    date: '2026-12-17',
+    title: 'Nace el Comité de Caza del Ministerio de Agricultura: así coordinará la caza entre comunidades',
+    desc: 'La Orden APA/150/2026 crea el Comité de Caza, con un representante de cada comunidad autónoma. Fijará la posición de España sobre caza en Europa. El 84 % del país es terreno cinegético.',
+    lead: 'Desde el 3 de marzo de 2026 existe un Comité de Caza en el Ministerio de Agricultura, Pesca y Alimentación. Reúne a todas las comunidades autónomas para coordinar la gestión de la caza y llevar una sola voz de España a Bruselas.',
+    image: M + 'proyectos_191_ciervo.jpg',
+    imageAlt: 'Venado abatido en una montería',
+    changes: [
+      'Nuevo órgano del Ministerio de Agricultura con un técnico de cada comunidad autónoma, Ceuta y Melilla, y cuatro del Ministerio.',
+      'Coordinará la aplicación de las normas de caza y propondrá medidas de caza sostenible.',
+      'Fijará la posición común de España en los foros europeos e internacionales.',
+      'Tendrá una comisión técnica asesora que puede consultar a científicos.',
+      'Se reunirá al menos una vez al año.',
+    ],
+    sources: [
+      ['Orden APA/150/2026, de 24 de febrero, por la que se regula el Comité de Caza (BOE núm. 54, 02/03/2026)', 'https://boe.es/boe/dias/2026/03/02/pdfs/BOE-A-2026-4781.pdf'],
+    ],
+    tags: ['normativa-espana'],
+    programs: [],
+  },
+  {
+    slug: 'ley-cantabria-6-2026-cotos-reserva-saja-batidas',
+    section: 'normativa',
+    scope: 'es',
+    region: 'Cantabria',
+    date: '2026-12-17',
+    title: 'Cantabria cambia su ley de caza: renovación de cotos por 10 años y nuevas cuadrillas en la Reserva del Saja',
+    desc: 'La Ley de Cantabria 6/2026 cambia cómo se constituyen, amplían y renuevan los cotos, y las normas de las batidas de jabalí en la Reserva Regional de Caza Saja.',
+    lead: 'La Ley de Cantabria 6/2026, de 28 de mayo, está en vigor desde el 3 de junio. Toca dos cosas: los trámites de los cotos y la organización de las cuadrillas de caza mayor en la Reserva Regional de Caza Saja.',
+    image: M + 'proyectos_120_rebeco-cantabrico.jpg',
+    imageAlt: 'Cazador con un rebeco en la cordillera Cantábrica',
+    changes: [
+      'Renovación de cotos por otros 10 años si no cambian propietarios ni superficie; se pide hasta 12 meses antes.',
+      'Un propietario puede sacar su finca de un coto en cualquier momento; si la Administración no responde en 3 meses, se entiende concedido.',
+      'Se pueden añadir fincas a un coto ya constituido, por el tiempo que le quede.',
+      'Reserva del Saja: cuadrillas de jabalí de 25 a 40 cazadores, con hasta 7 invitados, 4 mayores de 65 y 2 menores sin arma; máximo 35 perros.',
+      'Para ser cazador local hay que llevar 4 años empadronado en un municipio de la Reserva.',
+    ],
+    sources: [
+      ['Ley de Cantabria 6/2026, de 28 de mayo, de modificación de la Ley 12/2006 de Caza de Cantabria y del Decreto 66/2014 de la Reserva Regional de Caza Saja (BOE de 10/06/2026)', 'https://boe.es/boe/dias/2026/06/10/pdfs/BOE-A-2026-12522.pdf'],
+    ],
+    tags: ['cantabria', 'jabali'],
     programs: [],
   },
 ];
