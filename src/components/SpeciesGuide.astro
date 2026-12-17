@@ -4,12 +4,10 @@
 import { u } from '../lib/url.js';
 import { contact } from '../data/site.js';
 import SpeciesMap from './SpeciesMap.astro';
-import { lang } from '../i18n/index.js';
 const { data } = Astro.props;
-// Guía práctica (calendario de temporadas y consejos): mientras no esté traducida, solo en español.
-const practical = (data.seasons || data.tips) && (lang() === 'es' || data.practicalAll);
+// Guía práctica (calendario de temporadas y consejos), traducida en <idioma>/88-practica.json.
+const practical = Boolean(data.seasons || data.tips);
 const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-const MONTHS_FULL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 // Iconos de línea de los consejos.
 const ICONS = {
   metodo: '<circle cx="8" cy="15" r="4.5"/><circle cx="20" cy="15" r="4.5"/><path d="M12.5 15h3M6 10.5 8.5 5h3l.5 5.5M22 10.5 19.5 5h-3l-.5 5.5"/>',
@@ -87,12 +85,12 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, m
       <div class="cal" role="table" aria-label="Temporada de caza por programa">
         <div class="cal-row cal-head" role="row">
           <span role="columnheader"></span>
-          {MONTHS.map((m, i) => <span role="columnheader" title={MONTHS_FULL[i]}><span class="m-l">{m}</span><span class="m-s" aria-hidden="true">{m[0]}</span></span>)}
+          {MONTHS.map((m, i) => <span role="columnheader"><span class="m-l">{m}</span><span class="m-s" aria-hidden="true">{i + 1}</span></span>)}
         </div>
         {data.seasons.map((r) => (
           <div class="cal-row" role="row">
             <span class="cal-name" role="rowheader">{r.href ? <a href={u(r.href)}>{r.name}</a> : r.name}<small>{r.place}</small></span>
-            {[...r.m].map((c, i) => <span role="cell" class:list={['cal-m', { on: c === 'o', best: c === 'O' }]} title={`${MONTHS_FULL[i]}: ${c === 'O' ? 'mejor época' : c === 'o' ? 'temporada abierta' : 'cerrada'}`} />)}
+            {[...r.m].map((c, i) => <span role="cell" class:list={['cal-m', { on: c === 'o', best: c === 'O' }]} />)}
           </div>
         ))}
       </div>
@@ -103,7 +101,7 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, m
 )}
 
 {practical && data.tips && (
-  <section class="g-tips">
+  <section class="g-tips" id="consejos">
     <div class="wrap">
       <div class="g-sechead">
         <span class="kicker">Guía práctica</span>

@@ -1,6 +1,7 @@
 ---
 import { programPaths } from '../../../lib/routes.js';
-import { speciesOf, speciesUrl } from '../../../data/species.js';
+import { speciesOf, speciesUrl, speciesCover } from '../../../data/species.js';
+import { speciesGuides } from '../../../data/species-guides.js';
 import { filmGroups, allFilms } from '../../../data/films.js';
 import Layout from '../../../layouts/Layout.astro';
 import Simulator from '../../../components/Simulator.astro';
@@ -58,6 +59,8 @@ const facts = [
   ['Alojamiento', p.lodging],
 ].filter(([, v]) => v);
 const spTags = speciesOf(p);
+// Tarjetas «Guía de caza» de las especies del programa (hasta tres), con enlace a los consejos de cada guía.
+const guideCards = spTags.filter((s) => speciesGuides[s.slug]?.tips).slice(0, 3);
 const unit = cat.unit ?? 'cazador';
 // Datos estructurados: el programa como viaje organizado, con su precio de partida.
 const trip = {
@@ -192,6 +195,26 @@ const trip = {
           <a class="btn outline" href={`mailto:${contact.email}?subject=${encodeURIComponent(`Presupuesto: ${p.title} (${p.countryName})`)}`}>Pedir por email</a>
         </div>
       </div></div>
+    </section>
+  )}
+
+  {guideCards.length > 0 && (
+    <section class="gcards">
+      <div class="wrap">
+        <div class="eyebrow">Guía de caza</div>
+        <div class:list={['gc-grid', `n${guideCards.length}`]}>
+          {guideCards.map((s) => (
+            <a class="gc" href={`${u(speciesUrl(s))}#consejos`}>
+              <span class="gc-img"><img class="bg" src={speciesCover(s)} alt="" aria-hidden="true" loading="lazy" /><img src={speciesCover(s)} alt={speciesGuides[s.slug].heading} loading="lazy" /></span>
+              <span class="gc-txt">
+                <span class="gc-h">{speciesGuides[s.slug].heading}</span>
+                <span class="gc-p">Cuándo ir, calibre y disparo, qué es un buen trofeo y qué llevar.</span>
+                <span class="gc-more">Leer la guía <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   )}
 
@@ -340,6 +363,24 @@ const trip = {
   .facts .sp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .sp-tags a { padding: 4px 10px; border: 1px solid var(--line); font: 500 11px var(--label); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: .2s; }
   .sp-tags a:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .gcards { padding: clamp(32px, 4vw, 56px) 0 0; }
+  .gc-grid { display: grid; gap: 18px; margin-top: 14px; }
+  .gc-grid.n1 { max-width: 980px; }
+  .n1 .gc { flex-direction: row; }
+  .n1 .gc-img { flex: 0 0 52%; height: 260px; }
+  .n1 .gc-txt { justify-content: center; padding: 28px 32px; }
+  .gc-grid.n2 { grid-template-columns: repeat(2, 1fr); }
+  .gc-grid.n3 { grid-template-columns: repeat(3, 1fr); }
+  .gc { display: flex; flex-direction: column; overflow: hidden; background: #15110d; color: #f2efe8; text-decoration: none; border-top: 3px solid var(--red); transition: transform .2s, box-shadow .2s; }
+  .gc:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -20px rgba(0, 0, 0, .55); }
+  .gc-img { position: relative; display: block; height: 230px; overflow: hidden; }
+  .gc-img img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+  .gc-img img.bg { position: absolute; inset: 0; object-fit: cover; filter: blur(18px); transform: scale(1.1); opacity: .6; }
+  .gc-txt { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; }
+  .gc-h { font: 500 clamp(26px, 2.4vw, 34px)/1.1 var(--display); }
+  .gc-p { font-size: 15px; line-height: 1.5; color: rgba(242, 239, 232, .85); }
+  .gc-more { font: 500 11px var(--label); letter-spacing: .2em; text-transform: uppercase; color: #e8545d; }
+  @media (max-width: 860px) { .gc-grid.n2, .gc-grid.n3 { grid-template-columns: 1fr; } .n1 .gc { flex-direction: column; } .n1 .gc-img { flex: none; height: 230px; } }
   .ask-box { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 40px; align-items: center; border: 1px solid var(--line); border-left: 2px solid var(--red); background: var(--char); padding: clamp(24px, 3vw, 44px); }
   .ask h2 { font-size: clamp(30px, 3vw, 42px); margin: 10px 0 12px; }
   .ask p { margin: 0; color: var(--stone); max-width: 60ch; }

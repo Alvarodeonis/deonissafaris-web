@@ -136,6 +136,6 @@ export function autoGuide(sp, seo, hand = {}) {
     prices: prices && hand.priceNote ? { ...prices, note: hand.priceNote } : prices,
     faq: hand.faq ?? seo?.faq ?? [],
     hero: hand.hero ?? speciesCover(sp),
-    seasons: hand.seasons, seasonNote: hand.seasonNote, tips: hand.tips, tipsHeading: hand.tipsHeading, practicalAll: hand.practicalAll,
+    seasons: hand.seasons, seasonNote: hand.seasonNote, tips: hand.tips, tipsHeading: hand.tipsHeading,
   };
 }
