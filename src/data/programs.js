@@ -231,16 +231,16 @@ export const programs = [
       currency: 'EUR',
       hunters: { min: 1, max: 4 },
       packages: [
-        { id: '1x1', label: '1×1 · un guía por cazador', days: 7, price: 750 },
-        { id: '2x1', label: '2×1 · dos cazadores por guía', days: 7, price: 750, hunterStep: 2 },
+        { id: '1x1', label: '1×1 · un guía por cazador', days: 7, price: 750, minTrophies: 6, minHint: 'En 1×1 se cazan como mínimo 6 machos por cazador. Indique cuántos espera de cada medida: cada macho paga su tasa de abate.' },
+        { id: '2x1', label: '2×1 · dos cazadores por guía', days: 7, price: 750, hunterStep: 2, minTrophies: 4, minHint: 'En 2×1 se cazan como mínimo 4 machos por cazador. Indique cuántos espera de cada medida: cada macho paga su tasa de abate.' },
       ],
       companions: [
         { label: 'Acompañante en habitación compartida', price: 690, per: 'trip' },
         { label: 'Acompañante en habitación individual', price: 990, per: 'trip' },
       ],
       trophies: [
-        { name: 'Macho de 20 a 24 cm', price: 1190 },
-        { name: 'Macho de más de 24 cm', price: 1490 },
+        { name: 'Macho de 20 a 24 cm', price: 1190, max: 40 },
+        { name: 'Macho de más de 24 cm', price: 1490, max: 40 },
       ],
       fees: [
         { id: 'docs', label: 'Documentación de caza', price: 80, per: 'hunter' },
@@ -494,7 +494,9 @@ export const fromPrice = (p) => {
       .map((r) => parsePrice(r[1] || '')).filter((x) => x && x.amount >= 500);
     return ps.length ? ps.reduce((a, c) => (c.amount < a.amount ? c : a)) : null;
   }
-  const prices = s.packages.flatMap((k) => (k.tiers ? k.tiers.map((t) => t.price) : [k.price]));
+  // Si el paquete obliga a un mínimo de animales (p. ej. 6 machos en 1×1), el «desde» los incluye.
+  const cheapest = Math.min(...(s.trophies || []).map((t) => t.price));
+  const prices = s.packages.flatMap((k) => (k.tiers ? k.tiers.map((t) => t.price) : [k.price + (k.minTrophies ? k.minTrophies * cheapest : 0)]));
   return { amount: Math.min(...prices), currency: s.currency };
 };
 

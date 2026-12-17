@@ -54,6 +54,7 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
           <fieldset>
             <legend>3 · Animales adicionales</legend>
             <p class="hint">Tasas de abate por animal, además de los incluidos en el paquete.</p>
+            {s.packages.some((k) => k.minTrophies) && <p class="min-hint" id="min-hint"></p>}
             <div class="trophies">
               {s.trophies.map((t, i) => [
                 t.group && t.group !== s.trophies[i - 1]?.group && <p class="t-group">{t.group}</p>,
@@ -173,12 +174,14 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
   .btn.wa:hover { background: #1fb457; border-color: #1fb457; }
   .warn { margin: 0 0 14px; padding: 12px 14px; border: 1px solid rgba(216,30,42,.5); background: rgba(191,18,29,.1); font-size: 14px; line-height: 1.5; color: var(--bone); }
   .warn b { font-weight: 500; }
+  .min-hint { margin: -6px 0 14px; font-size: 14px; color: var(--ink, #1d1a16); font-weight: 500; }
+  .min-hint:empty { display: none; }
   .disclaimer { font-size: 12px; color: var(--stone); margin: 10px 0 0; line-height: 1.5; }
 </style>
 
 <script>
   type Fee = { id: string; label: string; price: number; per: string; optional?: boolean; checked?: boolean };
-  type Pkg = { id: string; label: string; days: number; price?: number; tiers?: { min: number; max: number; price: number }[]; includedTrophies?: number; hunterStep?: number; feeOverrides?: Record<string, number> };
+  type Pkg = { id: string; label: string; days: number; price?: number; tiers?: { min: number; max: number; price: number }[]; includedTrophies?: number; minTrophies?: number; minHint?: string; hunterStep?: number; feeOverrides?: Record<string, number> };
 
   const root = document.querySelector<HTMLElement>('[data-sim]')!;
   const cfg = JSON.parse(root.dataset.sim!);
@@ -202,6 +205,10 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
     return t.price;
   };
   const step = () => pkg().hunterStep ?? 1;
+  // Mínimo de animales por cazador (p. ej. 6 machos en 1×1): el contador no baja de ahí.
+  const need = () => (pkg().minTrophies ?? 0) * state.hunters;
+  const tSum = () => state.trophies.reduce((a, b) => a + b, 0);
+  const enforceMin = () => { const d = need() - tSum(); if (d > 0) state.trophies[0] += d; };
 
   function compute() {
     const k = pkg();
@@ -246,7 +253,10 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
   }
 
   function render() {
+    enforceMin();
     const k = pkg();
+    const mh = root.querySelector('#min-hint');
+    if (mh) mh.textContent = k.minHint ? tt(k.minHint) : '';
     cfg.packages.forEach((p: Pkg) => {
       const el = root.querySelector(`[data-pkg-price="${p.id}"]`)!;
       el.textContent = p.tiers ? `${fmt(unitPrice(p, state.hunters))} / ${tt('cazador')}` : `${fmt(p.price!)} / ${tt('cazador')}`;
@@ -260,7 +270,7 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
       const [val, min, max] = key === 'hunters'
         ? [state.hunters, cfg.hunters.min, cfg.hunters.max]
         : key.startsWith('comp-') ? [state.comps[+key.slice(5)], 0, 10]
-        : key.startsWith('f-') ? [state.qty[key.slice(2)], 0, state.hunters] : [state.trophies[+key.slice(2)], 0, cfg.trophies[+key.slice(2)].max ?? 5];
+        : key.startsWith('f-') ? [state.qty[key.slice(2)], 0, state.hunters] : [state.trophies[+key.slice(2)], tSum() <= need() ? state.trophies[+key.slice(2)] : 0, cfg.trophies[+key.slice(2)].max ?? 5];
       st.querySelector('output')!.textContent = String(val);
       (st.querySelector('[data-d="-1"]') as HTMLButtonElement).disabled = val <= min;
       (st.querySelector('[data-d="1"]') as HTMLButtonElement).disabled = val >= max;
