@@ -1,0 +1,14 @@
+---
+// Foto de noticia sin recortar: la foto entera encima de una copia difuminada que llena el hueco.
+const { src, alt, eager = false } = Astro.props;
+---
+<span class="nph">
+  <img class="nph-bg" src={src} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} />
+  <img class="nph-fg" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+</span>
+
+<style>
+  .nph { position: relative; display: block; overflow: hidden; background: #1b1a17; width: 100%; height: 100%; }
+  .nph-bg { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(22px) brightness(.55) saturate(1.1); }
+  .nph-fg { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+</style>

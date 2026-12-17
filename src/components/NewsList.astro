@@ -3,6 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import { DRAFT, sections, inSection, tags, usedTags, newsUrl, sectionUrl, tagUrl, sectionOf, fmtDate } from '../data/news.js';
 import { u } from '../lib/url.js';
+import NewsPhoto from './NewsPhoto.astro';
 const { title, metaTitle, description, eyebrow, intro, items, crumbs = [], current } = Astro.props;
 const [first, ...rest] = items;
 ---
@@ -10,13 +11,17 @@ const [first, ...rest] = items;
   <section class="nw-head">
     <div class="wrap">
       <div class="crumbs"><a href={u()}>Inicio</a>{crumbs.map(([n, p], i) => i < crumbs.length - 1 ? <><span>/</span><a href={u(p)}>{n}</a></> : <><span>/</span>{n}</>)}</div>
-      <div class="eyebrow">{eyebrow}</div>
-      <h1>{title}</h1>
-      <p class="lead">{intro}</p>
+      <div class="hrow">
+        <div>
+          <div class="eyebrow">{eyebrow}</div>
+          <h1>{title}</h1>
+        </div>
+        <p class="lead">{intro}</p>
+      </div>
       <nav class="chips" aria-label="Secciones">
         <a href={u('noticias')} class:list={[{ on: !current }]}>Todas</a>
         {sections.map((s) => inSection(s.slug).length
-          ? <a href={u(sectionUrl(s))} class:list={[{ on: current === s.slug }]}>{s.name} <small>{inSection(s.slug).length}</small></a>
+          ? <a href={u(sectionUrl(s))} class:list={[{ on: current === s.slug }]}>{s.name}<small>{inSection(s.slug).length}</small></a>
           : <span class="off" title="Próximamente">{s.name}</span>)}
       </nav>
     </div>
@@ -26,61 +31,72 @@ const [first, ...rest] = items;
     <div class="wrap">
       {first && (
         <a class="lead-card" href={u(newsUrl(first))}>
-          <img src={first.image} alt={first.imageAlt} />
+          <div class="ph"><NewsPhoto src={first.image} alt={first.imageAlt} eager /></div>
           <div class="txt">
-            <div class="meta"><span class="sec">{sectionOf(first.section).name}</span> · {first.region} · <time datetime={first.date}>{fmtDate(first.date)}</time></div>
+            <span class="pill">{sectionOf(first.section).name}</span>
             <h2>{first.title}</h2>
             <p>{first.desc}</p>
-            <span class="more">Leer la noticia →</span>
+            <div class="foot"><span>{first.region} · <time datetime={first.date}>{fmtDate(first.date)}</time></span><span class="more">Leer →</span></div>
           </div>
         </a>
       )}
       <div class="grid">
         {rest.map((n) => (
           <a class="card" href={u(newsUrl(n))}>
-            <img src={n.image} alt={n.imageAlt} loading="lazy" />
-            <div class="meta"><span class="sec">{sectionOf(n.section).name}</span> · {n.region} · <time datetime={n.date}>{fmtDate(n.date)}</time></div>
-            <h3>{n.title}</h3>
-            <p>{n.desc}</p>
+            <div class="ph"><NewsPhoto src={n.image} alt={n.imageAlt} /><span class="pill">{sectionOf(n.section).name}</span></div>
+            <div class="body">
+              <h3>{n.title}</h3>
+              <p>{n.desc}</p>
+              <div class="foot"><span>{n.region} · <time datetime={n.date}>{fmtDate(n.date)}</time></span><span class="more">Leer →</span></div>
+            </div>
           </a>
         ))}
       </div>
       <div class="tags">
         <h2>Buscar por tema</h2>
-        <div>{usedTags().map((t) => <a href={u(tagUrl(t))} class:list={[{ on: current === t }]}>{tags[t]}</a>)}</div>
+        <div>{usedTags().map((t) => <a href={u(tagUrl(t))} class:list={[{ on: current === t }]}># {tags[t]}</a>)}</div>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .nw-head { padding-block: var(--page-top) 10px; }
-  .nw-head h1 { font-size: clamp(44px, 5vw, 72px); margin: 10px 0 12px; }
-  .lead { max-width: 760px; font-size: 18px; color: var(--stone); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
-  .chips a, .chips .off { padding: 8px 14px; border: 1px solid var(--line); font: 500 12px var(--label); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--bone); }
-  .chips a.on { background: var(--red); border-color: var(--red); color: #fff; }
-  .chips a:hover:not(.on) { border-color: var(--red); color: var(--red); }
-  .chips small { opacity: .7; margin-left: 4px; }
-  .chips .off { color: var(--stone); opacity: .55; cursor: default; }
-  .nw-list { padding-top: 30px; }
-  .meta { font: 500 12px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--stone); }
-  .sec { color: var(--red); }
-  .lead-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px; align-items: center; text-decoration: none; color: inherit; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
-  .lead-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #1b1a17; }
-  .lead-card h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.1; margin: 12px 0; }
-  .lead-card p { font-size: 17px; color: var(--stone); }
-  .more { display: inline-block; margin-top: 10px; font: 500 12px var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 34px; padding: 36px 0; }
-  .card { text-decoration: none; color: inherit; }
-  .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #1b1a17; margin-bottom: 14px; }
-  .card h3 { font-size: 26px; line-height: 1.15; margin: 8px 0; }
-  .card p { color: var(--stone); font-size: 15.5px; }
-  .card:hover h3, .lead-card:hover h2 { color: var(--red); }
-  .tags { border-top: 1px solid var(--line); padding: 28px 0 10px; }
-  .tags h2 { font-size: 26px; margin-bottom: 14px; }
-  .tags div { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags a { padding: 7px 13px; background: var(--char); font-size: 14px; text-decoration: none; color: var(--bone); }
-  .tags a.on, .tags a:hover { background: var(--red); color: #fff; }
-  @media (max-width: 860px) { .lead-card { grid-template-columns: 1fr; gap: 18px; } }
+  .nw-head { padding-block: var(--page-top) 6px; }
+  .hrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: end; }
+  .nw-head h1 { font-size: clamp(44px, 5.4vw, 80px); line-height: 1; margin: 10px 0 0; }
+  .lead { font-size: 17px; color: var(--stone); margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .chips a, .chips .off { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--char); font: 500 14px var(--label); text-decoration: none; color: var(--bone); transition: background .2s, color .2s; }
+  .chips a.on { background: var(--red); color: #fff; }
+  .chips a:hover:not(.on) { background: var(--bone); color: var(--black); }
+  .chips small { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 999px; background: rgba(0,0,0,.12); font-size: 12px; }
+  .chips a.on small { background: rgba(255,255,255,.25); }
+  .chips .off { opacity: .45; cursor: default; }
+  .nw-list { padding-top: 34px; }
+  .pill { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--red); color: #fff; font: 600 11px var(--label); letter-spacing: .14em; text-transform: uppercase; }
+  .foot { display: flex; justify-content: space-between; gap: 12px; align-items: center; font: 500 13px var(--label); color: var(--stone); }
+  .more { color: var(--red); font-weight: 600; white-space: nowrap; }
+  .lead-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border-radius: 18px; overflow: hidden; background: #191714; color: #f2efe8; text-decoration: none; box-shadow: 0 18px 50px rgba(0,0,0,.18); transition: transform .3s, box-shadow .3s; }
+  .lead-card .ph { aspect-ratio: 3 / 2; }
+  .lead-card .pill { align-self: flex-start; }
+  .lead-card .txt { padding: clamp(26px, 3.4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .lead-card h2 { font: 600 clamp(26px, 2.5vw, 38px)/1.12 var(--label); letter-spacing: -.01em; margin: 0; color: #fff; }
+  .lead-card p { color: #d6d1c6; font-size: 17px; margin: 0; }
+  .lead-card .foot { color: #bdb7aa; margin-top: 8px; }
+  .lead-card .more { color: #ff6b6b; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px; padding: 30px 0 40px; }
+  .card { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 6px 24px rgba(0,0,0,.08); transition: transform .3s, box-shadow .3s; }
+  .card .ph { position: relative; aspect-ratio: 16 / 10; }
+  .card .ph .pill { position: absolute; top: 14px; left: 14px; }
+  .card .body { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { font: 600 21px/1.25 var(--label); margin: 0; color: var(--bone); }
+  .card p { color: var(--stone); font-size: 15.5px; margin: 0 0 auto; }
+  .card .foot { padding-top: 12px; border-top: 1px solid var(--line); margin-top: 8px; }
+  .card:hover, .lead-card:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(0,0,0,.2); }
+  .tags { padding: 10px 0 10px; }
+  .tags h2 { font-size: 30px; margin-bottom: 14px; }
+  .tags div { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags a { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); font: 500 14px var(--label); text-decoration: none; color: var(--bone); }
+  .tags a.on, .tags a:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  @media (max-width: 900px) { .hrow { grid-template-columns: 1fr; gap: 14px; } .lead-card { grid-template-columns: 1fr; } }
 </style>

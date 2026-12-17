@@ -3,6 +3,7 @@
 // etiquetas y, si toca un destino, nuestros programas. Lleva marcado NewsArticle para Google.
 import Layout from '../../../layouts/Layout.astro';
 import ProgramCard from '../../../components/ProgramCard.astro';
+import NewsPhoto from '../../../components/NewsPhoto.astro';
 import { DRAFT, news, sectionOf, tags, newsUrl, sectionUrl, tagUrl, fmtDate, sorted } from '../../../data/news.js';
 import { programs } from '../../../data/programs.js';
 import { contact } from '../../../data/site.js';
@@ -35,38 +36,45 @@ const schema = [{
 }];
 const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, tengo una duda sobre la noticia «${n.title}».`)}`;
 ---
-<Layout title={n.title} description={n.desc} image={n.image} ogType="article" noindex={DRAFT} onlyLangs={['es']} schema={schema}
+<Layout title={n.title} description={n.desc} image={n.image} ogType="article" noindex={DRAFT} onlyLangs={['es']} schema={schema} transparentHeader
   crumbs={[['Noticias', 'noticias'], [sec.name, sectionUrl(sec)], [n.title, newsUrl(n)]]}>
   <article class="nw">
-    <header class="wrap nw-top">
-      <div class="crumbs"><a href={u()}>Inicio</a><span>/</span><a href={u('noticias')}>Noticias</a><span>/</span><a href={u(sectionUrl(sec))}>{sec.name}</a></div>
-      <div class="meta"><a class="sec" href={u(sectionUrl(sec))}>{sec.name}</a> · {n.region}</div>
-      <h1>{n.title}</h1>
-      <p class="lead">{n.lead}</p>
-      <div class="dates">
-        Publicada el <time datetime={n.date}>{fmtDate(n.date)}</time>
-        {n.updated && n.updated !== n.date && <> · Actualizada el <time datetime={n.updated}>{fmtDate(n.updated)}</time></>}
-        · Redacción de Onís Safaris
+    <section class="nw-hero dark">
+      <img class="hbg" src={n.image} alt="" aria-hidden="true" />
+      <div class="wrap hgrid">
+        <div class="htxt">
+          <div class="crumbs"><a href={u()}>Inicio</a><span>/</span><a href={u('noticias')}>Noticias</a><span>/</span><a href={u(sectionUrl(sec))}>{sec.name}</a></div>
+          <div class="pills"><a class="pill" href={u(sectionUrl(sec))}>{sec.name}</a><span class="pill ghost">{n.region}</span></div>
+          <h1>{n.title}</h1>
+          <div class="dates">
+            <time datetime={n.date}>{fmtDate(n.date)}</time>
+            {n.updated && n.updated !== n.date && <> · Actualizada el <time datetime={n.updated}>{fmtDate(n.updated)}</time></>}
+            · Redacción de Onís Safaris
+          </div>
+        </div>
+        <figure class="hpic"><img src={n.image} alt={n.imageAlt} /></figure>
       </div>
-    </header>
-
-    <figure class="wrap pic"><img src={n.image} alt={n.imageAlt} /></figure>
+    </section>
 
     <div class="wrap cols">
       <div class="main">
+        <p class="lead">{n.lead}</p>
         <aside class="changes">
           <h2>Qué cambia para usted</h2>
-          <ul>{n.changes.map((c) => <li>{c}</li>)}</ul>
+          <ol>{n.changes.map((c) => <li>{c}</li>)}</ol>
         </aside>
         <div class="body">{n.body.map((p) => <p set:html={p} />)}</div>
 
         <div class="src">
-          <h2>Fuente oficial</h2>
-          <ul>{n.sources.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener">{name} ↗</a></li>)}</ul>
-          <p class="note">Esta noticia resume la norma; lo que vale es el texto publicado en el boletín oficial.</p>
+          <div class="ico" aria-hidden="true">§</div>
+          <div>
+            <h2>Fuente oficial</h2>
+            <ul>{n.sources.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener">{name} ↗</a></li>)}</ul>
+            <p class="note">Esta noticia resume la norma; lo que vale es el texto publicado en el boletín oficial.</p>
+          </div>
         </div>
 
-        <div class="tagrow">{n.tags.map((t) => <a href={u(tagUrl(t))}>{tags[t]}</a>)}</div>
+        <div class="tagrow">{n.tags.map((t) => <a href={u(tagUrl(t))}># {tags[t]}</a>)}</div>
       </div>
 
       <aside class="side">
@@ -89,48 +97,63 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, t
     {more.length > 0 && (
       <section class="wrap more">
         <h2>Más noticias</h2>
-        <ul>{more.map((x) => <li><a href={u(newsUrl(x))}><span class="meta">{sectionOf(x.section).name} · {fmtDate(x.date)}</span><b>{x.title}</b></a></li>)}</ul>
+        <div class="mgrid">{more.map((x) => (
+          <a href={u(newsUrl(x))}>
+            <div class="ph"><NewsPhoto src={x.image} alt={x.imageAlt} /></div>
+            <div class="mt"><span class="pill sm">{sectionOf(x.section).name}</span><b>{x.title}</b><span class="d">{fmtDate(x.date)}</span></div>
+          </a>
+        ))}</div>
       </section>
     )}
   </article>
 </Layout>
 
 <style>
-  .nw-top { padding-top: var(--page-top); max-width: 980px; }
-  .meta { font: 500 12px var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--stone); margin-top: 18px; }
-  .sec { color: var(--red); text-decoration: none; }
-  h1 { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.06; margin: 12px 0 18px; }
-  .lead { font-size: 20px; line-height: 1.55; }
-  .dates { margin-top: 16px; font-size: 14px; color: var(--stone); }
-  .pic { margin-top: 30px; }
-  .pic img { width: 100%; max-height: 620px; object-fit: contain; background: #1b1a17; }
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; margin-top: 40px; }
-  .changes { background: var(--char); border-left: 4px solid var(--red); padding: 24px 28px; }
-  .changes h2 { font-size: 28px; margin-bottom: 10px; }
-  .changes ul { margin: 0; padding-left: 20px; }
-  .changes li { margin: 8px 0; font-size: 16.5px; line-height: 1.5; }
-  .body { margin-top: 30px; }
-  .body p { font-size: 18px; line-height: 1.7; margin: 0 0 18px; max-width: 720px; }
-  .src { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 22px; }
-  .src h2 { font-size: 24px; margin-bottom: 8px; }
-  .src ul { padding-left: 18px; margin: 0; }
+  .nw-hero { position: relative; overflow: hidden; padding: calc(var(--page-top) - 40px) 0 56px; background: #141210; }
+  .hbg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(30px) brightness(.38) saturate(1.15); }
+  .hgrid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .crumbs, .crumbs a { color: #cfc9bd; }
+  .pills { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
+  .pill { display: inline-block; padding: 7px 13px; border-radius: 999px; background: var(--red); color: #fff; font: 600 11px var(--label); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+  .pill.ghost { background: rgba(255,255,255,.14); backdrop-filter: blur(6px); }
+  .pill.sm { padding: 5px 10px; font-size: 10px; }
+  h1 { font: 600 clamp(32px, 3.6vw, 54px)/1.08 var(--label); letter-spacing: -.015em; color: #fff; margin: 0; }
+  .dates { margin-top: 22px; font: 500 14px var(--label); color: #cfc9bd; }
+  .hpic { margin: 0; }
+  .hpic img { display: block; width: 100%; max-height: 520px; object-fit: contain; border-radius: 16px; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; margin-top: 48px; }
+  .lead { font-size: 21px; line-height: 1.55; font-weight: 500; margin: 0 0 30px; max-width: 760px; }
+  .changes { background: #fff; border-radius: 18px; padding: 28px 30px; box-shadow: 0 8px 30px rgba(0,0,0,.07); }
+  .changes h2 { font: 600 22px var(--label); margin-bottom: 14px; }
+  .changes ol { list-style: none; margin: 0; padding: 0; counter-reset: c; display: grid; gap: 12px; }
+  .changes li { counter-increment: c; display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; font-size: 16.5px; line-height: 1.5; }
+  .changes li::before { content: counter(c); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; font: 600 15px var(--label); }
+  .body { margin-top: 34px; }
+  .body p { font-size: 18px; line-height: 1.75; margin: 0 0 20px; max-width: 740px; }
+  .src { display: flex; gap: 18px; margin-top: 30px; padding: 24px 26px; border-radius: 16px; background: var(--char); }
+  .src .ico { flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--bone); color: var(--black); font: 600 22px var(--display); }
+  .src h2 { font: 600 18px var(--label); margin-bottom: 6px; }
+  .src ul { padding: 0; margin: 0; list-style: none; }
   .src li { margin: 6px 0; }
-  .src a { color: var(--red); }
-  .note { font-size: 14px; color: var(--stone); margin-top: 10px; }
-  .tagrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .tagrow a { padding: 7px 13px; background: var(--char); font-size: 14px; text-decoration: none; color: var(--bone); }
-  .tagrow a:hover { background: var(--red); color: #fff; }
-  .side .ask { position: sticky; top: 140px; border: 1px solid var(--line); padding: 24px; }
-  .ask h3 { font-size: 26px; margin-bottom: 8px; }
-  .ask p { font-size: 15.5px; color: var(--stone); margin-bottom: 16px; }
-  .btn { display: inline-block; background: #1f8f4e; color: #fff; padding: 12px 16px; text-decoration: none; font: 500 12px var(--label); letter-spacing: .12em; text-transform: uppercase; }
-  .progs, .more { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 32px; }
-  .progs h2, .more h2 { font-size: 34px; margin-bottom: 20px; }
+  .src a { color: var(--red); font-weight: 500; }
+  .note { font-size: 14px; color: var(--stone); margin: 10px 0 0; }
+  .tagrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .tagrow a { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); font: 500 14px var(--label); text-decoration: none; color: var(--bone); }
+  .tagrow a:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .side .ask { position: sticky; top: 140px; border-radius: 18px; padding: 26px; background: #191714; color: #f2efe8; }
+  .ask h3 { font: 600 22px var(--label); margin-bottom: 8px; color: #fff; }
+  .ask p { font-size: 15.5px; color: #d6d1c6; margin-bottom: 18px; }
+  .btn { display: block; text-align: center; background: #1f8f4e; color: #fff; padding: 13px 16px; border-radius: 999px; text-decoration: none; font: 600 13px var(--label); letter-spacing: .06em; }
+  .progs, .more { margin-top: 64px; }
+  .progs h2, .more h2 { font-size: 36px; margin-bottom: 22px; }
   .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
-  .all { display: inline-block; margin-top: 18px; color: var(--red); font: 500 13px var(--label); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
-  .more ul { list-style: none; padding: 0; margin: 0; }
-  .more li a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
-  .more b { display: block; font: 500 23px/1.25 var(--display); margin-top: 4px; }
-  .more a:hover b { color: var(--red); }
-  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; gap: 24px; } .side .ask { position: static; } }
+  .all { display: inline-block; margin-top: 18px; color: var(--red); font: 600 14px var(--label); text-decoration: none; }
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .mgrid a { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.08); text-decoration: none; color: inherit; transition: transform .3s; }
+  .mgrid a:hover { transform: translateY(-4px); }
+  .mgrid .ph { aspect-ratio: 16 / 9; }
+  .mt { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .mt b { font: 600 17px/1.3 var(--label); }
+  .mt .d { font-size: 13px; color: var(--stone); }
+  @media (max-width: 900px) { .hgrid { grid-template-columns: 1fr; gap: 26px; } .cols { grid-template-columns: 1fr; gap: 26px; } .side .ask { position: static; } }
 </style>
