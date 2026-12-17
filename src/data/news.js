@@ -3,9 +3,9 @@
 // resumen «Qué cambia para usted» y, si toca un destino, enlaces a nuestros programas.
 // Regla: solo hechos comprobados en la fuente oficial (BOE, boletín autonómico, DOUE, CITES).
 //
-// DRAFT = true: la sección no se indexa (noindex), no sale en el mapa del sitio ni en el menú.
-// Cuando Álvaro la apruebe, poner DRAFT = false.
-export const DRAFT = true;
+// DRAFT = true: la sección no se indexa (noindex) y no sale en el mapa del sitio.
+// Publicada el 17-12-2026 (Álvaro: «publica ya»).
+export const DRAFT = false;
 
 // Secciones fijas. `slug` va en la dirección: /noticias/<seccion>/<noticia>/
 export const sections = [
