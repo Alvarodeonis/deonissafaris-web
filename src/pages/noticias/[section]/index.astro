@@ -1,0 +1,16 @@
+---
+import NewsList from '../../../components/NewsList.astro';
+import { sections, inSection } from '../../../data/news.js';
+export const getStaticPaths = () => sections.filter((s) => inSection(s.slug).length).map((s) => ({ params: { section: s.slug }, props: { s } }));
+const { s } = Astro.props;
+---
+<NewsList
+  title={s.name}
+  metaTitle={`${s.name} · Noticias de caza`}
+  description={s.desc}
+  eyebrow="Noticias de caza"
+  intro={s.desc}
+  items={inSection(s.slug)}
+  crumbs={[['Noticias', 'noticias'], [s.name, `noticias/${s.slug}`]]}
+  current={s.slug}
+/>

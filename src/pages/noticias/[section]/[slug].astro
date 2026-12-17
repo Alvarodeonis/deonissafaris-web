@@ -1,0 +1,136 @@
+---
+// Ficha de una noticia: titular, fecha, «Qué cambia para usted», texto, fuente oficial,
+// etiquetas y, si toca un destino, nuestros programas. Lleva marcado NewsArticle para Google.
+import Layout from '../../../layouts/Layout.astro';
+import ProgramCard from '../../../components/ProgramCard.astro';
+import { DRAFT, news, sectionOf, tags, newsUrl, sectionUrl, tagUrl, fmtDate, sorted } from '../../../data/news.js';
+import { programs } from '../../../data/programs.js';
+import { contact } from '../../../data/site.js';
+import { u } from '../../../lib/url.js';
+
+export const getStaticPaths = () => news.map((n) => ({ params: { section: n.section, slug: n.slug }, props: { n } }));
+const { n } = Astro.props;
+const sec = sectionOf(n.section);
+const progs = n.programs.map((s) => programs.find((p) => p.slug === s)).filter(Boolean);
+const more = sorted().filter((x) => x.slug !== n.slug).slice(0, 3);
+const site = Astro.site ?? new URL('https://www.deonissafaris.com');
+const url = new URL(u(newsUrl(n)) + '/', site).href;
+const home = new URL(u().replace(/\/?$/, '/'), site).href;
+const schema = [{
+  '@type': 'NewsArticle',
+  '@id': url + '#article',
+  mainEntityOfPage: { '@id': url },
+  headline: n.title,
+  description: n.desc,
+  image: [n.image],
+  datePublished: `${n.date}T09:00:00+01:00`,
+  dateModified: `${n.updated ?? n.date}T09:00:00+01:00`,
+  inLanguage: 'es-ES',
+  articleSection: sec.name,
+  keywords: n.tags.map((t) => tags[t]).join(', '),
+  author: { '@type': 'Organization', '@id': home + '#org', name: 'de Onís Safaris', url: home },
+  publisher: { '@id': home + '#org' },
+  contentLocation: { '@type': 'Place', name: n.region },
+  citation: n.sources.map(([name, href]) => ({ '@type': 'CreativeWork', name, url: href })),
+}];
+const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, tengo una duda sobre la noticia «${n.title}».`)}`;
+---
+<Layout title={n.title} description={n.desc} image={n.image} ogType="article" noindex={DRAFT} onlyLangs={['es']} schema={schema}
+  crumbs={[['Noticias', 'noticias'], [sec.name, sectionUrl(sec)], [n.title, newsUrl(n)]]}>
+  <article class="nw">
+    <header class="wrap nw-top">
+      <div class="crumbs"><a href={u()}>Inicio</a><span>/</span><a href={u('noticias')}>Noticias</a><span>/</span><a href={u(sectionUrl(sec))}>{sec.name}</a></div>
+      <div class="meta"><a class="sec" href={u(sectionUrl(sec))}>{sec.name}</a> · {n.region}</div>
+      <h1>{n.title}</h1>
+      <p class="lead">{n.lead}</p>
+      <div class="dates">
+        Publicada el <time datetime={n.date}>{fmtDate(n.date)}</time>
+        {n.updated && n.updated !== n.date && <> · Actualizada el <time datetime={n.updated}>{fmtDate(n.updated)}</time></>}
+        · Redacción de Onís Safaris
+      </div>
+    </header>
+
+    <figure class="wrap pic"><img src={n.image} alt={n.imageAlt} /></figure>
+
+    <div class="wrap cols">
+      <div class="main">
+        <aside class="changes">
+          <h2>Qué cambia para usted</h2>
+          <ul>{n.changes.map((c) => <li>{c}</li>)}</ul>
+        </aside>
+        <div class="body">{n.body.map((p) => <p set:html={p} />)}</div>
+
+        <div class="src">
+          <h2>Fuente oficial</h2>
+          <ul>{n.sources.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener">{name} ↗</a></li>)}</ul>
+          <p class="note">Esta noticia resume la norma; lo que vale es el texto publicado en el boletín oficial.</p>
+        </div>
+
+        <div class="tagrow">{n.tags.map((t) => <a href={u(tagUrl(t))}>{tags[t]}</a>)}</div>
+      </div>
+
+      <aside class="side">
+        <div class="ask">
+          <h3>¿Tiene dudas?</h3>
+          <p>Somos cazadores. Si esta norma le afecta en una cacería, pregúntenos.</p>
+          <a class="btn" href={wa} target="_blank" rel="noopener">Escríbanos por WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+
+    {progs.length > 0 && (
+      <section class="wrap progs">
+        <h2>Nuestros programas en {progs[0].countryName}</h2>
+        <div class="pgrid">{progs.map((p) => <ProgramCard p={p} />)}</div>
+        {n.country && <a class="all" href={u(n.country)}>Ver todos los programas de caza en {progs[0].countryName} →</a>}
+      </section>
+    )}
+
+    {more.length > 0 && (
+      <section class="wrap more">
+        <h2>Más noticias</h2>
+        <ul>{more.map((x) => <li><a href={u(newsUrl(x))}><span class="meta">{sectionOf(x.section).name} · {fmtDate(x.date)}</span><b>{x.title}</b></a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Layout>
+
+<style>
+  .nw-top { padding-top: var(--page-top); max-width: 980px; }
+  .meta { font: 500 12px var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--stone); margin-top: 18px; }
+  .sec { color: var(--red); text-decoration: none; }
+  h1 { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.06; margin: 12px 0 18px; }
+  .lead { font-size: 20px; line-height: 1.55; }
+  .dates { margin-top: 16px; font-size: 14px; color: var(--stone); }
+  .pic { margin-top: 30px; }
+  .pic img { width: 100%; max-height: 620px; object-fit: contain; background: #1b1a17; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; margin-top: 40px; }
+  .changes { background: var(--char); border-left: 4px solid var(--red); padding: 24px 28px; }
+  .changes h2 { font-size: 28px; margin-bottom: 10px; }
+  .changes ul { margin: 0; padding-left: 20px; }
+  .changes li { margin: 8px 0; font-size: 16.5px; line-height: 1.5; }
+  .body { margin-top: 30px; }
+  .body p { font-size: 18px; line-height: 1.7; margin: 0 0 18px; max-width: 720px; }
+  .src { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 22px; }
+  .src h2 { font-size: 24px; margin-bottom: 8px; }
+  .src ul { padding-left: 18px; margin: 0; }
+  .src li { margin: 6px 0; }
+  .src a { color: var(--red); }
+  .note { font-size: 14px; color: var(--stone); margin-top: 10px; }
+  .tagrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .tagrow a { padding: 7px 13px; background: var(--char); font-size: 14px; text-decoration: none; color: var(--bone); }
+  .tagrow a:hover { background: var(--red); color: #fff; }
+  .side .ask { position: sticky; top: 140px; border: 1px solid var(--line); padding: 24px; }
+  .ask h3 { font-size: 26px; margin-bottom: 8px; }
+  .ask p { font-size: 15.5px; color: var(--stone); margin-bottom: 16px; }
+  .btn { display: inline-block; background: #1f8f4e; color: #fff; padding: 12px 16px; text-decoration: none; font: 500 12px var(--label); letter-spacing: .12em; text-transform: uppercase; }
+  .progs, .more { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 32px; }
+  .progs h2, .more h2 { font-size: 34px; margin-bottom: 20px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .all { display: inline-block; margin-top: 18px; color: var(--red); font: 500 13px var(--label); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+  .more ul { list-style: none; padding: 0; margin: 0; }
+  .more li a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .more b { display: block; font: 500 23px/1.25 var(--display); margin-top: 4px; }
+  .more a:hover b { color: var(--red); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; gap: 24px; } .side .ask { position: static; } }
+</style>

@@ -1,0 +1,86 @@
+---
+// Portada de noticias, de una sección o de una etiqueta: cabecera, filtros y tarjetas.
+import Layout from '../layouts/Layout.astro';
+import { DRAFT, sections, inSection, tags, usedTags, newsUrl, sectionUrl, tagUrl, sectionOf, fmtDate } from '../data/news.js';
+import { u } from '../lib/url.js';
+const { title, metaTitle, description, eyebrow, intro, items, crumbs = [], current } = Astro.props;
+const [first, ...rest] = items;
+---
+<Layout title={metaTitle ?? title} description={description} crumbs={crumbs} noindex={DRAFT} onlyLangs={['es']} image={first?.image}>
+  <section class="nw-head">
+    <div class="wrap">
+      <div class="crumbs"><a href={u()}>Inicio</a>{crumbs.map(([n, p], i) => i < crumbs.length - 1 ? <><span>/</span><a href={u(p)}>{n}</a></> : <><span>/</span>{n}</>)}</div>
+      <div class="eyebrow">{eyebrow}</div>
+      <h1>{title}</h1>
+      <p class="lead">{intro}</p>
+      <nav class="chips" aria-label="Secciones">
+        <a href={u('noticias')} class:list={[{ on: !current }]}>Todas</a>
+        {sections.map((s) => inSection(s.slug).length
+          ? <a href={u(sectionUrl(s))} class:list={[{ on: current === s.slug }]}>{s.name} <small>{inSection(s.slug).length}</small></a>
+          : <span class="off" title="Próximamente">{s.name}</span>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="nw-list">
+    <div class="wrap">
+      {first && (
+        <a class="lead-card" href={u(newsUrl(first))}>
+          <img src={first.image} alt={first.imageAlt} />
+          <div class="txt">
+            <div class="meta"><span class="sec">{sectionOf(first.section).name}</span> · {first.region} · <time datetime={first.date}>{fmtDate(first.date)}</time></div>
+            <h2>{first.title}</h2>
+            <p>{first.desc}</p>
+            <span class="more">Leer la noticia →</span>
+          </div>
+        </a>
+      )}
+      <div class="grid">
+        {rest.map((n) => (
+          <a class="card" href={u(newsUrl(n))}>
+            <img src={n.image} alt={n.imageAlt} loading="lazy" />
+            <div class="meta"><span class="sec">{sectionOf(n.section).name}</span> · {n.region} · <time datetime={n.date}>{fmtDate(n.date)}</time></div>
+            <h3>{n.title}</h3>
+            <p>{n.desc}</p>
+          </a>
+        ))}
+      </div>
+      <div class="tags">
+        <h2>Buscar por tema</h2>
+        <div>{usedTags().map((t) => <a href={u(tagUrl(t))} class:list={[{ on: current === t }]}>{tags[t]}</a>)}</div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nw-head { padding-block: var(--page-top) 10px; }
+  .nw-head h1 { font-size: clamp(44px, 5vw, 72px); margin: 10px 0 12px; }
+  .lead { max-width: 760px; font-size: 18px; color: var(--stone); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chips a, .chips .off { padding: 8px 14px; border: 1px solid var(--line); font: 500 12px var(--label); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--bone); }
+  .chips a.on { background: var(--red); border-color: var(--red); color: #fff; }
+  .chips a:hover:not(.on) { border-color: var(--red); color: var(--red); }
+  .chips small { opacity: .7; margin-left: 4px; }
+  .chips .off { color: var(--stone); opacity: .55; cursor: default; }
+  .nw-list { padding-top: 30px; }
+  .meta { font: 500 12px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--stone); }
+  .sec { color: var(--red); }
+  .lead-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px; align-items: center; text-decoration: none; color: inherit; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+  .lead-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #1b1a17; }
+  .lead-card h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.1; margin: 12px 0; }
+  .lead-card p { font-size: 17px; color: var(--stone); }
+  .more { display: inline-block; margin-top: 10px; font: 500 12px var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 34px; padding: 36px 0; }
+  .card { text-decoration: none; color: inherit; }
+  .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #1b1a17; margin-bottom: 14px; }
+  .card h3 { font-size: 26px; line-height: 1.15; margin: 8px 0; }
+  .card p { color: var(--stone); font-size: 15.5px; }
+  .card:hover h3, .lead-card:hover h2 { color: var(--red); }
+  .tags { border-top: 1px solid var(--line); padding: 28px 0 10px; }
+  .tags h2 { font-size: 26px; margin-bottom: 14px; }
+  .tags div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags a { padding: 7px 13px; background: var(--char); font-size: 14px; text-decoration: none; color: var(--bone); }
+  .tags a.on, .tags a:hover { background: var(--red); color: #fff; }
+  @media (max-width: 860px) { .lead-card { grid-template-columns: 1fr; gap: 18px; } }
+</style>

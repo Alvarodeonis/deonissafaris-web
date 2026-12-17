@@ -23,7 +23,7 @@ const sg = (slug) => groups.find((g) => g.slug === slug);
 const mayorSubs = subgroups['caza-mayor'].filter((x) => speciesIn('caza-mayor', x).length);
 const lupa = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>';
 
-const { title, description: rawDesc = 'Safaris de caza internacional a medida en cinco continentes. Más de 30 años organizando cacerías en destinos que conocemos en persona.', image, transparentHeader = false, crumbs = [], schema = [], canonicalPath } = Astro.props;
+const { title, description: rawDesc = 'Safaris de caza internacional a medida en cinco continentes. Más de 30 años organizando cacerías en destinos que conocemos en persona.', image, transparentHeader = false, crumbs = [], schema = [], canonicalPath, noindex = false, onlyLangs, ogType = 'website' } = Astro.props;
 // SEO: descripción entre ~70 y 160 caracteres, cortada por palabra.
 const clean = (t) => String(t).replace(/\s+/g, ' ').trim();
 // Descripciones revisadas a mano (src/data/meta-desc.json) mandan sobre las automáticas.
@@ -39,7 +39,8 @@ const preview = /github\.io/.test(site.host);
 const L = lang();
 const relPath = stripLang(Astro.url.pathname);
 const altPath = canonicalPath ?? relPath;
-const alternates = LANGS.filter((x) => ACTIVE.includes(x.code)).map((x) => ({ ...x, href: new URL(pathIn(x.code, altPath), site).href }));
+// onlyLangs: páginas que solo existen en algunos idiomas (p. ej. noticias de España solo en español).
+const alternates = LANGS.filter((x) => ACTIVE.includes(x.code) && (!onlyLangs || onlyLangs.includes(x.code))).map((x) => ({ ...x, href: new URL(pathIn(x.code, altPath), site).href }));
 const home = new URL(u().replace(/\/?$/, '/'), site).href;
 const abs = (x) => (x ? new URL(x, site).href : undefined);
 const org = {
@@ -95,8 +96,8 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  {preview && <meta name="robots" content="noindex, follow" />}
-  <meta property="og:type" content="website" />
+  {(preview || noindex) && <meta name="robots" content="noindex, follow" />}
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="de Onís Safaris" />
   <meta property="og:locale" content={langInfo(L).og} />
   {alternates.filter((a) => a.code !== L).map((a) => <meta property="og:locale:alternate" content={a.og} />)}

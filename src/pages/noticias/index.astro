@@ -1,0 +1,13 @@
+---
+import NewsList from '../../components/NewsList.astro';
+import { sorted } from '../../data/news.js';
+---
+<NewsList
+  title="Noticias de caza"
+  metaTitle="Noticias de caza: normativa, BOE, vedas y CITES"
+  description="Noticias de caza contadas por cazadores: normativa del BOE y de las comunidades, vedas, armas, importación de trofeos y CITES, con enlace a la fuente oficial."
+  eyebrow="Actualidad cinegética"
+  intro="Lo que cambia para el cazador, explicado en claro y con el enlace a la fuente oficial: BOE, boletines autonómicos, Unión Europea y CITES."
+  items={sorted()}
+  crumbs={[['Noticias', 'noticias']]}
+/>
