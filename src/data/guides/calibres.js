@@ -45,6 +45,7 @@ export default {
     '## Lo primero: el calibre importa menos que la bala y el tiro',
     'Un ciervo abatido con un .270 bien colocado cae antes que uno herido con un .300 Magnum. Lo decimos al principio porque es lo que más se olvida: el animal lo mata el tiro en su sitio, con una bala que se abre como debe. El calibre pone el límite de lo que puede hacer, pero quien decide es el cazador.',
     'Dicho esto, el calibre sí marca diferencias. Unos llegan más planos a 300 metros, otros golpean más fuerte de cerca, otros dan un culatazo que muchos no aguantan bien. Y en varios países africanos hay mínimos legales: con un calibre por debajo, no le dejan cazar búfalo, por muy buen tirador que sea.',
+    { cartridges: true },
     '## Cómo leer el nombre de un calibre',
     'Los calibres europeos se nombran en milímetros: el primer número es el diámetro de la bala y el segundo, el largo de la vaina. Un 7×64 dispara balas de 7 mm desde una vaina de 64 mm. La R final (9,3×74 R) indica vaina con pestaña, la que usan los rifles de dos cañones y los drillings. La S del 8×68 S y la IS del 8×57 IS se refieren al diámetro de la bala alemana de 8,2 mm.',
     'Los americanos e ingleses usan pulgadas: .308 son 0,308 pulgadas (7,82 mm) y .375, 9,5 mm. Detrás va el nombre del fabricante o del inventor (Winchester, Remington, Holland & Holland, Rigby). «Magnum» indica una vaina más grande y más pólvora: más velocidad, más energía y más retroceso.',

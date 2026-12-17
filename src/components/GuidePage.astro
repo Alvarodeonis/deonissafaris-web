@@ -2,6 +2,7 @@
 // Ficha de una guía de caza: portada oscura con foto sin recortar, cifras clave, índice lateral fijo,
 // texto con tablas y recuadros, comparador de calibres (si la guía lo trae), preguntas frecuentes,
 // especies y programas relacionados. Lleva marcado Article + FAQPage para Google.
+import CartridgeLineup from './CartridgeLineup.astro';
 import Layout from '../layouts/Layout.astro';
 import ProgramCard from './ProgramCard.astro';
 import SpeciesTiles from './SpeciesTiles.astro';
@@ -32,7 +33,7 @@ const schema = [
     author: { '@type': 'Organization', '@id': home + '#org', name: 'de Onís Safaris', url: home }, publisher: { '@id': home + '#org' } },
   { '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
-const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.startsWith('### ') ? 'h3' : 'p') : Array.isArray(b) ? 'ul' : b.calibreTable ? 'cal' : b.table ? 'table' : b.tip ? 'tip' : b.note ? 'note' : b.img ? 'img' : 'p';
+const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.startsWith('### ') ? 'h3' : 'p') : Array.isArray(b) ? 'ul' : b.cartridges ? 'cart' : b.calibreTable ? 'cal' : b.table ? 'table' : b.tip ? 'tip' : b.note ? 'note' : b.img ? 'img' : 'p';
 ---
 <Layout title={g.metaTitle} description={g.desc} image={g.image} ogType="article" noindex={GUIDES_DRAFT} onlyLangs={guideLangs()} schema={schema} transparentHeader
   crumbs={[['Guías de caza', 'guias'], [g.short, guideUrl(g)]]}>
@@ -81,6 +82,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
               <tbody>{b.table.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td set:html={links(c)} />)}</tr>)}</tbody>
             </table></div>
           );
+          if (k === 'cart') return <CartridgeLineup />;
           if (k === 'cal') return (
             <div class="cal" data-cal>
               <div class="cal-chips" role="group" aria-label="Filtrar calibres">
@@ -187,7 +189,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
   .btn { display: block; text-align: center; background: var(--red); color: #fff; padding: 12px 14px; border-radius: 999px; text-decoration: none; font: 600 13px var(--label); letter-spacing: .04em; }
   .btn + .btn { margin-top: 10px; }
   .btn.alt { background: transparent; border: 1px solid rgba(255,255,255,.35); }
-  .main { max-width: 930px; }
+  .main { max-width: 930px; min-width: 0; }
   .main > p, .main > ul { max-width: 820px; }
   .main > h2 { font: 600 30px/1.2 var(--label); letter-spacing: -.01em; margin: 50px 0 16px; scroll-margin-top: 120px; }
   .main > h2:first-child { margin-top: 0; }

@@ -16,7 +16,7 @@ import { u } from '../lib/url.js';
 export const GUIDES_DRAFT = !!process.env.GUIDES_DRAFT;
 // Idiomas con las guías ya traducidas (src/i18n/text/<idioma>/91-guias.json). Añada cada idioma al terminarlo:
 // solo en estos salen las páginas, el enlace «Guías» del menú y las entradas del mapa del sitio.
-export const GUIDE_LANGS = ['es', 'en', 'de', 'fr'];
+export const GUIDE_LANGS = ['es', 'en', 'de', 'fr', 'it', 'pt', 'pl'];
 export const guides = [calibres, marcas, rececho, batida, espera, consejos];
 export const guideUrl = (g) => `guias/${g.slug}`;
 export const guideLangs = () => (GUIDES_DRAFT ? ['es'] : GUIDE_LANGS);
