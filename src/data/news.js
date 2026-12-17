@@ -7,6 +7,13 @@
 // Publicada el 17-12-2026 (Álvaro: «publica ya»).
 export const DRAFT = false;
 
+// El texto completo de cada noticia está en news-bodies*.js (por partes, para que no sea un archivo enorme).
+import { bodies } from './news-bodies.js';
+import { bodies2 } from './news-bodies-2.js';
+import { bodies3 } from './news-bodies-3.js';
+import { bodies4 } from './news-bodies-4.js';
+const allBodies = { ...bodies, ...bodies2, ...bodies3, ...bodies4 };
+
 // Secciones fijas. `slug` va en la dirección: /noticias/<seccion>/<noticia>/
 export const sections = [
   { slug: 'normativa', name: 'Normativa y BOE', desc: 'Leyes, reales decretos y órdenes que afectan al cazador: BOE, boletines autonómicos y Diario Oficial de la UE.' },
@@ -71,13 +78,6 @@ export const news = [
       'En el registro, los perros y hurones de caza figuran como «animal de uso cinegético» y llevan el número de licencia de caza del titular.',
       'Venta o cesión: tres días hábiles para comunicarla. Muerte del animal: siete días hábiles.',
     ],
-    body: [
-      'El decreto se publicó en el BOE el 13 de noviembre. Regula la identificación de los animales de compañía, pero el cazador no se libra: el propio texto explica que los perros de rehala quedaban fuera de la obligación de la Ley 7/2023 de bienestar animal y que ahora entran por la vía de la sanidad animal.',
-      'Para la norma, un perro de caza es el que pertenece a una rehala, recova o jauría, o a un titular con licencia de caza en vigor de cualquier comunidad. El hurón de caza, igual: su dueño tiene que tener licencia. Por eso el registro pedirá ese número de licencia.',
-      'Cada animal se inscribe en el registro de la comunidad donde vive. No puede estar inscrito en dos comunidades a la vez. Si se muda a otra comunidad, tiene un mes para inscribirlo allí. El decreto habla de residencia habitual: no dice nada de los viajes cortos para una montería o una batida en otra comunidad.',
-      'Hay margen para ponerse al día. Las comunidades tienen doce meses para adaptar sus registros. Después, los titulares tienen otros doce meses para actualizar los datos de sus animales. Lo que no espera es el microchip de los cachorros: desde el 2 de enero, antes de los tres meses.',
-      'Si tiene rehala, nuestro consejo es sencillo: revise que todos los perros leen bien el chip y que la ficha está a su nombre. Ahorrará disgustos cuando el registro pida la licencia.',
-    ],
     sources: [
       ['Real Decreto 986/2026, de 11 de noviembre, sobre identificación de animales de compañía (BOE núm. 283, 13/11/2026)', 'https://www.boe.es/boe/dias/2026/11/13/pdfs/BOE-A-2026-23763.pdf'],
     ],
@@ -103,13 +103,6 @@ export const news = [
       'Munición sin plomo a menos de 100 metros de embalses y humedales protegidos. Los cartuchos de postas quedan prohibidos.',
       'El arco está permitido. Las puntas no pueden llevar veneno ni explosivo ni tener forma de arpón.',
     ],
-    body: [
-      'La ley se publicó en el Boletín Oficial de la Comunidad de Madrid el 7 de julio de 2026 y en el BOE el 29 de agosto. Entra en vigor a los seis meses de su publicación en el boletín madrileño: el 7 de enero de 2027.',
-      'Es la primera vez que Madrid regula caza y pesca en una sola ley. Sustituye a la Ley de Caza de 1970 y a la de pesca fluvial de 1942. Con la ley antigua había multas de entre 1,50 y 30,05 euros; la nueva rehace todo el régimen de sanciones.',
-      'Reconoce también la figura del cazador tutelado, que caza bajo la supervisión de un cazador con licencia. Cómo se pedirá ese permiso y cuánto durará la licencia queda para un reglamento posterior.',
-      'Los titulares de cotos tendrán que tratar con la Administración por vía electrónica. La ley mantiene en vigor las órdenes de caza y pesca que ya existían.',
-      'Si caza en Madrid con licencia de otra comunidad, compruebe antes que hay convenio de reciprocidad. Sin él, su licencia no le vale allí.',
-    ],
     sources: [
       ['Ley 4/2026, de 2 de julio, de Caza y Pesca de la Comunidad de Madrid (BOE núm. 213, 29/08/2026)', 'https://www.boe.es/boe/dias/2026/08/29/pdfs/BOE-A-2026-18282.pdf'],
       ['Comunidad de Madrid · Caza y pesca', 'https://www.comunidad.madrid/medio-ambiente/caza-pesca'],
@@ -134,14 +127,10 @@ export const news = [
       'Siguen vigentes los requisitos sanitarios del trofeo y los permisos que exija Sudáfrica para cazar y exportar.',
       'Al revés: la hiena rayada y la gacela dorcas pasan del anexo C al anexo B. Sus trofeos sí necesitan ahora permiso de importación.',
     ],
-    body: [
-      'La decisión se tomó en la 20.ª Conferencia de las Partes de CITES, en Samarcanda (Uzbekistán), a finales de 2025. Las enmiendas a los apéndices se aplican desde el 5 de marzo de 2026.',
-      'La Unión Europea no aplica el CITES directamente, sino con su propio reglamento y sus anexos A, B, C y D. Por eso hacía falta un segundo paso: el Reglamento (UE) 2026/1383 de la Comisión, de 22 de junio de 2026. Se publicó en el Diario Oficial el 26 de junio y entró en vigor el 29.',
-      'La propuesta la presentó Sudáfrica: el bontebok es un antílope propio de allí, del Cabo Occidental. Si quiere añadirlo a un safari allí, consúltenos: le diremos dónde cazarlo y cómo traer el trofeo.',
-    ],
     sources: [
       ['Reglamento (UE) 2026/1383 de la Comisión, de 22 de junio de 2026 (DOUE L, 26/06/2026)', 'https://eur-lex.europa.eu/eli/reg/2026/1383/oj'],
       ['CITES · Apéndices I, II y III en vigor desde el 5 de marzo de 2026', 'https://cites.org/sites/default/files/esp/app/2026/S-Appendices-2026-03-05.pdf'],
+      ['Earth Negotiations Bulletin · resumen de la CoP20 de CITES', 'https://enb.iisd.org/convention-international-trade-endangered-species-wild-fauna-flora-cites-CoP20-summary'],
     ],
     tags: ['union-europea', 'cites', 'sudafrica', 'bontebok'],
     country: 'caza-en-africa/sudafrica',
@@ -165,11 +154,6 @@ export const news = [
       'Balas de rifle, slugs y balines de aire comprimido no están incluidos.',
       'Armas de avancarga e históricas, también réplicas, quedan exentas.',
       'Desde el 7 de junio de 2027 las tiendas tendrán que avisar en el punto de venta; desde el 7 de junio de 2028, también en la caja de cartuchos.',
-    ],
-    body: [
-      'El reglamento lo firmó la Comisión el 16 de noviembre y se publicó al día siguiente. Modifica el anexo XVII de REACH, la norma europea de sustancias químicas. Entró en vigor el 7 de diciembre de 2026, pero la prohibición general no se aplica hasta siete años después.',
-      'El tiro deportivo tiene una salida: los campos que cumplan medidas para recoger el plomo podrán seguir usando perdigón de 1,9 a 2,6 mm, siempre para tiradores federados. La Comisión lo revisará a partir de 2036.',
-      'Para el cazador de rifle no cambia nada: la Comisión dejó fuera las balas. Para el de escopeta, hay tiempo de sobra para probar acero, bismuto o tungsteno con su arma y sus distancias. Mejor hacerlo con calma que en la última temporada.',
     ],
     sources: [
       ['Reglamento (UE) 2026/2530 de la Comisión, de 16 de noviembre de 2026, sobre el plomo en perdigones (DOUE L, 17/11/2026)', 'https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202602530'],
@@ -195,16 +179,11 @@ export const news = [
       'Plazo para los Estados: 15 de enero de 2027.',
       'Cada país puede mantener la protección estricta si quiere. La directiva no obliga a cazar el lobo.',
     ],
-    body: [
-      'La Directiva (UE) 2025/1237 es de 17 de junio de 2025 y se publicó en el Diario Oficial el 24 de junio. Su contenido cabe en una línea: borra el lobo del anexo IV y lo inscribe sin excepciones en el anexo V.',
-      'En España la cuestión va por otro camino y está en los tribunales. La Ley 1/2025 sacó del Listado de especies en régimen de protección especial al lobo del norte del Duero. El Defensor del Pueblo la recurrió ante el Tribunal Constitucional en julio de 2025, y en junio de 2026 el Tribunal Superior de Justicia de Galicia le planteó también sus dudas.',
-      'Las comunidades del norte están moviendo ficha. Asturias, por ejemplo, aprobó en junio el Decreto 48/2026 para recuperar sus programas anuales de control.',
-      'Fuera de España organizamos caza de lobo en Macedonia y en Mongolia. Le contaremos qué norma aprueba España en cuanto salga en el BOE.',
-    ],
     sources: [
       ['Directiva (UE) 2025/1237, de 17 de junio de 2025, sobre el estatuto de protección del lobo (DOUE L, 24/06/2025)', 'https://boe.es/doue/2025/1237/L00001-00002.pdf'],
       ['Defensor del Pueblo · recurso de inconstitucionalidad contra la Ley 1/2025', 'https://www.defensordelpueblo.es/wp-content/uploads/2025/07/14-RI-Ley_1_2025_desperdicio-alimentario.pdf'],
       ['Poder Judicial · el TSXG pide al Constitucional que se pronuncie sobre la ley del lobo', 'https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunales-Superiores-de-Justicia/TSJ-Galicia/Noticias-Judiciales-TSJ-Galicia/El-TSXG-solicita-al-Tribunal-Constitucional-que-se-pronuncie-sobre-la-legitimidad-de-la-ley-que-rebaja-la-proteccion-del-lobo'],
+      ['Decreto 48/2026 de Asturias, modificación del II Plan de Gestión del Lobo', 'https://laadministracionaldia.inap.es/noticia.asp?id=1267592'],
     ],
     tags: ['union-europea', 'lobo', 'normativa-espana'],
     programs: ['macedonia-lobo-en-espera', 'mongolia-batidas-de-lobos'],
@@ -226,14 +205,10 @@ export const news = [
       'Ningún cerdo doméstico ha dado positivo.',
       'Dentro de la zona restringida solo cazan agentes y cazadores formados para ello, con autorización y bajo supervisión oficial.',
     ],
-    body: [
-      'Los municipios afectados son Cerdanyola del Vallès, Sant Cugat del Vallès, Sant Quirze del Vallès, Terrassa, Rubí, Molins de Rei, Sant Feliu de Llobregat, Sant Just Desvern, Barcelona, Sabadell, El Papiol, Castellbisbal y Esplugues de Llobregat.',
-      'La enfermedad no afecta a las personas, pero es devastadora para el cerdo. Por eso la lucha se hace con vallados, trampas, búsqueda de cadáveres y reducción del jabalí.',
-      'Nuestro consejo, cace donde cace: no deje restos de jabalí en el monte y avise a la autoridad si encuentra uno muerto. Y si viaja a cazar a un país con peste porcina, limpie botas, ropa y vehículo antes de volver.',
-    ],
     sources: [
       ['Ministerio de Agricultura, Pesca y Alimentación · Peste porcina africana', 'https://www.mapa.gob.es/es/ganaderia/temas/sanidad-animal-higiene-ganadera/sanidad-animal/enfermedades/peste-porcina-africana/peste_porcina_africana'],
       ['Agronews Castilla y León · resumen de la actualización del 10 de diciembre', 'https://www.agronewscastillayleon.com/peste-porcina-africana-cataluna-493-jabalies-89-focos'],
+      ['Ministerio de Agricultura · nota de actualización del 3 de septiembre de 2026', 'https://www.mapa.gob.es/dam/mapa/contenido/ganaderia/temas/sanidad-animal-e-higiene-ganadera/sanidad-animal/noticias-sanidad-animal/documentos-de-noticias/nota-actualizaci-n-situaci-n-ppa--03-09-2026-.pdf'],
     ],
     tags: ['normativa-espana', 'jabali', 'peste-porcina'],
     programs: [],
@@ -256,13 +231,9 @@ export const news = [
       'De forma excepcional se permiten visores con amplificador de luz, detectores de movimiento y cebaderos en cultivos dañados.',
       'Los propietarios de fincas con daños pueden montar esperas, con permiso del titular del terreno.',
     ],
-    body: [
-      'La Xunta lo justifica por los daños a cultivos, los accidentes de tráfico y los problemas cerca de las ciudades. Y añade otro motivo: el riesgo de que el jabalí propague la peste porcina africana.',
-      'Las anteriores emergencias fueron en 2019, 2021, 2023, 2024 y 2025, siempre por comarcas. Esta vez entran también los cotos comerciales de caza mayor.',
-      'La medida se suma a la caza normal y a los controles de daños. Si las causas desaparecen, la Xunta puede suspenderla antes, en todo o en parte.',
-    ],
     sources: [
       ['Xunta de Galicia · nota del 30 de julio de 2026 sobre la emergencia cinegética', 'https://www.xunta.gal/es/notas-de-prensa/-/nova/027216/xunta-declara-emergencia-cinegetica-temporal-toda-galicia-para-controlar-poblacion'],
+      ['Resolución de 23 de julio de 2026, emergencia cinegética en la provincia de Ourense (DOG núm. 142, 30/07/2026)', 'https://www.xunta.gal/dog/Publicados/2026/20260730/AnuncioG0760-240726-0001_es.html'],
     ],
     tags: ['galicia', 'jabali'],
     programs: [],
@@ -284,11 +255,6 @@ export const news = [
       'Método básico: esperas y recechos, a cargo de la Administración o de personal especializado.',
       'Cazadores en Reservas Regionales: podrán abatir lobo durante cacerías autorizadas de otras especies, sin pagar cuota y sin quedarse con el animal.',
       'Batidas solo en zonas donde el lobo no está de forma permanente.',
-    ],
-    body: [
-      'El decreto se publicó en el BOPA el 10 de julio de 2026 y entró en vigor a los veinte días. Modifica el apartado 7.5.a) del anexo del Decreto 23/2015, que aprobó el II Plan.',
-      'El propio preámbulo explica el porqué. En 2025 la ley sacó al lobo del norte del Duero del listado de especies protegidas, y una sentencia del Supremo anuló la norma anterior en que se apoyaban los controles.',
-      'Dentro del Parque Nacional de los Picos de Europa, el programa anual tendrá que incluir el plan de control de fauna del propio parque.',
     ],
     sources: [
       ['Decreto 48/2026, de 29 de junio, primera modificación del Decreto 23/2015 (II Plan de Gestión del Lobo de Asturias)', 'https://laadministracionaldia.inap.es/noticia.asp?id=1267592'],
@@ -313,11 +279,6 @@ export const news = [
       'Urial de Bujará: 18 ejemplares.',
       'Oso pardo del Tien Shan: hasta 10, solo donde suponga un peligro o cause daños.',
       'Temporada de Marco Polo, markhor y urial: del 1 de septiembre de 2026 al 1 de marzo de 2027.',
-    ],
-    body: [
-      'La caza de estas especies se hace con licencias especiales. Lo que se recauda va a protección del medio ambiente y a los espacios protegidos, según el propio Gobierno.',
-      'Las licencias las tramita el Comité de Protección del Medio Ambiente. Con cupos tan cortos, conviene reservar con tiempo.',
-      'El markhor y el Marco Polo necesitan además los permisos CITES de exportación e importación. Le orientamos en todo el papeleo.',
     ],
     sources: [
       ['Asia-Plus · Tajikistan sets hunting quotas for Red Book species for 2026-2027 (17/03/2026)', 'https://old.asiaplustj.info/en/news/tajikistan/society/20260317/tajikistan-sets-hunting-quotas-for-red-book-species-for-20262027'],
@@ -345,11 +306,6 @@ export const news = [
       'Prohibidos la ballesta, los visores térmicos y nocturnos en caza menor, y los cartuchos de postas en caza mayor.',
       'Monterías y ganchos: solicitud al menos 10 días hábiles antes y señalización 3 días antes.',
     ],
-    body: [
-      'Para el corzo, los machos se cazan del 1 al 30 de septiembre y del 1 de abril al 31 de julio, a rececho, aguardo o espera. Las hembras, del 1 de diciembre al 21 de febrero. La cabra montés, ambos sexos del 15 de octubre al 15 de enero, y solo machos en marzo.',
-      'La tórtola europea se caza en media veda el 22 y el 23 de agosto, solo en cotos autorizados y con un tope de extracción del 1,5 %. La codorniz queda para la media veda o para cuarteles comerciales con autorización.',
-      'Una novedad práctica: si usó la aplicación de precinto digital, puede no hacer falta la ficha de resultados. Y el arruí pasa a figurar como especie exótica invasora.',
-    ],
     sources: [
       ['Orden de períodos hábiles de caza y vedas 2026-2027 de Castilla-La Mancha (texto firmado, 29/05/2026)', 'https://transparencia.castillalamancha.es/sites/default/files/2026-06/12.%20Orden_Vedas_Caza_2026_2027%20firmada.pdf'],
     ],
@@ -374,11 +330,6 @@ export const news = [
       'Liebre: solo jueves, sábados, domingos y festivos, y dos por cazador y día con arma.',
       'Porrón europeo y silbón europeo: dos de cada por cazador y día en toda Andalucía.',
       'Media veda: del 22 de agosto al 27 de septiembre.',
-    ],
-    body: [
-      'La perdiz con reclamo va por grupos de provincias: del 18 de enero al 28 de febrero en el primero, hasta el 7 de marzo en el segundo y hasta el 13 de marzo en el tercero. En cotos por encima de 1.500 metros, del 10 de febrero al 23 de marzo.',
-      'Las acuáticas se cazan del 11 de octubre al 31 de enero, salvo en el entorno de Doñana, que empieza el 15 de noviembre. La tórtola europea tiene cuatro días: 22, 23, 29 y 30 de agosto, y otras fechas en la costa de Cádiz.',
-      'Atención a la codorniz: si no se entrega el informe de capturas antes del 1 de octubre, puede costar el cupo de temporadas futuras.',
     ],
     sources: [
       ['Resolución de 1 de junio de 2026, periodos hábiles de caza 2026/2027 (BOJA núm. 108, 08/06/2026)', 'https://revistajaraysedal.es/wp-content/uploads/2026/06/boja26-108-00008-7544-01-00338779.pdf'],
@@ -405,11 +356,6 @@ export const news = [
       'Sarrio a rececho: del segundo domingo de septiembre al tercer domingo de diciembre.',
       'Tórtola: solo el 22 de agosto y el 5 de septiembre de 2026.',
     ],
-    body: [
-      'La caza menor general va del tercer domingo de octubre al cuarto domingo de enero. Jabalí, ciervo, gamo y muflón, del tercer domingo de septiembre al cuarto domingo de febrero; las esperas de jabalí, todo el año.',
-      'La cabra montés macho se caza del primer domingo de octubre al 31 de mayo, y la hembra hasta el 31 de marzo. El corzo macho, del 1 de abril al 15 de noviembre fuera de los municipios del anexo V.',
-      'En conejo se añaden once municipios a la lista de daños, entre ellos Alagón, Ainzón y La Joyosa.',
-    ],
     sources: [
       ['Orden MAT/897/2026, de 5 de junio, Plan General de Caza 2026-2027 (BOA núm. 118, 23/06/2026)', 'https://revistajaraysedal.es/wp-content/uploads/2026/06/orden-de-vedas-de-caza-de-aragon-2026-2027.pdf'],
     ],
@@ -434,11 +380,6 @@ export const news = [
       'Venado: del 1 de septiembre al 28 de febrero, solo a rececho.',
       'Prohibidos drones, cámaras térmicas y aparatos parecidos.',
       'Tórtola común, pato colorado y paloma zurita: no se pueden cazar.',
-    ],
-    body: [
-      'El jabalí se caza en batida del 1 de septiembre al 28 de febrero, y al perreo en julio, agosto y marzo. La sorda (becada) va del 12 de octubre al 15 de febrero.',
-      'La caza menor en general se cierra el 31 de enero. Liebre y perdiz roja, el 31 de diciembre.',
-      'Las autorizaciones de los planes técnicos de 2025/2026 se prorrogan a esta temporada con las mismas capturas máximas.',
     ],
     sources: [
       ['Orden DES/07/2026, de 6 de marzo, temporada de caza 2026/2027 (BOC núm. 49, 12/03/2026)', 'https://revistajaraysedal.es/wp-content/uploads/2026/03/orden-de-vedas-caza-cantabria-2026-2027.pdf'],
@@ -465,13 +406,9 @@ export const news = [
       'Perdiz: del 18 de octubre al 6 de enero, ampliable al 7 de febrero en tecores que lo pidan.',
       'Batidas de zorro autorizadas en septiembre-octubre y enero-febrero.',
     ],
-    body: [
-      'Ciervo, gamo y muflón se cazan en régimen especial a espera del 13 de septiembre al 17 de octubre, y en todas las modalidades del 18 de octubre al 5 de enero.',
-      'Varias aves quedan vedadas, entre ellas la tórtola turca, el pato cuchara, la paloma bravía y la zurita.',
-      'Recuerde que, además, rige la emergencia cinegética por el jabalí en toda Galicia hasta julio de 2027.',
-    ],
     sources: [
       ['Xunta de Galicia · nota sobre la temporada de caza 2026-2027', 'https://www.xunta.gal/notas-de-prensa/-/nova/024625/temporada-general-caza-comenzara-18-octubre-extendera-hasta-6-enero-2027'],
+      ['Resolución de 16 de junio de 2026, que modifica la de 13 de mayo sobre épocas hábiles 2026/27 (DOG núm. 118, 26/06/2026)', 'https://gaia.xunta.gal/sites/default/files/lexislacion/res-16-06-2026_es.pdf'],
     ],
     tags: ['galicia', 'vedas-2026-2027', 'jabali'],
     programs: [],
@@ -494,17 +431,18 @@ export const news = [
       'Aragón: 22 de agosto y 5 de septiembre.',
       'Menorca: 23 y 30 de agosto, con 81 capturas para toda la isla.',
     ],
-    body: [
-      'La moratoria fue de 2020 a 2024. En julio de 2025 la Comisión Europea cerró el expediente abierto a España en 2019 al ver que la población se había recuperado hasta niveles de 2011.',
-      'La condición para seguir cazando es controlar cada pieza. En Castilla y León, por ejemplo, los cotos tenían que adherirse al sistema de gestión adaptativa antes del 15 de agosto, y muchas comunidades exigen precinto digital.',
-      'Quien no declara sus capturas se arriesga a quedarse sin cupo la temporada siguiente. Merece la pena hacerlo bien: de eso depende que la tórtola se siga cazando.',
-    ],
     sources: [
       ['Orden AGR/743/2026, de 29 de julio, Castilla y León (BOCYL núm. 151, 06/08/2026)', 'https://revistajaraysedal.es/wp-content/uploads/2026/08/bocyl-d-06082026-151-13.pdf'],
       ['Ministerio de Agricultura · la Comisión Europea cierra el procedimiento sobre la tórtola (21/07/2025)', 'https://www.mapa.gob.es/es/prensa/ultimas-noticias/detalle_noticias/la-comisi-n-europea-cierra-el-procedimiento-de-infracci-n-al-constatar-que-espa-a-garantiza-la-sostenibilidad-de-la-t-rtola/f1b42092-6630-4065-9023-d0e0b3d1dfd7'],
       ['Resolución 2026/ESG/0000893, temporada 2026-2027 en Menorca (BOIB núm. 83, 02/07/2026)', 'https://intranet.caib.es/eboibfront/pdf/es/2026/83/1223188'],
+      ['Orden de vedas 2026-2027 de Castilla-La Mancha', 'https://transparencia.castillalamancha.es/sites/default/files/2026-06/12.%20Orden_Vedas_Caza_2026_2027%20firmada.pdf'],
+      ['Periodos hábiles 2026/2027 de Andalucía (BOJA núm. 108)', 'https://revistajaraysedal.es/wp-content/uploads/2026/06/boja26-108-00008-7544-01-00338779.pdf'],
+      ['Orden MAT/897/2026, Plan General de Caza de Aragón (BOA núm. 118)', 'https://revistajaraysedal.es/wp-content/uploads/2026/06/orden-de-vedas-de-caza-de-aragon-2026-2027.pdf'],
+      ['Periodos hábiles 2026-2027 de la Comunitat Valenciana (DOGV núm. 10393)', 'https://revistajaraysedal.es/wp-content/uploads/2026/06/orden-de-vedas-comunidad-valenciana-2026.pdf'],
+      ['Orden Foral 195E/2026, vedas de Navarra', 'https://laadministracionaldia.inap.es/noticia.asp?id=1267590'],
+      ['Orden de periodos hábiles 2026/2027 de la Región de Murcia (BORM núm. 98)', 'https://www.borm.es/services/anuncio/ano/2026/numero/1897/pdf?id=842579'],
     ],
-    tags: ['tortola', 'vedas-2026-2027', 'castilla-y-leon'],
+    tags: ['tortola', 'vedas-2026-2027', 'castilla-y-leon', 'castilla-la-mancha', 'andalucia', 'aragon', 'comunitat-valenciana', 'navarra', 'region-de-murcia', 'baleares'],
     programs: [],
   },
   {
@@ -523,13 +461,9 @@ export const news = [
       'Es una medida cautelar: el pleito sigue y el tribunal decidirá el fondo más adelante.',
       'En las demás islas, la orden de 15 de junio de 2026 se aplica como estaba.',
     ],
-    body: [
-      'El auto es del 2 de octubre de 2026. El recurso lo presentó SEO/BirdLife contra la Orden de 15 de junio de 2026, que fija las épocas hábiles de caza en Canarias y se publicó en el BOC del 25 de junio.',
-      'El Gobierno de Canarias lo hizo público en el BOC del 16 de octubre. Afecta a los apartados A), B), F) y H) del artículo 7, los que tratan la codorniz en El Hierro.',
-      'Si caza en El Hierro, no salga a por codornices mientras no haya nueva resolución.',
-    ],
     sources: [
       ['Anuncio de 13 de octubre de 2026, suspensión cautelar parcial de la Orden de 15 de junio de 2026 (BOC núm. 207, 16/10/2026)', 'https://www.gobiernodecanarias.org/boc/2026/207/3583.html'],
+      ['Orden de 15 de junio de 2026, épocas hábiles de caza en Canarias (BOC núm. 126, 25/06/2026)', 'https://laadministracionaldia.inap.es/noticia.asp?id=1267135'],
     ],
     tags: ['canarias', 'vedas-2026-2027'],
     programs: [],
@@ -552,10 +486,6 @@ export const news = [
       'Tordos: del 12 de octubre al 31 de enero.',
       'El 17 de enero, Sant Antoni, es día hábil.',
       'Munición de plomo prohibida en las zonas ZEPA de la Red Natura 2000.',
-    ],
-    body: [
-      'La paloma salvaje se puede cazar desde el 5 de septiembre. La tórtola europea tuvo solo dos días, el 23 y el 30 de agosto, con autorización previa.',
-      'Es una resolución solo para Menorca. Mallorca, Ibiza y Formentera tienen las suyas.',
     ],
     sources: [
       ['Resolución 2026/ESG/0000893, de 26 de junio, temporada 2026-2027 en Menorca (BOIB núm. 83, 02/07/2026)', 'https://intranet.caib.es/eboibfront/pdf/es/2026/83/1223188'],
@@ -580,11 +510,6 @@ export const news = [
       'Becada: del 12 de octubre al 31 de enero, tres por día, nunca en espera. Prohibido venderla.',
       'Perdiz: del 1 de noviembre al 31 de enero, domingos y festivos hasta las 14:00, dos por cazador.',
       'Tórtola: domingos del 23 de agosto al 13 de septiembre, con precinto electrónico obligatorio.',
-    ],
-    body: [
-      'El corzo se caza en batida del 15 de agosto al 28 de febrero y a rececho del 1 de abril al 31 de julio de 2027. El gamo, igual que el ciervo en batida.',
-      'Para la perdiz hay además un proyecto piloto de precinto electrónico en un máximo de diez cotos. El plazo para pedir el criterio de hábitat de la perdiz terminó el 21 de agosto.',
-      'Las palomeras abren del 1 de octubre al 31 de diciembre para torcaz y zurita, en puestos y chozas.',
     ],
     sources: [
       ['Orden Foral 195E/2026, de 23 de junio, disposición general de vedas 2026-2027 (BON, 10/07/2026)', 'https://laadministracionaldia.inap.es/noticia.asp?id=1267590'],
@@ -611,11 +536,6 @@ export const news = [
       'Becada: del 8 de noviembre al 7 de febrero, al salto, tres por día.',
       'Codorniz: solo en media veda, ocho por día, y hay que declarar las capturas antes del 1 de octubre.',
     ],
-    body: [
-      'En zonas comunes, la perdiz se limita a una pieza por cazador y día. Los zorzales en puesto fijo, a 25. La perdiz con reclamo cierra el 28 de febrero de 2027 si el plan técnico no dice otra cosa.',
-      'El jabalí en zonas comunes solo se caza por control, con autorización. Gancho y batida van del 1 de septiembre al 28 de febrero; las esperas, todo el año.',
-      'En los humedales del sur de Alicante, El Hondo y las Salinas de Santa Pola, las acuáticas no abren hasta el 1 de noviembre.',
-    ],
     sources: [
       ['Resolución de 22 de junio de 2026, periodos hábiles de caza 2026-2027 (DOGV núm. 10393, 29/06/2026)', 'https://revistajaraysedal.es/wp-content/uploads/2026/06/orden-de-vedas-comunidad-valenciana-2026.pdf'],
     ],
@@ -641,11 +561,6 @@ export const news = [
       'Arruí: solo en las zonas del anexo IX, como especie exótica invasora.',
       'Caza menor: todos los días del 12 de octubre al 6 de enero.',
     ],
-    body: [
-      'A rececho, muflón, gamo, corzo, arruí y jabalí se cazan del 1 de mayo al tercer domingo de febrero. La cabra montés, desde el 12 de octubre, y el ciervo, desde el primer domingo de septiembre.',
-      'El aguardo de jabalí para evitar daños se permite cualquier día del año. La tórtola europea tiene un día, el último domingo de agosto, con precinto digital.',
-      'La perdiz con reclamo va del 7 de enero al 23 de febrero en zona baja, y del 17 de enero al 5 de marzo en zona alta.',
-    ],
     sources: [
       ['Orden de periodos hábiles de caza 2026/2027 en la Región de Murcia (BORM núm. 98, 30/04/2026)', 'https://www.borm.es/services/anuncio/ano/2026/numero/1897/pdf?id=842579'],
     ],
@@ -653,6 +568,8 @@ export const news = [
     programs: [],
   },
 ];
+
+for (const n of news) n.body = allBodies[n.slug] ?? [];
 
 export const sectionOf = (slug) => sections.find((s) => s.slug === slug);
 export const newsUrl = (n) => `noticias/${n.section}/${n.slug}`;
