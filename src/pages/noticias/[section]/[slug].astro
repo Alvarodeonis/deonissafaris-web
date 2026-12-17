@@ -120,7 +120,8 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, t
   h1 { font: 600 clamp(32px, 3.6vw, 54px)/1.08 var(--label); letter-spacing: -.015em; color: #fff; margin: 0; }
   .dates { margin-top: 22px; font: 500 14px var(--label); color: #cfc9bd; }
   .hpic { margin: 0; }
-  .hpic img { display: block; width: 100%; max-height: 520px; object-fit: contain; border-radius: 16px; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  .hpic { display: flex; justify-content: center; }
+  .hpic img { display: block; width: auto; max-width: 100%; height: auto; max-height: 520px; border-radius: 16px; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; margin-top: 48px; }
   .lead { font-size: 21px; line-height: 1.55; font-weight: 500; margin: 0 0 30px; max-width: 760px; }
   .changes { background: #fff; border-radius: 18px; padding: 28px 30px; box-shadow: 0 8px 30px rgba(0,0,0,.07); }
@@ -151,7 +152,7 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, t
   .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
   .mgrid a { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.08); text-decoration: none; color: inherit; transition: transform .3s; }
   .mgrid a:hover { transform: translateY(-4px); }
-  .mgrid .ph { aspect-ratio: 16 / 9; }
+  .mgrid .ph { aspect-ratio: 4 / 3; }
   .mt { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
   .mt b { font: 600 17px/1.3 var(--label); }
   .mt .d { font-size: 13px; color: var(--stone); }

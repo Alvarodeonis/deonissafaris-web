@@ -1,5 +1,6 @@
 ---
-// Foto de noticia sin recortar: la foto entera encima de una copia difuminada que llena el hueco.
+// Foto de noticia sin recortar: los huecos son 4:3 como casi todas las fotos; si una foto tiene otra forma,
+// una copia difuminada (sin oscurecer, para que no se vean franjas negras) rellena el sobrante.
 const { src, alt, eager = false } = Astro.props;
 ---
 <span class="nph">
@@ -9,6 +10,6 @@ const { src, alt, eager = false } = Astro.props;
 
 <style>
   .nph { position: relative; display: block; overflow: hidden; background: #1b1a17; width: 100%; height: 100%; }
-  .nph-bg { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(22px) brightness(.55) saturate(1.1); }
+  .nph-bg { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(24px) saturate(1.1); }
   .nph-fg { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
 </style>
