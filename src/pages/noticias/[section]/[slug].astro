@@ -4,13 +4,18 @@
 import Layout from '../../../layouts/Layout.astro';
 import ProgramCard from '../../../components/ProgramCard.astro';
 import NewsPhoto from '../../../components/NewsPhoto.astro';
-import { DRAFT, news, sectionOf, tags, newsUrl, sectionUrl, tagUrl, fmtDate, sorted } from '../../../data/news.js';
+import { DRAFT, sectionOf, tagName, newsUrl, sectionUrl, tagUrl, fmtDate, sorted, ui, versions, NOTR, NOTR_END } from '../../../data/news.js';
+import { newsArticlePaths } from '../../../lib/news-routes.js';
 import { programs } from '../../../data/programs.js';
 import { u } from '../../../lib/url.js';
 
-export const getStaticPaths = () => news.map((n) => ({ params: { section: n.section, slug: n.slug }, props: { n } }));
-const { n } = Astro.props;
+export function getStaticPaths() { return newsArticlePaths('es'); }
+
+const T = ui();
+const n = Astro.props.n;
 const sec = sectionOf(n.section);
+const alt = versions(n);
+const notr = NOTR, end = NOTR_END;
 const progs = n.programs.map((s) => programs.find((p) => p.slug === s)).filter(Boolean);
 // Más noticias: primero las que comparten temas o sección con esta.
 const score = (x) => x.tags.filter((t) => n.tags.includes(t)).length * 2 + (x.section === n.section ? 1 : 0);
@@ -27,29 +32,30 @@ const schema = [{
   image: [n.image],
   datePublished: `${n.date}T09:00:00+01:00`,
   dateModified: `${n.updated ?? n.date}T09:00:00+01:00`,
-  inLanguage: 'es-ES',
+  inLanguage: T.inLanguage,
   articleSection: sec.name,
-  keywords: n.tags.map((t) => tags[t]).join(', '),
+  keywords: n.tags.map((t) => tagName(t)).join(', '),
   author: { '@type': 'Organization', '@id': home + '#org', name: 'de Onís Safaris', url: home },
   publisher: { '@id': home + '#org' },
   contentLocation: { '@type': 'Place', name: n.region },
   citation: n.sources.map(([name, href]) => ({ '@type': 'CreativeWork', name, url: href })),
 }];
 ---
-<Layout title={n.title} description={n.desc} image={n.image} ogType="article" noindex={DRAFT} onlyLangs={['es']} schema={schema} transparentHeader
-  crumbs={[['Noticias', 'noticias'], [sec.name, sectionUrl(sec)], [n.title, newsUrl(n)]]}>
+<Layout title={n.title} description={n.desc} image={n.image} ogType="article" noindex={DRAFT} onlyLangs={Object.keys(alt)} altPaths={alt} schema={schema} transparentHeader
+  crumbs={[[T.crumb, 'noticias'], [sec.name, sectionUrl(sec)], [n.title, newsUrl(n)]]}>
+  <Fragment set:html={notr} />
   <article class="nw">
     <section class="nw-hero dark">
       <img class="hbg" src={n.image} alt="" aria-hidden="true" />
       <div class="wrap hgrid">
         <div class="htxt">
-          <div class="crumbs"><a href={u()}>Inicio</a><span>/</span><a href={u('noticias')}>Noticias</a><span>/</span><a href={u(sectionUrl(sec))}>{sec.name}</a></div>
+          <div class="crumbs"><a href={u()}>{T.home}</a><span>/</span><a href={u('noticias')}>{T.crumb}</a><span>/</span><a href={u(sectionUrl(sec))}>{sec.name}</a></div>
           <div class="pills"><a class="pill" href={u(sectionUrl(sec))}>{sec.name}</a><span class="pill ghost">{n.region}</span></div>
           <h1>{n.title}</h1>
           <div class="dates">
             <time datetime={n.date}>{fmtDate(n.date)}</time>
-            {n.updated && n.updated !== n.date && <> · Actualizada el <time datetime={n.updated}>{fmtDate(n.updated)}</time></>}
-            · Redacción de Onís Safaris
+            {n.updated && n.updated !== n.date && <> · {T.updated} <time datetime={n.updated}>{fmtDate(n.updated)}</time></>}
+            · {T.byline}
           </div>
         </div>
         <figure class="hpic"><img src={n.image} alt={n.imageAlt} /></figure>
@@ -60,7 +66,7 @@ const schema = [{
       <div class="main">
         <p class="lead">{n.lead}</p>
         <aside class="changes">
-          <h2>Qué cambia para usted</h2>
+          <h2>{T.changes}</h2>
           <ol>{n.changes.map((c) => <li>{c}</li>)}</ol>
         </aside>
         <div class="body">{n.body.map((p) => Array.isArray(p) ? <ul>{p.map((li) => <li set:html={li} />)}</ul> : p.startsWith('## ') ? <h2>{p.slice(3)}</h2> : <p set:html={p} />)}</div>
@@ -68,36 +74,38 @@ const schema = [{
         <div class="src">
           <div class="ico" aria-hidden="true">§</div>
           <div>
-            <h2>Fuente oficial</h2>
+            <h2>{T.source}</h2>
             <ul>{n.sources.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener">{name} ↗</a></li>)}</ul>
-            <p class="note">Esta noticia resume la norma; lo que vale es el texto publicado en el boletín oficial.</p>
+            <p class="note">{T.note}</p>
           </div>
         </div>
 
-        <div class="tagrow">{n.tags.map((t) => <a href={u(tagUrl(t))}># {tags[t]}</a>)}</div>
+        <div class="tagrow">{n.tags.map((t) => <a href={u(tagUrl(t))}># {tagName(t)}</a>)}</div>
       </div>
 
       <aside class="side">
         <div class="ask">
-          <h3>¿Piensa en su próxima cacería?</h3>
-          <p>Organizamos cacerías en los cinco continentes, en destinos que conocemos en persona.</p>
-          {n.country && progs.length > 0 && <a class="btn" href={u(n.country)}>Ver programas en {progs[0].countryName}</a>}
-          <a class:list={['btn', { alt: n.country && progs.length > 0 }]} href={u() + '#destinos'}>Ver destinos de caza</a>
+          <h3>{T.askTitle}</h3>
+          <p>{T.askText}</p>
+          {n.country && progs.length > 0 && <a class="btn" href={u(n.country)}><Fragment set:html={end} />{T.seeCountry + '\u00a0'}<span>{progs[0].countryName}</span><Fragment set:html={notr} /></a>}
+          <a class:list={['btn', { alt: n.country && progs.length > 0 }]} href={u() + '#destinos'}>{T.seeDest}</a>
         </div>
       </aside>
     </div>
 
+    <Fragment set:html={end} />
     {progs.length > 0 && (
       <section class="wrap progs">
-        <h2>{new Set(progs.map((p) => p.countryName)).size === 1 ? `Nuestros programas en ${progs[0].countryName}` : 'Nuestros programas relacionados'}</h2>
+        <h2>{new Set(progs.map((p) => p.countryName)).size === 1 ? <>{T.progsIn + '\u00a0'}<span>{progs[0].countryName}</span></> : T.progsRel}</h2>
         <div class="pgrid">{progs.map((p) => <ProgramCard p={p} />)}</div>
-        {n.country && <a class="all" href={u(n.country)}>Ver todos los programas de caza en {progs[0].countryName} →</a>}
+        {n.country && <a class="all" href={u(n.country)}>{T.allIn + '\u00a0'}<span>{progs[0].countryName}</span> →</a>}
       </section>
     )}
+    <Fragment set:html={notr} />
 
     {more.length > 0 && (
       <section class="wrap more">
-        <h2>Más noticias</h2>
+        <h2>{T.more}</h2>
         <div class="mgrid">{more.map((x) => (
           <a href={u(newsUrl(x))}>
             <div class="ph"><NewsPhoto src={x.image} alt={x.imageAlt} /></div>
@@ -107,6 +115,7 @@ const schema = [{
       </section>
     )}
   </article>
+  <Fragment set:html={end} />
 </Layout>
 
 <style>

@@ -1,0 +1,7 @@
+---
+// Noticias en otros idiomas: cada idioma tiene las suyas (las de su país y las europeas).
+import NewsList from '../../../components/NewsList.astro';
+import { newsIndexPaths } from '../../../lib/news-routes.js';
+export function getStaticPaths() { return newsIndexPaths(); }
+---
+<NewsList kind="all" />

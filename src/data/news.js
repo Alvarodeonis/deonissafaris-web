@@ -111,6 +111,7 @@ export const news = [
     programs: [],
   },
   {
+    group: 'bontebok-cites',
     slug: 'bontebok-sale-de-cites-importar-trofeo-sudafrica',
     section: 'trofeos-y-cites',
     scope: 'eu',
@@ -137,6 +138,7 @@ export const news = [
     programs: ['sudafrica-limpopo-programa-general', 'sudafrica-leones-y-bufalo-kalahari', 'sudafrica-limpopo-paquetes-en-lodge-de-lujo'],
   },
   {
+    group: 'eu-lead-shot-2033',
     slug: 'plomo-municion-caza-prohibicion-ue-2033',
     section: 'armas-y-licencias',
     scope: 'eu',
@@ -163,6 +165,7 @@ export const news = [
     programs: [],
   },
   {
+    group: 'eu-wolf-annex-v',
     slug: 'lobo-directiva-2025-1237-plazo-15-enero-2027',
     section: 'normativa',
     scope: 'eu',
@@ -263,6 +266,7 @@ export const news = [
     programs: [],
   },
   {
+    group: 'tajikistan-quotas-2026',
     slug: 'tayikistan-cupos-caza-marco-polo-markhor-2026-2027',
     section: 'destinos',
     scope: 'es',
@@ -569,14 +573,33 @@ export const news = [
   },
 ];
 
-for (const n of news) n.body = allBodies[n.slug] ?? [];
+for (const n of news) { n.lang = 'es'; n.body = allBodies[n.slug] ?? []; }
 
-export const sectionOf = (slug) => sections.find((s) => s.slug === slug);
+// Noticias de los demás idiomas: cada idioma con las de su país, más las europeas traducidas.
+// Se escriben directamente en su idioma (no pasan por los diccionarios). Las versiones de una
+// misma noticia en varios idiomas comparten `group` (así Google sabe que son la misma).
+import { foreign } from './news-foreign.js';
+import { NUI } from './news-ui.js';
+import { lang as curLang, ACTIVE } from '../i18n/index.js';
+for (const n of foreign) news.push(n);
+for (const [l, x] of Object.entries(NUI)) if (l === 'es') x.tags = tags;
+
+const L = (l) => l ?? curLang();
+// Textos de la sección en el idioma de la página (o en el que se pida).
+export const ui = (l) => NUI[L(l)] ?? NUI.es;
+// Idiomas publicados que ya tienen noticias.
+export const newsLangs = () => ACTIVE.filter((l) => NUI[l] && news.some((n) => n.lang === l));
+export const sectionOf = (slug, l) => { const s = sections.find((x) => x.slug === slug); const t = ui(l).sections?.[slug]; return t ? { ...s, name: t[0], desc: t[1] } : s; };
+export const tagName = (t, l) => ui(l).tags?.[t] ?? tags[t] ?? t;
 export const newsUrl = (n) => `noticias/${n.section}/${n.slug}`;
 export const sectionUrl = (s) => `noticias/${s.slug ?? s}`;
 export const tagUrl = (t) => `noticias/tema/${t}`;
-export const sorted = () => [...news].sort((a, b) => b.date.localeCompare(a.date));
-export const inSection = (slug) => sorted().filter((n) => n.section === slug);
-export const withTag = (t) => sorted().filter((n) => n.tags.includes(t));
-export const usedTags = () => Object.keys(tags).filter((t) => news.some((n) => n.tags.includes(t)));
-export const fmtDate = (d) => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
+export const sorted = (l) => news.filter((n) => n.lang === L(l)).sort((a, b) => b.date.localeCompare(a.date));
+export const inSection = (slug, l) => sorted(l).filter((n) => n.section === slug);
+export const withTag = (t, l) => sorted(l).filter((n) => n.tags.includes(t));
+export const usedTags = (l) => [...new Set(sorted(l).flatMap((n) => n.tags))].sort((a, b) => tagName(a, l).localeCompare(tagName(b, l), L(l)));
+// La misma noticia en otros idiomas: { idioma: ruta }.
+export const versions = (n) => Object.fromEntries(news.filter((x) => x === n || (n.group && x.group === n.group)).map((x) => [x.lang, newsUrl(x)]));
+export const fmtDate = (d, l) => new Intl.DateTimeFormat(ui(l).locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
+// Marcas para que el traductor no toque el texto ya escrito en su idioma.
+export const NOTR = '<!--notr-->', NOTR_END = '<!--/notr-->';

@@ -1,0 +1,6 @@
+---
+import Page from '../../../noticias/[section]/[slug].astro';
+import { newsArticlePaths } from '../../../../lib/news-routes.js';
+export function getStaticPaths() { return newsArticlePaths('other'); }
+---
+<Page {...Astro.props} />

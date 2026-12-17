@@ -76,8 +76,10 @@ export const translateHtml = (html, dict, lang) => {
     return hit ? out.join(' · ') : undefined;
   };
   // Separa scripts/estilos para no tocarlos (salvo JSON-LD).
-  return html.split(/(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>)/i).map((part, i) => {
+  // Los trozos entre <!--notr--> y <!--/notr--> ya están escritos en su idioma (noticias de cada país): no se tocan.
+  return html.split(/(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<!--notr-->[\s\S]*?<!--\/notr-->)/i).map((part, i) => {
     if (i % 2) {
+      if (part.startsWith('<!--notr')) return part;
       if (!/application\/ld\+json/.test(part)) return part;
       return part.replace(/("(?:name|description|text|jobTitle)":)"((?:[^"\\]|\\.)*)"/g, (m, k, v) => {
         let s; try { s = JSON.parse(`"${v}"`); } catch { return m; }

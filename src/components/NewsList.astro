@@ -1,16 +1,33 @@
 ---
 // Portada de noticias, de una sección o de una etiqueta: cabecera, filtros y tarjetas.
+// kind: 'all' | 'section' | 'tag'. Los textos salen de news-ui.js en el idioma de la página.
 import Layout from '../layouts/Layout.astro';
-import { DRAFT, sections, inSection, tags, usedTags, newsUrl, sectionUrl, tagUrl, sectionOf, fmtDate } from '../data/news.js';
+import { DRAFT, sections, inSection, usedTags, withTag, sorted, newsUrl, sectionUrl, tagUrl, sectionOf, tagName, fmtDate, ui, newsLangs, NOTR, NOTR_END } from '../data/news.js';
 import { u } from '../lib/url.js';
 import NewsPhoto from './NewsPhoto.astro';
-const { title, metaTitle, description, eyebrow, intro, items, crumbs = [], current } = Astro.props;
+const { kind = 'all', key } = Astro.props;
+const T = ui();
+let title = T.title, metaTitle = T.metaTitle, description = T.description, eyebrow = T.eyebrow, intro = T.intro, items = sorted(), crumbs = [[T.crumb, 'noticias']], onlyLangs = newsLangs();
+if (kind === 'section') {
+  const s = sectionOf(key);
+  title = s.name; metaTitle = T.sectionTitle(s.name); description = s.desc; eyebrow = T.sectionEyebrow; intro = s.desc;
+  items = inSection(key); crumbs.push([s.name, sectionUrl(s)]);
+  onlyLangs = newsLangs().filter((l) => inSection(key, l).length);
+} else if (kind === 'tag') {
+  const name = tagName(key);
+  title = name; metaTitle = T.tagTitle(name); description = T.tagDesc(name); eyebrow = T.tagEyebrow; intro = T.tagIntro(name);
+  items = withTag(key); crumbs.push([name, tagUrl(key)]);
+  onlyLangs = newsLangs().filter((l) => withTag(key, l).length);
+}
+const current = kind === 'all' ? undefined : key;
 const [first, ...rest] = items;
+const notr = NOTR, end = NOTR_END;
 ---
-<Layout title={metaTitle ?? title} description={description} crumbs={crumbs} noindex={DRAFT} onlyLangs={['es']} image={first?.image}>
+<Layout title={metaTitle} description={description} crumbs={crumbs} noindex={DRAFT} onlyLangs={onlyLangs} image={first?.image}>
+  <Fragment set:html={notr} />
   <section class="nw-head">
     <div class="wrap">
-      <div class="crumbs"><a href={u()}>Inicio</a>{crumbs.map(([n, p], i) => i < crumbs.length - 1 ? <><span>/</span><a href={u(p)}>{n}</a></> : <><span>/</span>{n}</>)}</div>
+      <div class="crumbs"><a href={u()}>{T.home}</a>{crumbs.map(([n, p], i) => i < crumbs.length - 1 ? <><span>/</span><a href={u(p)}>{n}</a></> : <><span>/</span>{n}</>)}</div>
       <div class="hrow">
         <div>
           <div class="eyebrow">{eyebrow}</div>
@@ -18,11 +35,11 @@ const [first, ...rest] = items;
         </div>
         <p class="lead">{intro}</p>
       </div>
-      <nav class="chips" aria-label="Secciones">
-        <a href={u('noticias')} class:list={[{ on: !current }]}>Todas</a>
+      <nav class="chips" aria-label={T.sectionsAria}>
+        <a href={u('noticias')} class:list={[{ on: !current }]}>{T.all}</a>
         {sections.map((s) => inSection(s.slug).length
-          ? <a href={u(sectionUrl(s))} class:list={[{ on: current === s.slug }]}>{s.name}<small>{inSection(s.slug).length}</small></a>
-          : <span class="off" title="Próximamente">{s.name}</span>)}
+          ? <a href={u(sectionUrl(s))} class:list={[{ on: current === s.slug }]}>{sectionOf(s.slug).name}<small>{inSection(s.slug).length}</small></a>
+          : <span class="off" title={T.soon}>{sectionOf(s.slug).name}</span>)}
       </nav>
     </div>
   </section>
@@ -36,7 +53,7 @@ const [first, ...rest] = items;
             <span class="pill">{sectionOf(first.section).name}</span>
             <h2>{first.title}</h2>
             <p>{first.desc}</p>
-            <div class="foot"><span>{first.region} · <time datetime={first.date}>{fmtDate(first.date)}</time></span><span class="more">Leer →</span></div>
+            <div class="foot"><span>{first.region} · <time datetime={first.date}>{fmtDate(first.date)}</time></span><span class="more">{T.read}</span></div>
           </div>
         </a>
       )}
@@ -47,17 +64,18 @@ const [first, ...rest] = items;
             <div class="body">
               <h3>{n.title}</h3>
               <p>{n.desc}</p>
-              <div class="foot"><span>{n.region} · <time datetime={n.date}>{fmtDate(n.date)}</time></span><span class="more">Leer →</span></div>
+              <div class="foot"><span>{n.region} · <time datetime={n.date}>{fmtDate(n.date)}</time></span><span class="more">{T.read}</span></div>
             </div>
           </a>
         ))}
       </div>
       <div class="tags">
-        <h2>Buscar por tema</h2>
-        <div>{usedTags().map((t) => <a href={u(tagUrl(t))} class:list={[{ on: current === t }]}># {tags[t]}</a>)}</div>
+        <h2>{T.byTopic}</h2>
+        <div>{usedTags().map((t) => <a href={u(tagUrl(t))} class:list={[{ on: current === t }]}># {tagName(t)}</a>)}</div>
       </div>
     </div>
   </section>
+  <Fragment set:html={end} />
 </Layout>
 
 <style>

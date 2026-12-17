@@ -1,0 +1,7 @@
+---
+import NewsList from '../../../../components/NewsList.astro';
+import { newsSectionPaths } from '../../../../lib/news-routes.js';
+export function getStaticPaths() { return newsSectionPaths('other'); }
+const { key } = Astro.props;
+---
+<NewsList kind="section" key={key} />

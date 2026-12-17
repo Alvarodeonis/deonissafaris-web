@@ -1,17 +1,7 @@
 ---
 import NewsList from '../../../components/NewsList.astro';
-import { tags, usedTags, withTag } from '../../../data/news.js';
-export const getStaticPaths = () => usedTags().map((t) => ({ params: { tag: t } }));
-const { tag } = Astro.params;
-const name = tags[tag];
+import { newsTagPaths } from '../../../lib/news-routes.js';
+export function getStaticPaths() { return newsTagPaths('es'); }
+const { key } = Astro.props;
 ---
-<NewsList
-  title={name}
-  metaTitle={`${name} · Noticias de caza`}
-  description={`Noticias de caza sobre ${name}: normativa, plazos y lo que cambia para el cazador, con enlace a la fuente oficial.`}
-  eyebrow="Noticias de caza · Tema"
-  intro={`Todas nuestras noticias sobre ${name}, de la más reciente a la más antigua.`}
-  items={withTag(tag)}
-  crumbs={[['Noticias', 'noticias'], [name, `noticias/tema/${tag}`]]}
-  current={tag}
-/>
+<NewsList kind="tag" key={key} />

@@ -1,4 +1,5 @@
 ---
+import { newsLangs, ui as newsUi } from '../data/news.js';
 import ContinentIcon from '../components/ContinentIcon.astro';
 import SpeciesIcon from '../components/SpeciesIcon.astro';
 import Search from '../components/Search.astro';
@@ -23,7 +24,7 @@ const sg = (slug) => groups.find((g) => g.slug === slug);
 const mayorSubs = subgroups['caza-mayor'].filter((x) => speciesIn('caza-mayor', x).length);
 const lupa = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>';
 
-const { title, description: rawDesc = 'Safaris de caza internacional a medida en cinco continentes. Más de 30 años organizando cacerías en destinos que conocemos en persona.', image, transparentHeader = false, crumbs = [], schema = [], canonicalPath, noindex = false, onlyLangs, ogType = 'website' } = Astro.props;
+const { title, description: rawDesc = 'Safaris de caza internacional a medida en cinco continentes. Más de 30 años organizando cacerías en destinos que conocemos en persona.', image, transparentHeader = false, crumbs = [], schema = [], canonicalPath, noindex = false, onlyLangs, altPaths, ogType = 'website' } = Astro.props;
 // SEO: descripción entre ~70 y 160 caracteres, cortada por palabra.
 const clean = (t) => String(t).replace(/\s+/g, ' ').trim();
 // Descripciones revisadas a mano (src/data/meta-desc.json) mandan sobre las automáticas.
@@ -37,10 +38,13 @@ const canonical = new URL((canonicalPath ? u(canonicalPath) : Astro.url.pathname
 // La vista previa en github.io no debe indexarse: duplicaría la web real.
 const preview = /github\.io/.test(site.host);
 const L = lang();
+// Noticias: el enlace sale en los idiomas que ya tienen noticias propias.
+const hasNews = newsLangs().includes(L), NT = newsUi(L);
 const relPath = stripLang(Astro.url.pathname);
 const altPath = canonicalPath ?? relPath;
 // onlyLangs: páginas que solo existen en algunos idiomas (p. ej. noticias de España solo en español).
-const alternates = LANGS.filter((x) => ACTIVE.includes(x.code) && (!onlyLangs || onlyLangs.includes(x.code))).map((x) => ({ ...x, href: new URL(pathIn(x.code, altPath), site).href }));
+// altPaths: la misma página con otra dirección en cada idioma (noticias: { en: 'noticias/…/slug-en' }).
+const alternates = LANGS.filter((x) => ACTIVE.includes(x.code) && (!onlyLangs || onlyLangs.includes(x.code))).map((x) => ({ ...x, rel: altPaths?.[x.code] ?? relPath, href: new URL(pathIn(x.code, altPaths?.[x.code] ?? altPath), site).href }));
 const home = new URL(u().replace(/\/?$/, '/'), site).href;
 const abs = (x) => (x ? new URL(x, site).href : undefined);
 const org = {
@@ -170,7 +174,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
         </div>
         <a href={u('fotos')}>Fotos</a>
         <a href={u('videos')}>Películas</a>
-        {L === 'es' && <a href={u('noticias')}>Noticias</a>}
+        {hasNews && <a href={u('noticias')}>{NT.menu}</a>}
         <a href={u('sobre-nosotros')}>Sobre nosotros</a>
         <a class="nav-cta" href={u('contacto')}>Contacto</a>
         <button class="sx-open sx-desk" type="button" data-sx-open aria-label="Buscar (tecla /)" set:html={lupa} />
@@ -178,7 +182,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
           <div class="dropdown lang-dd">
             <button type="button" aria-haspopup="true" aria-label="Idioma / Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><span>{langInfo(L).short}</span><i class="caret"></i></button>
             <div class="dropdown-menu">
-              {alternates.map((a) => <a href={pathIn(a.code, relPath)} hreflang={a.hreflang} lang={a.hreflang} data-code={a.code} class:list={[{ on: a.code === L }]}>{a.name}</a>)}
+              {alternates.map((a) => <a href={pathIn(a.code, a.rel)} hreflang={a.hreflang} lang={a.hreflang} data-code={a.code} class:list={[{ on: a.code === L }]}>{a.name}</a>)}
             </div>
           </div>
         )}
@@ -209,7 +213,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
       <nav class="mnav-links" aria-label="Principal">
         <a href={u('fotos')}>Fotos</a>
         <a href={u('videos')}>Películas</a>
-        {L === 'es' && <a href={u('noticias')}>Noticias</a>}
+        {hasNews && <a href={u('noticias')}>{NT.menu}</a>}
         <a href={u('sobre-nosotros')}>Sobre nosotros</a>
       </nav>
       <div class="mnav-cta">
@@ -221,7 +225,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
         <label class="lang-sel">
           <span class="sr">Idioma / Language</span>
           <select aria-label="Idioma / Language" onchange="try{localStorage.setItem('lang-choice',this.selectedOptions[0].dataset.code)}catch(e){};location.href=this.value">
-            {alternates.map((a) => <option value={pathIn(a.code, relPath)} data-code={a.code} selected={a.code === L}>{a.name}</option>)}
+            {alternates.map((a) => <option value={pathIn(a.code, a.rel)} data-code={a.code} selected={a.code === L}>{a.name}</option>)}
           </select>
         </label>
       )}
@@ -313,7 +317,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
           <h4 class="f-h4-2">En la prensa</h4>
           <ul>
             <li><a href={u('articulos-revistas')}>Artículos y revistas</a></li>
-            {L === 'es' && <li><a href={u('noticias')}>Noticias de caza</a></li>}
+            {hasNews && <li><a href={u('noticias')}>{NT.footer}</a></li>}
           </ul>
         </div>
         <div>
@@ -333,7 +337,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
       </div>
       {alternates.length > 1 && (
         <nav class="f-langs" aria-label="Idioma / Language">
-          {alternates.map((a) => <a href={pathIn(a.code, relPath)} hreflang={a.hreflang} lang={a.hreflang} data-code={a.code} class:list={[{ on: a.code === L }]}>{a.name}</a>)}
+          {alternates.map((a) => <a href={pathIn(a.code, a.rel)} hreflang={a.hreflang} lang={a.hreflang} data-code={a.code} class:list={[{ on: a.code === L }]}>{a.name}</a>)}
         </nav>
       )}
       <div class="legal">
@@ -346,7 +350,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
   <Search />
 
   {alternates.length > 1 && (
-    <div class="lang-hint" id="lang-hint" hidden data-cur={L} data-alts={JSON.stringify(alternates.filter((a) => a.code !== L).map((a) => ({ c: a.code, h: pathIn(a.code, relPath), s: a.suggest, g: a.go })))}>
+    <div class="lang-hint" id="lang-hint" hidden data-cur={L} data-alts={JSON.stringify(alternates.filter((a) => a.code !== L).map((a) => ({ c: a.code, h: pathIn(a.code, a.rel), s: a.suggest, g: a.go })))}>
       <span id="lang-hint-t"></span>
       <a id="lang-hint-go" href="#"></a>
       <button type="button" id="lang-hint-x" aria-label="×">×</button>
