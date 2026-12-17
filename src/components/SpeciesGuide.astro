@@ -4,7 +4,22 @@
 import { u } from '../lib/url.js';
 import { contact } from '../data/site.js';
 import SpeciesMap from './SpeciesMap.astro';
+import { lang } from '../i18n/index.js';
 const { data } = Astro.props;
+// Guía práctica (calendario de temporadas y consejos): mientras no esté traducida, solo en español.
+const practical = (data.seasons || data.tips) && (lang() === 'es' || data.practicalAll);
+const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+const MONTHS_FULL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+// Iconos de línea de los consejos.
+const ICONS = {
+  metodo: '<circle cx="8" cy="15" r="4.5"/><circle cx="20" cy="15" r="4.5"/><path d="M12.5 15h3M6 10.5 8.5 5h3l.5 5.5M22 10.5 19.5 5h-3l-.5 5.5"/>',
+  calibre: '<circle cx="14" cy="14" r="9"/><circle cx="14" cy="14" r="1.6"/><path d="M14 2v6M14 20v6M2 14h6M20 14h6"/>',
+  trofeo: '<path d="M9 25c-1-6 0-12-4-19 5 3 8 9 8 19M19 25c1-6 0-12 4-19-5 3-8 9-8 19"/><path d="M4 27h20"/>',
+  forma: '<path d="m2 24 8-13 5 7 4-5 7 11z"/><path d="m10 11 2.5 4"/>',
+  equipo: '<rect x="6" y="8" width="16" height="18" rx="4"/><path d="M10 8V5a4 4 0 0 1 8 0v3M6 16h16M12 16v3h4v-3"/>',
+  papeles: '<path d="M7 3h10l5 5v17H7z"/><path d="M17 3v5h5M11 14h8M11 18h8M11 22h5"/>',
+  noche: '<path d="M20 18A9 9 0 0 1 11 5a9 9 0 1 0 9 13z"/>',
+};
 const md = (s) => s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, href) => `<a href="${u(href)}">${t}</a>`);
 // Fotos: rutas ya completas (http… o /…) tal cual; las relativas, con la base de la web.
 const img = (x) => (/^(https?:|\/)/.test(x) ? x : u(encodeURI(x)));
@@ -60,6 +75,53 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, m
     ))}
   </div>
 </section>
+
+{practical && data.seasons && (
+  <section class="g-cal">
+    <div class="wrap">
+      <div class="g-sechead">
+        <span class="kicker">Calendario</span>
+        <h2>Cuándo ir</h2>
+        <p>Meses de caza de cada programa. En rojo intenso, la mejor época según el organizador.</p>
+      </div>
+      <div class="cal" role="table" aria-label="Temporada de caza por programa">
+        <div class="cal-row cal-head" role="row">
+          <span role="columnheader"></span>
+          {MONTHS.map((m, i) => <span role="columnheader" title={MONTHS_FULL[i]}><span class="m-l">{m}</span><span class="m-s" aria-hidden="true">{m[0]}</span></span>)}
+        </div>
+        {data.seasons.map((r) => (
+          <div class="cal-row" role="row">
+            <span class="cal-name" role="rowheader">{r.href ? <a href={u(r.href)}>{r.name}</a> : r.name}<small>{r.place}</small></span>
+            {[...r.m].map((c, i) => <span role="cell" class:list={['cal-m', { on: c === 'o', best: c === 'O' }]} title={`${MONTHS_FULL[i]}: ${c === 'O' ? 'mejor época' : c === 'o' ? 'temporada abierta' : 'cerrada'}`} />)}
+          </div>
+        ))}
+      </div>
+      <p class="cal-key"><span class="cal-m on" /> Temporada abierta <span class="cal-m best" /> Mejor época</p>
+      {data.seasonNote && <p class="tnote">{data.seasonNote}</p>}
+    </div>
+  </section>
+)}
+
+{practical && data.tips && (
+  <section class="g-tips">
+    <div class="wrap">
+      <div class="g-sechead">
+        <span class="kicker">Guía práctica</span>
+        <h2>{data.tipsHeading ?? 'Consejos para su cacería'}</h2>
+      </div>
+      <div class="tips">
+        {data.tips.map((t) => (
+          <article class="tip">
+            <svg viewBox="0 0 28 28" aria-hidden="true" set:html={ICONS[t.icon] ?? ICONS.metodo} />
+            <h3>{t.h}</h3>
+            {t.p.map((p) => <p set:html={md(p)} />)}
+            {t.list && <ul>{t.list.map((x) => <li set:html={md(x)} />)}</ul>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
 
 {data.prices && (
   <section class="g-prices">
@@ -148,6 +210,48 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, m
   .c-price { font: 500 22px/1.2 var(--display); color: var(--red-hi); white-space: nowrap; }
   .c-text { grid-column: 1 / -1; font-size: 14px; line-height: 1.5; color: var(--stone); }
   .g-link { display: inline-flex; gap: 8px; margin-top: 12px; padding-bottom: 4px; border-bottom: 1px solid currentColor; font: 500 11px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--red-hi); text-decoration: none; }
+
+  /* Calendario de temporadas */
+  .g-cal { padding: clamp(48px, 5vw, 80px) 0; background: #15110d; color: #f2efe8; }
+  .g-cal .g-sechead h2 { color: #f2efe8; }
+  .g-cal .g-sechead p, .g-cal .tnote { color: rgba(242, 239, 232, .65); }
+  .cal { max-width: 1040px; margin: 0 auto; overflow-x: auto; }
+  .cal-row { display: grid; grid-template-columns: minmax(190px, 1.6fr) repeat(12, minmax(26px, 1fr)); gap: 4px; align-items: center; padding: 5px 0; min-width: 560px; }
+  .cal-row + .cal-row { border-top: 1px solid rgba(242, 239, 232, .08); }
+  .cal-head span { font: 500 10.5px var(--label); letter-spacing: .12em; text-transform: uppercase; color: rgba(242, 239, 232, .6); text-align: center; }
+  .cal-name { font: 500 18px/1.2 var(--display); padding-right: 12px; }
+  .cal-name a { color: #f2efe8; text-decoration: none; border-bottom: 1px solid rgba(242, 239, 232, .25); }
+  .cal-name a:hover { color: #e8545d; border-color: currentColor; }
+  .cal-name small { display: block; margin-top: 3px; font: 400 12.5px var(--body); color: rgba(242, 239, 232, .55); }
+  .cal-m { display: block; height: 22px; border-radius: 4px; background: rgba(242, 239, 232, .07); }
+  .cal-m.on { background: rgba(232, 84, 93, .42); }
+  .cal-m.best { background: #d92a35; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18) inset; }
+  .cal-key { max-width: 1040px; margin: 16px auto 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; color: rgba(242, 239, 232, .75); }
+  .cal-key .cal-m { display: inline-block; width: 26px; height: 14px; margin-left: 10px; }
+  .cal-key .cal-m:first-child { margin-left: 0; }
+
+  /* Consejos */
+  .g-tips { padding: clamp(48px, 5vw, 88px) 0; }
+  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); max-width: 1240px; margin: 0 auto; }
+  .tip { padding: 28px 26px 24px; border: 1px solid var(--line); border-top: 3px solid var(--red); background: rgba(255, 255, 255, .35); }
+  .tip svg { width: 40px; height: 40px; fill: none; stroke: var(--red-hi); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tip h3 { font: 500 clamp(24px, 2vw, 30px)/1.15 var(--display); margin: 12px 0 12px; color: var(--bone); }
+  .tip p, .tip li { font-size: 15.5px; line-height: 1.7; color: var(--stone); }
+  .tip p { margin: 0 0 10px; }
+  .tip ul { margin: 4px 0 0; padding-left: 18px; }
+  .tip li { margin-bottom: 4px; }
+  .tip :global(a) { color: var(--red-hi); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .m-s { display: none; }
+  @media (max-width: 700px) {
+    .cal-row { grid-template-columns: repeat(12, 1fr); min-width: 0; gap: 3px; padding: 8px 0; }
+    .cal-name { grid-column: 1 / -1; padding: 0 0 6px; }
+    .cal-head > span:first-child { display: none; }
+    .m-l { display: none; }
+    .m-s { display: inline; }
+    .cal-m { height: 18px; }
+  }
+  @media (max-width: 1100px) { .tips { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .tips { grid-template-columns: 1fr; } }
 
   /* Tabla de precios */
   .g-prices { padding: clamp(48px, 5vw, 80px) 0; background: var(--char); }

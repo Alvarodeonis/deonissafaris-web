@@ -191,3 +191,7 @@ export const speciesGuides = {
 // Guías escritas a mano del resto de especies (sin mapa propio: lo completa src/lib/species-guide.js).
 import { handGuides } from './species-hand.js';
 Object.assign(speciesGuides, handGuides);
+
+// Calendario de temporadas y consejos prácticos (src/data/species-practical.js).
+import { practical } from './species-practical.js';
+for (const [k, v] of Object.entries(practical)) speciesGuides[k] = { ...speciesGuides[k], ...v };
