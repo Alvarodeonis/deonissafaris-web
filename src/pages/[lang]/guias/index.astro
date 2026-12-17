@@ -1,8 +1,8 @@
 ---
 // Misma página en otro idioma: reutiliza la versión española y traduce por el idioma de la URL.
 import Page from '../../guias/index.astro';
-import { GUIDES_DRAFT } from '../../../data/guides.js';
+import { GUIDES_DRAFT, GUIDE_LANGS } from '../../../data/guides.js';
 import { inLangs } from '../../../lib/routes.js';
-export function getStaticPaths() { return GUIDES_DRAFT ? [] : inLangs(); }
+export function getStaticPaths() { return GUIDES_DRAFT ? [] : inLangs().filter((x) => GUIDE_LANGS.includes(x.params.lang)); }
 ---
 <Page {...Astro.props} />

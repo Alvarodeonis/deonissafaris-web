@@ -1,5 +1,6 @@
 ---
 import { newsLangs, ui as newsUi } from '../data/news.js';
+import { GUIDES_DRAFT, GUIDE_LANGS } from '../data/guides.js';
 import ContinentIcon from '../components/ContinentIcon.astro';
 import SpeciesIcon from '../components/SpeciesIcon.astro';
 import Search from '../components/Search.astro';
@@ -40,6 +41,8 @@ const preview = /github\.io/.test(site.host);
 const L = lang();
 // Noticias: el enlace sale en los idiomas que ya tienen noticias propias.
 const hasNews = newsLangs().includes(L), NT = newsUi(L);
+// Guías de caza: el enlace sale en los idiomas que ya tienen las guías traducidas.
+const hasGuides = !GUIDES_DRAFT && GUIDE_LANGS.includes(L);
 const relPath = stripLang(Astro.url.pathname);
 const altPath = canonicalPath ?? relPath;
 // onlyLangs: páginas que solo existen en algunos idiomas (p. ej. noticias de España solo en español).
@@ -175,6 +178,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
         <a href={u('fotos')}>Fotos</a>
         <a href={u('videos')}>Películas</a>
         {hasNews && <a href={u('noticias')}>{NT.menu}</a>}
+        {hasGuides && <a href={u('guias')}>Guías</a>}
         <a href={u('sobre-nosotros')}>Sobre nosotros</a>
         <a class="nav-cta" href={u('contacto')}>Contacto</a>
         <button class="sx-open sx-desk" type="button" data-sx-open aria-label="Buscar (tecla /)" set:html={lupa} />
@@ -214,6 +218,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
         <a href={u('fotos')}>Fotos</a>
         <a href={u('videos')}>Películas</a>
         {hasNews && <a href={u('noticias')}>{NT.menu}</a>}
+        {hasGuides && <a href={u('guias')}>Guías</a>}
         <a href={u('sobre-nosotros')}>Sobre nosotros</a>
       </nav>
       <div class="mnav-cta">
@@ -318,6 +323,7 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
           <ul>
             <li><a href={u('articulos-revistas')}>Artículos y revistas</a></li>
             {hasNews && <li><a href={u('noticias')}>{NT.footer}</a></li>}
+            {hasGuides && <li><a href={u('guias')}>Guías de caza</a></li>}
           </ul>
         </div>
         <div>
