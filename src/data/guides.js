@@ -6,12 +6,14 @@ import calibres from './guides/calibres.js';
 import marcas from './guides/marcas-rifles.js';
 import rececho from './guides/rececho.js';
 import batida from './guides/batida-monteria.js';
+import espera from './guides/espera.js';
+import consejos from './guides/consejos.js';
 import { programs, programUrl } from './programs.js';
 import { u } from '../lib/url.js';
 
 // GUIDES_DRAFT = true: noindex, solo en español y fuera del menú y del mapa del sitio (borrador para revisar).
 export const GUIDES_DRAFT = true;
-export const guides = [calibres, marcas, rececho, batida];
+export const guides = [calibres, marcas, rececho, batida, espera, consejos];
 export const guideUrl = (g) => `guias/${g.slug}`;
 export const guideLangs = () => (GUIDES_DRAFT ? ['es'] : undefined);
 
