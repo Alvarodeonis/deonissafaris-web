@@ -2,4 +2,5 @@
 import { newsEn } from './news-en.js';
 import { newsDe } from './news-de.js';
 import { newsFr } from './news-fr.js';
-export const foreign = [...newsEn, ...newsDe, ...newsFr];
+import { newsIt } from './news-it.js';
+export const foreign = [...newsEn, ...newsDe, ...newsFr, ...newsIt];
