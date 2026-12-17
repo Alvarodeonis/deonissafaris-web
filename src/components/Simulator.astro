@@ -332,7 +332,11 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
       const i = +key.slice(2);
       const t = cfg.trophies[i];
       // Aves y piezas por unidad: se cuentan de 10 en 10 (t.step) hasta t.max.
+      const before = state.trophies[i];
       state.trophies[i] = Math.max(0, Math.min(t.max ?? 5, state.trophies[i] + d * (t.step ?? 1)));
+      // Con mínimo de animales: subir otra medida con el total justo en el mínimo
+      // pasa uno desde la primera fila, así el total sigue en el mínimo (p. ej. 5 + 1 = 6).
+      if (need() && i > 0 && d > 0 && state.trophies[i] > before && tSum() - 1 === need() && state.trophies[0] > 0) state.trophies[0] -= 1;
     }
     render();
   }));

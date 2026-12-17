@@ -231,8 +231,8 @@ export const programs = [
       currency: 'EUR',
       hunters: { min: 1, max: 4 },
       packages: [
-        { id: '1x1', label: '1×1 · un guía por cazador', days: 7, price: 750, minTrophies: 6, minHint: 'En 1×1 se cazan como mínimo 6 machos por cazador. Indique cuántos espera de cada medida: cada macho paga su tasa de abate.' },
-        { id: '2x1', label: '2×1 · dos cazadores por guía', days: 7, price: 750, hunterStep: 2, minTrophies: 4, minHint: 'En 2×1 se cazan como mínimo 4 machos por cazador. Indique cuántos espera de cada medida: cada macho paga su tasa de abate.' },
+        { id: '1x1', label: '1×1 · un guía por cazador', days: 7, price: 750, minTrophies: 6, minHint: 'En 1×1 se cazan como mínimo 6 machos por cazador, sumando las dos medidas. Indique cuántos espera de cada una: cada macho paga su tasa de abate.' },
+        { id: '2x1', label: '2×1 · dos cazadores por guía', days: 7, price: 750, hunterStep: 2, minTrophies: 4, minHint: 'En 2×1 se cazan como mínimo 4 machos por cazador, sumando las dos medidas. Indique cuántos espera de cada una: cada macho paga su tasa de abate.' },
       ],
       companions: [
         { label: 'Acompañante en habitación compartida', price: 690, per: 'trip' },
@@ -245,8 +245,8 @@ export const programs = [
       fees: [
         { id: 'docs', label: 'Documentación de caza', price: 80, per: 'hunter' },
         { id: 'arms', label: 'Importación de armas', price: 40, per: 'hunter' },
-        { id: 'tips', label: 'Propinas (60 € por jabalí)', price: 60, per: 'trophy', optional: true, checked: true },
-        { id: 'tusks', label: 'Preparación de colmillos', price: 60, per: 'trophy', optional: true },
+        { id: 'tips', label: 'Propinas (60 € por jabalí)', price: 60, per: 'trophy' },
+        { id: 'tusks', label: 'Preparación de colmillos', price: 60, per: 'trophy' },
       ],
       notes: ['Machos de menos de 20 cm y hembras, gratis. Si por error se abate un macho menor de 20 cm, no se cobra.', 'Habitación individual del cazador: 35 € por noche.'],
     },

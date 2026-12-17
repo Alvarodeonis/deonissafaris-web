@@ -7404,5 +7404,9 @@
 "En 1×1 se cazan como mínimo 6 machos por cazador; en 2×1, como mínimo 4.": "1×1模式下每位猎人至少猎获6头公猪；2×1模式下至少4头。",
 "En 2×1 se cazan como mínimo 4 machos por cazador. Indique cuántos espera de cada medida: cada macho paga su tasa de abate.": "2×1模式下每位猎人至少猎获4头公猪。请选择您预计每种尺寸的数量：每头公猪均需支付猎获费。",
 "Macho de 20 a 24 cm": "20至24厘米公猪",
-"Mínimo por cazador": "每位猎人最少"
+"Mínimo por cazador": "每位猎人最少",
+"En 1×1 se cazan como mínimo 6 machos por cazador, sumando las dos medidas. Indique cuántos espera de cada una: cada macho paga su tasa de abate.": "1×1模式下每位猎人至少猎获6头公猪，两种尺寸合计。请选择您预计每种的数量：每头公猪均需支付猎获费。",
+"En 2×1 se cazan como mínimo 4 machos por cazador, sumando las dos medidas. Indique cuántos espera de cada una: cada macho paga su tasa de abate.": "2×1模式下每位猎人至少猎获4头公猪，两种尺寸合计。请选择您预计每种的数量：每头公猪均需支付猎获费。",
+"En 1×1 se cazan como mínimo 6 machos por cazador; en 2×1, como mínimo 4. Cuentan los dos tamaños juntos: por ejemplo, 2 de 20 a 24 cm y 4 de más de 24 cm.": "1×1模式下每位猎人至少猎获6头公猪；2×1模式下至少4头。两种尺寸合计：例如2头20至24厘米加4头24厘米以上。",
+"Las propinas (60 € por jabalí) y la preparación de colmillos (60 € por jabalí) son obligatorias.": "小费（每头€60）和獠牙处理（每头€60）为必付项目。"
 }
