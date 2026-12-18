@@ -541,11 +541,11 @@ export const more = {
   'turquia-jabalies-y-pesca-de-atunes': {
     currency: 'EUR', hunters: { min: 1, max: 6 },
     packages: [
-      { id: 'p1', label: '1×1 (objetivo de 6 a 10 machos grandes)', days: 5, price: 1750 },
-      { id: 'p2', label: '2×1, por cazador (objetivo de 4 a 5 machos grandes)', days: 5, price: 1450, hunterStep: 2 },
+      { id: 'p1', label: '1×1 · un guía por cazador', days: 5, price: 750, minTrophies: 6, minHint: 'En 1×1 se cazan como mínimo 6 machos por cazador, sumando las dos medidas. Indique cuántos espera de cada una: cada macho paga su tasa de abate.' },
+      { id: 'p2', label: '2×1 · dos cazadores por guía', days: 5, price: 750, hunterStep: 2, minTrophies: 4, minHint: 'En 2×1 se cazan como mínimo 4 machos por cazador, sumando las dos medidas. Indique cuántos espera de cada una: cada macho paga su tasa de abate.' },
     ],
-    companions: [{ label: 'Acompañante en habitación compartida', price: 600, per: 'trip' }, { label: 'Acompañante en habitación individual', price: 900, per: 'trip' }],
-    trophies: tr('Tasas de abate', [['De 20 a 24 cm', 1190], ['Más de 24 cm', 1490]]).concat(tr('Tarifa de pesca', [['Atún cobrado de más de 50 kg', 300]])),
+    companions: [{ label: 'Acompañante en habitación compartida', price: 690, per: 'trip' }, { label: 'Acompañante en habitación individual', price: 990, per: 'trip' }],
+    trophies: tr('Tasas de abate', [['De 20 a 24 cm', 1190], ['Más de 24 cm', 1490]]).map((t) => ({ ...t, max: 40 })).concat(tr('Tarifa de pesca', [['Atún cobrado de más de 50 kg', 300]])),
     fees: [
       { id: 'fish', label: 'Salida de pesca, de 1 a 4 pescadores', price: 2290, per: 'group', optional: true },
       { id: 'taxi', label: 'Taxidermia por trofeo', price: 40, per: 'trophy', optional: true, checked: true },

@@ -47,6 +47,7 @@
     "Caza nocturna en rececho y espera, en cebaderos naturales o artificiales, cien por cien natural.",
     "Navajas de hasta 30-31 cm, con una media de abates superior a 23 cm en las últimas temporadas.",
     "Solo se cobran los machos de más de 20 cm.",
+    "En 1×1 se cazan como mínimo 6 machos por cazador; en 2×1, como mínimo 4. Cuentan los dos tamaños juntos: por ejemplo, 2 de 20 a 24 cm y 4 de más de 24 cm.",
     "Guías expertos, 120 cámaras de control, zonas cebadas todo el año y Toyota Hilux.",
     "Grupo máximo de 4 cazadores."
    ]
@@ -55,32 +56,24 @@
    "title": "Caza nocturna",
    "rows": [
     [
-     "1×1 (objetivo de 6 a 10 machos grandes)",
-     "1.750 €"
+     "1×1 · un guía por cazador (mínimo 6 machos)",
+     "750 € / cazador"
     ],
     [
-     "1×1 con 6 o más cochinos abatidos: caza cobrada",
-     "750 €"
-    ],
-    [
-     "2×1, por cazador (objetivo de 4 a 5 machos grandes)",
-     "1.450 €"
-    ],
-    [
-     "2×1 con 4 o más cochinos por cazador: caza cobrada",
-     "750 €"
+     "2×1 · dos cazadores por guía (mínimo 4 machos por cazador)",
+     "750 € / cazador"
     ],
     [
      "Acompañante en habitación compartida",
-     "600 €"
+     "690 €"
     ],
     [
      "Acompañante en habitación individual",
-     "900 €"
+     "990 €"
     ],
     [
      "Habitación individual del cazador",
-     "35 € / día"
+     "35 € / noche"
     ]
    ]
   },
