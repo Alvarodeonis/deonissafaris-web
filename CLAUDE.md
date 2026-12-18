@@ -34,6 +34,10 @@ háblales en español, claro y breve, sin jerga técnica, y confirma siempre lo 
 - **Tarifas y condiciones de los programas hechos a mano**: `src/data/details.js`.
 - **Fila de fotos "Alojamiento"**: `src/data/lodging.js` (fotos en `public/img/alojamiento-namibia/`).
 - **Galerías extra de fotos**: `src/data/galleries.js`.
+- **Fotos que manda Arturo por correo**: `src/data/fotos-arturo.js` (fotos en `public/img/fotos-arturo/<slug>/`). Antes de
+  publicar una foto con personas, difumina las caras con `python3 scripts/caras/borrar_caras.py FOTO SALIDA`
+  (deja sin difuminar solo a Arturo y Álvaro de Onís) y revisa a ojo la hoja `SALIDA.caras.jpg`. Ningún cliente
+  debe poder reconocerse.
 - **Programas recomendados** (salen primero, con la etiqueta roja): lista `PINNED` en `src/data/programs.js`.
 - **Contacto, teléfonos, redes, equipo, categorías y vídeos**: `src/data/site.js`.
 - **Especies**: `src/data/species.js`; textos SEO en `src/data/seo-species.json`.

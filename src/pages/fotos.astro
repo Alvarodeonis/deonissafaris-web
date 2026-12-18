@@ -4,6 +4,7 @@ import ContinentIcon from '../components/ContinentIcon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { reportajes } from '../data/media.js';
 import { galleries } from '../data/galleries.js';
+import { fotosArturo } from '../data/fotos-arturo.js';
 import { programs } from '../data/programs.js';
 import { categories, contact } from '../data/site.js';
 import { u } from '../lib/url.js';
@@ -16,7 +17,7 @@ const map = new Map();
 for (const p of programs) {
   const a = map.get(p.country) ?? { slug: p.country, name: p.countryName, cat: contOf[p.country] ?? 'caza-con-arco', photos: [], fish: [] };
   // Las fotos de pesca van siempre al final (Alvaro, 2026-11-09).
-  (p.category === 'pesca' ? a.fish : a.photos).push(p.hero, ...(p.gallery || []), ...(galleries[p.slug] || []));
+  (p.category === 'pesca' ? a.fish : a.photos).push(p.hero, ...(p.gallery || []), ...(fotosArturo[p.slug] || []), ...(galleries[p.slug] || []));
   map.set(p.country, a);
 }
 for (const r of reportajes) map.get(r.slug)?.photos.push(...r.photos);

@@ -16,6 +16,7 @@ import SeoText from '../../../components/SeoText.astro';
 import { seoTexts } from '../../../data/seo-texts.js';
 import { details } from '../../../data/details.js';
 import { galleries } from '../../../data/galleries.js';
+import { fotosArturo } from '../../../data/fotos-arturo.js';
 import { allCategories as categories } from '../../../data/site.js';
 import { programs, programUrl, fromPrice, money, isCurrent, programYear, photoAlt } from '../../../data/programs.js';
 import { u } from '../../../lib/url.js';
@@ -48,7 +49,7 @@ const score = (f) => (f.id === p.video ? 100 : 0) + (bowFilms.includes(f) ? 10 :
 const pool = [...(p.video ? [{ id: p.video, title: allFilms.find((f) => f.id === p.video)?.title ?? p.title }] : []), ...bowFilms, ...countryFilms];
 const videos = pool.filter((f, i) => pool.findIndex((o) => o.id === f.id) === i)
   .map((f, i) => ({ ...f, i, s: score(f) })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 9);
-const photos = [...new Set([p.hero, ...(galleries[p.slug] ?? p.gallery)])];
+const photos = [...new Set([p.hero, ...(fotosArturo[p.slug] ?? []), ...(galleries[p.slug] ?? p.gallery)])];
 const lodge = (lodging[p.slug] ?? []).map((f) => u(f));
 const related = [...programs.filter((o) => o !== p && o.country === p.country), ...programs.filter((o) => o !== p && o.country !== p.country && o.category === p.category)].slice(0, 3);
 const wa = `https://wa.me/${p.category === 'caza-con-arco' ? contact.bowWhatsapp : contact.whatsapp}?text=${encodeURIComponent(`Hola, me gustaría recibir un presupuesto del programa «${p.title}» en ${p.countryName}.`)}`;
