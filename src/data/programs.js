@@ -254,7 +254,7 @@ export const programs = [
   {
     slug: 'turquia-jabali-paquetes-caza-nocturna',
     category: 'caza-en-asia', country: 'turquia', countryName: 'Turquía',
-    title: 'Jabalí: programa económico de caza nocturna',
+    title: 'Jabalí: programa estándar de caza nocturna',
     summary: 'Precio cerrado por 6 o 10 machos con colmillos de 20 cm o más, en esperas y recechos nocturnos. Si no hay ocasión de disparar a alguno, se devuelven 800 € por jabalí.',
     season: 'Todo el año (mejor marzo – septiembre)', duration: '5 días (4 jornadas) o 7 días (6 jornadas)', area: '8 reservas en Turquía',
     lodging: 'Pensión completa, con traslados al aeropuerto',
