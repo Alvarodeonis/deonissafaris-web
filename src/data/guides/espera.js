@@ -10,7 +10,7 @@ export default {
   desc: 'Guía de caza en espera o aguardo: dónde poner el puesto, el viento, la luna, la óptica, cuándo disparar y cómo se espera al jabalí, al oso y al leopardo.',
   kicker: 'Modalidades de caza',
   lead: 'En la espera, o aguardo, el cazador se queda quieto en un puesto y es el animal el que llega. Parece fácil y es la caza que más paciencia pide: horas de silencio por unos segundos de tiro. Le explicamos cómo prepararla y no desperdiciar la ocasión.',
-  image: M + 'proyectos_131_rumania jabali en espera.jpg',
+  image: M + 'proyectos_131_rumania%20jabali%20en%20espera.jpg',
   imageAlt: 'Cazador con su rifle junto a un gran jabalí abatido en espera en Rumanía',
   date: '2026-12-17',
   facts: [['30–100 m', 'distancia de tiro habitual'], ['3–5 h', 'lo que puede durar una espera'], ['Luna llena', 'la mejor luz para el jabalí y el oso']],

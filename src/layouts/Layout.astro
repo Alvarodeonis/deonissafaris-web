@@ -4,6 +4,7 @@ import { GUIDES_DRAFT, GUIDE_LANGS } from '../data/guides.js';
 import ContinentIcon from '../components/ContinentIcon.astro';
 import SpeciesIcon from '../components/SpeciesIcon.astro';
 import Search from '../components/Search.astro';
+import NavMega from '../components/NavMega.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { groups, subgroups, speciesIn, speciesUrl, groupUrl } from '../data/species.js';
 import '../styles/global.css';
@@ -175,9 +176,9 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
             <a href={u('especies')}>Todas las especies</a>
           </div>
         </div>
-        <a href={u('videos')}>Películas</a>
-        {hasNews && <a href={u('noticias')}>{NT.menu}</a>}
-        {hasGuides && <a href={u('guias')}>Guías</a>}
+        <div class="dropdown xm-dd"><a href={u('videos')}>Películas</a><NavMega kind="films" /></div>
+        {hasNews && <div class="dropdown xm-dd"><a href={u('noticias')}>{NT.menu}</a><NavMega kind="news" /></div>}
+        {hasGuides && <div class="dropdown xm-dd"><a href={u('guias')}>Guías</a><NavMega kind="guides" /></div>}
         <a href={u('sobre-nosotros')}>Sobre nosotros</a>
         <a class="nav-cta" href={u('contacto')}>Contacto</a>
         <button class="sx-open sx-desk" type="button" data-sx-open aria-label="Buscar (tecla /)" set:html={lupa} />
@@ -373,6 +374,8 @@ const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text
     const onScroll = () => header.classList.toggle('solid', window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+    // Fotos de los desplegables del menú: son pequeñas, no hace falta la versión grande.
+    document.querySelectorAll('.xm img[srcset]').forEach((i) => { i.sizes = '360px'; });
     const mnav = document.getElementById('mnav');
     const open = document.getElementById('menu-open');
     const setMenu = (on: boolean) => {

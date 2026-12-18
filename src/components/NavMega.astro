@@ -1,0 +1,96 @@
+---
+// Desplegables grandes del menú de arriba (solo ordenador): Películas, Noticias y Guías.
+// Se rellenan solos con los datos de la web: cada película, noticia o guía nueva aparece aquí al publicar.
+// Las fotos se cargan solo al abrir el desplegable (display: none + loading="lazy").
+import NewsPhoto from './NewsPhoto.astro';
+import { filmGroups, allFilms, featuredFilms } from '../data/films.js';
+import { sorted, sections, inSection, sectionOf, newsUrl, sectionUrl, fmtDate, NOTR, NOTR_END } from '../data/news.js';
+import { guides, guideUrl, readMinutes } from '../data/guides.js';
+import { u } from '../lib/url.js';
+import { lang } from '../i18n/index.js';
+
+const { kind } = Astro.props;
+const L = lang();
+// Los textos de las noticias de otros idiomas ya están escritos en su idioma: no pasan por el diccionario.
+const nt = L === 'es' ? ['', ''] : [NOTR, NOTR_END];
+const today = Date.now();
+// «Nueva»: publicada hace 10 días o menos (la web se vuelve a publicar casi a diario).
+const isNew = (d) => d && today - new Date(d + 'T12:00:00Z').getTime() < 10 * 864e5;
+const yt = (id, n) => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
+const ytFix = "if(this.naturalWidth<200&&/maxres/.test(this.src))this.src=this.src.replace('maxresdefault','hqdefault')";
+const ytErr = "this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')";
+
+const [film, ...moreFilms] = featuredFilms;
+const countries = filmGroups.filter((g) => g.films.length);
+const news = sorted(L);
+const [top, ...restNews] = news;
+const secs = sections.map((s) => ({ ...sectionOf(s.slug, L), n: inSection(s.slug, L).length })).filter((s) => s.n);
+const guideList = [...guides].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).slice(0, 6);
+---
+{kind === 'films' && (
+  <div class="dropdown-menu xm xm-films">
+    <a class="xm-big" href={`${u('videos')}?ver=${film.id}`}>
+      <span class="xm-th"><img src={yt(film.id, 'maxresdefault')} alt="" loading="lazy" onload={ytFix} onerror={ytErr} /><i class="xm-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i></span>
+      <span class="xm-k"><span>Película recomendada</span> · <span>{film.groupName}</span></span>
+      <b>{film.title}</b>
+    </a>
+    <div class="xm-list">
+      <p class="xm-h">Más recomendadas</p>
+      {moreFilms.slice(0, 4).map((f) => (
+        <a class="xm-row" href={`${u('videos')}?ver=${f.id}`}>
+          <span class="xm-th sm"><img src={yt(f.id, 'mqdefault')} alt="" loading="lazy" /><i class="xm-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i></span>
+          <span class="xm-t"><small>{f.groupName}</small>{f.title}</span>
+        </a>
+      ))}
+    </div>
+    <div class="xm-side">
+      <p class="xm-h">Por país</p>
+      <div class="xm-chips">
+        {countries.map((g) => <a href={`${u('videos')}#${g.slug}`}>{g.name}<em>{g.films.length}</em></a>)}
+      </div>
+    </div>
+    <a class="xm-all" href={u('videos')}><span>Ver todas las películas</span> <em>{allFilms.length}</em> →</a>
+  </div>
+)}
+
+{kind === 'news' && top && (
+  <div class="dropdown-menu xm xm-news">
+    <a class="xm-big" href={u(newsUrl(top))}>
+      <span class="xm-th ph"><NewsPhoto src={top.image} alt="" /></span>
+      <span class="xm-k">{isNew(top.date) && <span class="xm-new">Nueva</span>}<Fragment set:html={nt[0]} />{sectionOf(top.section, L).name} · {fmtDate(top.date, L)}<Fragment set:html={nt[1]} /></span>
+      <b><Fragment set:html={nt[0]} />{top.title}<Fragment set:html={nt[1]} /></b>
+    </a>
+    <div class="xm-list">
+      <p class="xm-h">Últimas noticias</p>
+      {restNews.slice(0, 4).map((n) => (
+        <a class="xm-row" href={u(newsUrl(n))}>
+          <span class="xm-th sm ph"><NewsPhoto src={n.image} alt="" /></span>
+          <span class="xm-t"><small>{isNew(n.date) && <span class="xm-new">Nueva</span>}<Fragment set:html={nt[0]} />{fmtDate(n.date, L)}<Fragment set:html={nt[1]} /></small><Fragment set:html={nt[0]} />{n.title}<Fragment set:html={nt[1]} /></span>
+        </a>
+      ))}
+    </div>
+    <div class="xm-side">
+      <p class="xm-h">Secciones</p>
+      <div class="xm-chips col">
+        {secs.map((s) => <a href={u(sectionUrl(s))}><Fragment set:html={nt[0]} />{s.name}<Fragment set:html={nt[1]} /><em>{s.n}</em></a>)}
+      </div>
+    </div>
+    <a class="xm-all" href={u('noticias')}><span>Ver todas las noticias</span> <em>{news.length}</em> →</a>
+  </div>
+)}
+
+{kind === 'guides' && (
+  <div class="dropdown-menu xm xm-guides">
+    <div class="xm-grid">
+      {guideList.map((g) => (
+        <a class="xm-card" href={u(guideUrl(g))}>
+          <span class="xm-th ph"><NewsPhoto src={g.image} alt="" /></span>
+          <span class="xm-k">{isNew(g.date) && <span class="xm-new">Nueva</span>}{g.kicker}</span>
+          <b>{g.short}</b>
+          <small class="xm-min">{readMinutes(g)}<span> min de lectura</span></small>
+        </a>
+      ))}
+    </div>
+    <a class="xm-all" href={u('guias')}><span>Ver todas las guías de caza</span> →</a>
+  </div>
+)}

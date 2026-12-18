@@ -33,7 +33,7 @@ const thumb = (id, n = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
 
   <section class="dark nf-rows">
     {[{ name: 'Recomendadas', slug: 'recomendadas', films: featuredFilms }, ...filmGroups].map((g) => (
-      <div class="fgroup" data-g={g.slug}>
+      <div class="fgroup" id={g.slug} data-g={g.slug}>
         <div class="wrap row-h"><h3>{g.name}</h3><small>{g.films.length} {g.films.length === 1 ? 'película' : 'películas'}</small></div>
         <div class="row">
           <button type="button" class="ra prev" aria-label="Anterior" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
@@ -94,6 +94,7 @@ const thumb = (id, n = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
   .row-h h3 { margin: 0; font-size: clamp(24px, 2.2vw, 32px); color: #fff; }
   .row-h small { font: 500 10px var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--stone); }
   .row { position: relative; }
+  .fgroup { scroll-margin-top: 90px; }
   .flist { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(250px, 24vw, 380px); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; --side: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); scroll-padding-inline: var(--side); padding: 10px var(--side) 14px; scrollbar-width: none; }
   .flist::-webkit-scrollbar { display: none; }
   .film-card { scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-start; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; color: var(--bone); transition: transform .3s ease; }
@@ -180,6 +181,10 @@ const thumb = (id, n = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${n}.jpg`;
   const close = () => { modal.classList.remove('on'); document.documentElement.classList.remove('vm-lock'); mFrame.replaceChildren(); setTimeout(() => { modal.hidden = true; }, 250); };
   const step = (n: number) => { const v = visible(); if (v.length) open(v[(cur + n + v.length) % v.length]); };
   cards.forEach((c) => c.addEventListener('click', () => open(c)));
+  // Desde el menú de arriba: ?ver=<id> abre esa película; #<país> baja a su fila.
+  const pedida = new URLSearchParams(location.search).get('ver');
+  const tarjeta = pedida && cards.find((c) => c.dataset.play === pedida);
+  if (tarjeta) open(tarjeta);
   document.getElementById('vm-close')!.addEventListener('click', close);
   document.getElementById('vm-prev')!.addEventListener('click', () => step(-1));
   document.getElementById('vm-next')!.addEventListener('click', () => step(1));
