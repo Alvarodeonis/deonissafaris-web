@@ -7,6 +7,8 @@ import { groups, subgroups, activeSpecies, speciesIn, groupOf, groupUrl, species
 import { u } from '../../lib/url.js';
 import SeoText from '../../components/SeoText.astro';
 import SpeciesGuide from '../../components/SpeciesGuide.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
+import { guidesForSpecies } from '../../data/guides.js';
 import { speciesGuides } from '../../data/species-guides.js';
 import { autoGuide } from '../../lib/species-guide.js';
 import seoEs from '../../data/seo-species.json';
@@ -78,6 +80,8 @@ const faqSchema = faqSrc?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: faqSr
   )}
 
   {guide ? <SpeciesGuide data={guide} /> : <SeoText data={seo} />}
+
+  {sp && <GuideLinks list={guidesForSpecies(sp.slug)} />}
 
   {sp && others.length > 0 && (
     <section class="sec more">

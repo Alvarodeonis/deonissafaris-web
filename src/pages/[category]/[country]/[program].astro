@@ -9,6 +9,8 @@ import ProgramCard from '../../../components/ProgramCard.astro';
 import TeamStrip from '../../../components/TeamStrip.astro';
 import ProgramDetails from '../../../components/ProgramDetails.astro';
 import LegalNote from '../../../components/LegalNote.astro';
+import GuideLinks from '../../../components/GuideLinks.astro';
+import { guidesForProgram } from '../../../data/guides.js';
 import Lightbox from '../../../components/Lightbox.astro';
 import { lodging } from '../../../data/lodging.js';
 import ProgramMap from '../../../components/ProgramMap.astro';
@@ -62,6 +64,7 @@ const facts = [
 const spTags = speciesOf(p);
 // Tarjetas «Guía de caza» de las especies del programa (hasta tres), con enlace a los consejos de cada guía.
 const guideCards = spTags.filter((s) => speciesGuides[s.slug]?.tips).slice(0, 3);
+const guideLinks = guidesForProgram(p, spTags.map((s) => s.slug));
 const unit = cat.unit ?? 'cazador';
 // Datos estructurados: el programa como viaje organizado, con su precio de partida.
 const trip = {
@@ -218,6 +221,8 @@ const trip = {
       </div>
     </section>
   )}
+
+  <GuideLinks list={guideLinks} />
 
   <LegalNote />
 

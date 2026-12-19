@@ -33,3 +33,29 @@ export const links = (html) => html.replace(/href="@p:([a-z0-9-]+)"/g, (m, s) =>
   const p = programs.find((x) => x.slug === s);
   return p ? `href="${u(programUrl(p))}"` : m;
 }).replace(/href="@([^"]*)"/g, (m, p) => `href="${u(p)}"`);
+
+// Enlazado interno: qué guías salen en cada especie y en cada programa («Guías para preparar su cacería»).
+// Orden: primero la modalidad (rececho, batida, espera), luego calibres y marcas, al final consejos.
+const ORDER = ['caza-a-rececho', 'caza-en-batida-y-monteria', 'caza-en-espera', 'calibres-de-caza', 'marcas-de-rifles-de-caza', 'consejos-de-caza'];
+const byOrder = (a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug);
+// Especies de caza menor (se cazan con escopeta): las guías son de rifle, no se enlazan.
+const SMALL = ['becada', 'urogallo', 'acuaticas-y-faisanes', 'palomas-y-perdices'];
+const general = (slug) => !SMALL.includes(slug);
+export const guidesForSpecies = (slug, max = 3) => {
+  if (GUIDES_DRAFT || !general(slug)) return [];
+  const own = guides.filter((g) => g.species.includes(slug)).sort(byOrder);
+  // Toda especie de caza mayor recibe al menos la guía de calibres y la de consejos.
+  const extra = guides.filter((g) => !own.includes(g) && ['calibres-de-caza', 'consejos-de-caza'].includes(g.slug));
+  return [...own, ...extra].slice(0, max);
+};
+export const guidesForProgram = (p, speciesSlugs = [], max = 3) => {
+  if (GUIDES_DRAFT || p.category === 'pesca' || p.category === 'safaris-fotograficos') return [];
+  const big = speciesSlugs.filter(general);
+  if (!big.length && !guides.some((g) => g.programs.includes(p.slug))) return [];
+  const direct = guides.filter((g) => g.programs.includes(p.slug));
+  const bySp = guides.filter((g) => !direct.includes(g) && g.species.some((s) => big.includes(s))).sort(byOrder);
+  const extra = guides.filter((g) => !direct.includes(g) && !bySp.includes(g) && g.slug === 'calibres-de-caza');
+  const bow = p.category === 'caza-con-arco';
+  // Caza con arco: fuera las guías de calibres y marcas de rifles.
+  return [...direct, ...bySp, ...extra].filter((g) => !bow || !['calibres-de-caza', 'marcas-de-rifles-de-caza'].includes(g.slug)).slice(0, max);
+};
