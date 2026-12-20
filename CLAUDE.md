@@ -6,18 +6,21 @@ háblales en español, claro y breve, sin jerga técnica, y confirma siempre lo 
 
 ## Cómo se publica
 
-- Cada `push` a la rama `main` publica la web sola en unos 5 minutos (GitHub Actions → GitHub Pages).
-  Vista previa: https://alvarodeonis.github.io/deonissafaris-web/
-- Además, cada `push` a `main` publica la web en **Cloudflare Pages** (proyecto `deonissafaris`, flujo
-  `.github/workflows/cloudflare.yml`), compilada para el dominio real `https://www.deonissafaris.com`. Necesita los
-  secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en GitHub; sin ellos ese paso se salta.
-  Las redirecciones 301 de la web antigua (`src/data/redirects.json`) se convierten solas en `_redirects`.
+- Cada `push` a la rama `main` publica la web sola en unos 10 minutos en **GitHub Pages**, ya compilada para el
+  dominio real `https://www.deonissafaris.com` (flujo `.github/workflows/pages.yml`). Desde el 20-12-2026 la web real
+  está en GitHub y Cloudflare se usa solo para el DNS (registros sin la nube naranja): en España las compañías
+  bloquean las direcciones de Cloudflare durante los partidos de LaLiga y la web no se veía.
+- Ya no hay vista previa en github.io (lleva al dominio real). La copia de Cloudflare Pages se sigue publicando
+  (`.github/workflows/cloudflare.yml`, https://deonissafaris.pages.dev, no sale en Google) como respaldo.
+- Las redirecciones de la web antigua (`src/data/redirects.json`) se crean como páginas que llevan a la nueva
+  (GitHub no lee `_redirects`). La web debe pesar lo menos posible (GitHub recomienda máximo 1 GB):
+  no pongas dibujos SVG grandes dentro de cada página ni vídeos o fotos sin comprimir.
 - Trabaja directamente en `main` (no hace falta pull request), con commits pequeños y un mensaje en español
   que diga qué ha cambiado. Antes de hacer push: `git pull --rebase origin main`, porque otra persona
   puede estar cambiando la web a la vez.
 - Antes de publicar, compila para comprobar que no hay errores:
   `SITE_URL=http://localhost:8765 SITE_BASE=/deonissafaris-web/ LANGS=es,en npx astro build`
-- Después del push, comprueba que la publicación ha terminado bien (`gh run list`) y da el enlace con `?v=` y
+- Después del push, comprueba que la publicación ha terminado bien (`gh run list`) y da el enlace (https://www.deonissafaris.com/...) con `?v=` y
   un número nuevo al final, para que el navegador no muestre la versión antigua.
 
 ## Dónde está cada cosa

@@ -17,7 +17,7 @@ const walk = (d, re) => readdirSync(d).flatMap((f) => {
 const dec = (s) => { try { return decodeURIComponent(s.replace(/&amp;/g, '&')); } catch { return s; } };
 
 // keep: fotos de la web antigua que Google conoce por su dirección .jpg (src/data/old-media.json).
-// En vez de borrarlas se dejan como JPEG de 1600 px, para que esas direcciones no den error 404.
+// En vez de borrarlas se dejan como JPEG de 1000 px (las páginas ya no las usan: solo están para quien llegue por la dirección antigua), para que esas direcciones no den error 404.
 export const shrinkMedia = async (out, dirs = ['media/images', 'img'], keep = new Set()) => {
   let sharp; try { sharp = (await import('sharp')).default; } catch { console.log('[shrink-media] sharp no disponible'); return; }
   const texts = walk(out, /\.(html|json|xml|js|css|svg|txt)$/);
@@ -55,7 +55,7 @@ export const shrinkMedia = async (out, dirs = ['media/images', 'img'], keep = ne
         it.small = `${name}-800.webp`; it.sw = sm.info.width;
       }
       if (og.has(rel)) {
-        const jpg = await base.clone().resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
+        const jpg = await base.clone().resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true })
           .jpeg({ quality: 76, progressive: true, mozjpeg: true }).toBuffer();
         if (jpg.length < buf.length) writeFileSync(p, jpg);
       }
@@ -121,8 +121,8 @@ export const shrinkMedia = async (out, dirs = ['media/images', 'img'], keep = ne
     if (keep.has(rel)) {
       const p = join(out, rel);
       try {
-        const img = sharp(readFileSync(p), { failOn: 'none' }).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true });
-        writeFileSync(p, await (/\.png$/i.test(rel) ? img.png({ compressionLevel: 9 }) : img.jpeg({ quality: 80, mozjpeg: true })).toBuffer());
+        const img = sharp(readFileSync(p), { failOn: 'none' }).rotate().resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true });
+        writeFileSync(p, await (/\.png$/i.test(rel) ? img.png({ compressionLevel: 9, palette: true, quality: 70 }) : img.jpeg({ quality: 66, mozjpeg: true })).toBuffer());
       } catch { /* si no se puede reducir, se queda la original */ }
       kept++; continue;
     }

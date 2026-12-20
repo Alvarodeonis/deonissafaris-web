@@ -4,6 +4,7 @@
 import { geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-50m.json';
+import world110 from 'world-atlas/countries-110m.json';
 import { u } from '../lib/url.js';
 
 const { map, title = 'Dónde cazamos' } = Astro.props;
@@ -16,8 +17,11 @@ const proj = (wide ? geoNaturalEarth1() : geoMercator()).fitWidth(W, box);
 const [[, by0], [, by1]] = geoPath(proj).bounds(box);
 const H = Math.round(Math.min(Math.max(by1 - by0, 320), 900));
 proj.fitExtent([[0, 0], [W, H]], box);
-const path = geoPath(proj);
-const land = feature(world, world.objects.countries).features
+// Coordenadas con 1 decimal (no se nota a este tamaño): el mapa pesaba hasta 1,6 MB por página.
+const path = geoPath(proj).digits(1);
+// En los mapas del mundo entero basta el contorno simplificado (110m).
+const atlas = wide ? world110 : world;
+const land = feature(atlas, atlas.objects.countries).features
   .filter((f) => { const [[a, b], [c, d]] = geoPath().bounds(f); return c > x0 - 5 && a < x1 + 5 && d > y0 - 5 && b < y1 + 5; });
 const on = new Set(map.countries);
 // Nombre de los países resaltados, en su centro.

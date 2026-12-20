@@ -21,11 +21,25 @@ export async function makePdfs(out, base) {
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     return existsSync(file) ? file : null;
   };
-  const server = createServer((req, res) => {
+  // Las fotos WebP se pasan al navegador como JPEG de 1000 px: Chrome mete los JPEG en el PDF tal cual,
+  // pero las WebP las guarda sin comprimir (cada PDF pesaba ~2,3 MB; así queda en unos cientos de KB).
+  let sharp = null; try { sharp = (await import('sharp')).default; } catch { /* sin sharp, fotos tal cual */ }
+  const cache = new Map();
+  const serve = async (file) => {
+    const ext = extname(file).toLowerCase();
+    if (sharp && ext === '.webp') {
+      if (!cache.has(file)) cache.set(file, sharp(readFileSync(file)).resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 72, mozjpeg: true }).toBuffer().catch(() => readFileSync(file)));
+      const body = await cache.get(file);
+      return { body, type: body[0] === 0xff ? 'image/jpeg' : 'image/webp' };
+    }
+    return { body: readFileSync(file), type: TYPES[ext] || 'application/octet-stream' };
+  };
+  const server = createServer(async (req, res) => {
     const file = local(req.url);
     if (!file) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { 'content-type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream' });
-    res.end(readFileSync(file));
+    const { body, type } = await serve(file);
+    res.writeHead(200, { 'content-type': type });
+    res.end(body);
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
@@ -35,7 +49,8 @@ export async function makePdfs(out, base) {
   const site = (process.env.SITE_URL || 'https://www.deonissafaris.com').replace(/\/$/, '');
   await ctx.route(`${site}${base}**`, (route) => {
     const file = local(new URL(route.request().url()).pathname);
-    return file ? route.fulfill({ path: file, contentType: TYPES[extname(file).toLowerCase()] }) : route.fulfill({ status: 404, body: '' });
+    if (!file) return route.fulfill({ status: 404, body: '' });
+    return serve(file).then(({ body, type }) => route.fulfill({ body, contentType: type }));
   });
   let n = 0;
   const queue = [...jobs];

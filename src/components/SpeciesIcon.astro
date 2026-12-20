@@ -1,6 +1,8 @@
 ---
+// El dibujo está en /iconos-especies.svg (un solo fichero para toda la web); aquí solo se enlaza.
 import { speciesIcons, groupIcons, SPECIES_ICON_VIEWBOX } from '../data/species-icons.js';
 const { slug, group, class: cls } = Astro.props;
-const body = group ? groupIcons[group] : speciesIcons[slug];
+const ok = group ? groupIcons[group] : speciesIcons[slug];
+const href = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}iconos-especies.svg#${group ? `g-${group}` : `s-${slug}`}`;
 ---
-{body && <svg class:list={['spic', cls]} viewBox={SPECIES_ICON_VIEWBOX} fill="currentColor" aria-hidden="true" set:html={body} />}
+{ok && <svg class:list={['spic', cls]} viewBox={SPECIES_ICON_VIEWBOX} fill="currentColor" aria-hidden="true"><use href={href} /></svg>}
