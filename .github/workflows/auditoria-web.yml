@@ -1,0 +1,33 @@
+name: Auditoría de la web publicada
+
+# Recorre www.deonissafaris.com (todas las páginas del sitemap, fotos, vídeos, PDF, YouTube,
+# direcciones antiguas) y guarda el informe en revision/auditoria/ de la misma rama.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/revision/auditoria-web.mjs', '.github/workflows/auditoria-web.yml', 'revision/auditoria/otra-vez']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auditoria-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/revision/auditoria-web.mjs https://www.deonissafaris.com
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add revision/auditoria
+          git commit -m "Auditoría de la web publicada: informe [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
