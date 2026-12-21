@@ -19,7 +19,7 @@ const lead = team.filter((t) => t.phone);
         </div>
         <p class="addr">{contact.address}</p>
       </div>
-      <form id="contact-form">
+      <form id="contact-form" data-wa={contact.whatsapp} data-wa-bow={contact.bowWhatsapp}>
         <label>Nombre<input name="nombre" required autocomplete="name" /></label>
         <label>Teléfono<input name="telefono" autocomplete="tel" /></label>
         <label class="full">Email<input name="email" type="email" required autocomplete="email" /></label>
@@ -29,7 +29,7 @@ const lead = team.filter((t) => t.phone);
         <label>Cazadores y acompañantes<input name="grupo" /></label>
         <label class="full">¿Qué le gustaría cazar?<textarea name="mensaje" rows="5"></textarea></label>
         <label class="full chk"><input type="checkbox" required /><span>Acepto la <a href={u('politica-de-privacidad')} target="_blank">política de privacidad</a></span></label>
-        <button class="btn full" type="submit">Enviar</button>
+        <button class="btn full" type="submit">Enviar por WhatsApp</button>
       </form>
     </div>
   </section>
@@ -51,11 +51,17 @@ const lead = team.filter((t) => t.phone);
   @media (max-width: 860px) { .ct, form, .people, .offices { grid-template-columns: 1fr; } }
 </style>
 <script>
-  // Hasta conectar un servicio de formularios, abrimos el correo con los datos rellenos.
   document.getElementById('contact-form')!.addEventListener('submit', (e) => {
     e.preventDefault();
-    const f = new FormData(e.target as HTMLFormElement);
-    const body = [...f.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
-    location.href = `mailto:info@deonissafaris.com?subject=${encodeURIComponent('Solicitud de safari')}&body=${encodeURIComponent(body)}`;
+    // Se envía por WhatsApp (como el simulador): con el correo, en los móviles sin correo configurado no pasaba nada.
+    const form = e.target as HTMLFormElement;
+    const lines = [...form.querySelectorAll('label')].map((l) => {
+      const el = l.querySelector('input, select, textarea') as HTMLInputElement | null;
+      if (!el || el.type === 'checkbox' || !el.value.trim()) return '';
+      return `${(l.firstChild?.textContent || '').trim()}: ${el.value.trim()}`;
+    }).filter(Boolean);
+    const arco = (form.querySelector('[name="modalidad"]') as HTMLSelectElement | null)?.selectedIndex === 1;
+    const msg = [(window as any).tt('Hola, me gustaría información sobre un safari de caza.'), '', ...lines].join('\n');
+    location.href = `https://wa.me/${arco ? form.dataset.waBow : form.dataset.wa}?text=${encodeURIComponent(msg)}`;
   });
 </script>

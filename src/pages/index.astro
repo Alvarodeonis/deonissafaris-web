@@ -6,7 +6,7 @@ import ProgramCard from '../components/ProgramCard.astro';
 import VideoGrid from '../components/VideoGrid.astro';
 import WorldMap from '../components/WorldMap.astro';
 import { programs, programUrl } from '../data/programs.js';
-import { categories, videos, team } from '../data/site.js';
+import { categories, videos, team, contact } from '../data/site.js';
 import { u, raw } from '../lib/url.js';
 
 // Vídeo de portada propio (dic. 2026): horizontal para ordenador y vertical para móvil.
@@ -182,13 +182,13 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
           ))}
         </div>
       </div>
-      <form id="home-form">
+      <form id="home-form" data-wa={contact.whatsapp} data-wa-bow={contact.bowWhatsapp}>
         <label>Nombre<input id="h-name" name="nombre" required autocomplete="name" /></label>
         <label>Teléfono<input id="h-phone" name="telefono" autocomplete="tel" /></label>
         <label class="full">Email<input id="h-email" name="email" type="email" required autocomplete="email" /></label>
         <label class="full">¿Qué le gustaría cazar?<textarea id="h-msg" name="mensaje" rows="4"></textarea></label>
         <label class="full chk"><input type="checkbox" required /><span>He leído y acepto la <a href={u('politica-de-privacidad')} target="_blank">política de privacidad</a></span></label>
-        <button class="btn full" type="submit">Enviar</button>
+        <button class="btn full" type="submit">Enviar por WhatsApp</button>
       </form>
     </div>
   </section>
@@ -319,9 +319,16 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   const btn = document.getElementById('sound')!;
   document.getElementById('home-form')!.addEventListener('submit', (e) => {
     e.preventDefault();
-    const f = new FormData(e.target as HTMLFormElement);
-    const body = [...f.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
-    location.href = `mailto:info@deonissafaris.com?subject=${encodeURIComponent('Solicitud de safari')}&body=${encodeURIComponent(body)}`;
+    // Se envía por WhatsApp (como el simulador): con el correo, en los móviles sin correo configurado no pasaba nada.
+    const form = e.target as HTMLFormElement;
+    const lines = [...form.querySelectorAll('label')].map((l) => {
+      const el = l.querySelector('input, select, textarea') as HTMLInputElement | null;
+      if (!el || el.type === 'checkbox' || !el.value.trim()) return '';
+      return `${(l.firstChild?.textContent || '').trim()}: ${el.value.trim()}`;
+    }).filter(Boolean);
+    const arco = (form.querySelector('[name="modalidad"]') as HTMLSelectElement | null)?.selectedIndex === 1;
+    const msg = [(window as any).tt('Hola, me gustaría información sobre un safari de caza.'), '', ...lines].join('\n');
+    location.href = `https://wa.me/${arco ? form.dataset.waBow : form.dataset.wa}?text=${encodeURIComponent(msg)}`;
   });
   const setSound = (on: boolean) => {
     video.muted = !on;
