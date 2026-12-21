@@ -22,14 +22,14 @@
     cache-control: max-age=600
     accept-ranges: bytes
     content-length: 9965574
-000 https://www.fecaza.com/ Connection timed out after 40000 milliseconds
+000 https://www.fecaza.com/ Connection timed out after 40002 milliseconds
 fallo https://www.fecaza.com/
 000 http://www.fecaza.com/ Connection timed out after 40001 milliseconds
 fallo http://www.fecaza.com/
-000 https://fecaza.com/ Connection timed out after 40000 milliseconds
+000 https://fecaza.com/ Connection timed out after 40002 milliseconds
 fallo https://fecaza.com/
-000 https://gaia.xunta.gal/sites/default/files/lexislacion/res-16-06-2026_es.pdf Connection timed out after 40001 milliseconds
+000 https://gaia.xunta.gal/sites/default/files/lexislacion/res-16-06-2026_es.pdf Connection timed out after 40002 milliseconds
 fallo https://gaia.xunta.gal/sites/default/files/lexislacion/res-16-06-2026_es.pdf
-200 https://eli.gov.pl/eli/DU/2025/1286/ogl 
+500 https://eli.gov.pl/eli/DU/2025/1286/ogl 
 000 https://www.e-sbirka.gov.cz/sb/2024/90 Could not resolve host: www.e-sbirka.gov.cz
 fallo https://www.e-sbirka.gov.cz/sb/2024/90
