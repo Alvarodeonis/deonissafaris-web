@@ -1,0 +1,79 @@
+name: Revisión en Safari (iPhone y iPad)
+
+# Prueba la web en el motor real de Safari (WebKit) sin publicar nada:
+# compila una copia, la abre como iPhone y iPad, hace capturas y prueba los simuladores.
+# Las capturas se guardan en la misma rama, en revision/safari/.
+on:
+  push:
+    branches: ['claude/**']
+    paths-ignore: ['revision/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  safari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: http://localhost:8765
+          SITE_BASE: /
+          LANGS: es,en,de,ru,zh,sw
+      - run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps webkit
+      - run: |
+          (python3 -m http.server 8765 -d dist >/dev/null 2>&1 &)
+          sleep 2
+          cd dist && grep -l 'id="simulador"' -r --include=index.html caza-* pesca safaris-fotograficos | sed 's#^#/#; s#index.html$##' | sort -u > ../scripts/revision/sims.txt && cd ..
+          rm -rf revision/safari && mkdir -p revision/safari
+          node scripts/revision/audit.mjs http://localhost:8765 revision/safari webkit iphone,ipad-v,ipad-h,desktop
+          node scripts/revision/sim.mjs http://localhost:8765 revision/safari webkit | tee revision/safari/simuladores.txt
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f revision/safari
+          git commit -m "Capturas de la revisión en Safari (iPhone/iPad) [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  # Copia de prueba para mirarla en el móvil: https://revision.deonissafaris.pages.dev
+  # (vista previa de Cloudflare: no es la web real y Google no la indexa).
+  vista-previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - if: env.HAS_TOKEN != 'true'
+        run: echo "Faltan los secretos de Cloudflare; no hay vista previa."
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v4
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: env.HAS_TOKEN == 'true'
+        run: npm ci
+      - if: env.HAS_TOKEN == 'true'
+        run: npm run build
+        env:
+          SITE_URL: https://revision.deonissafaris.pages.dev
+          SITE_BASE: /
+          LANGS: es,en,de,fr,it,pl,ro,pt,cs,hu,ru,zh,sw
+      - if: env.HAS_TOKEN == 'true'
+        run: |
+          find dist -type f -name '*.pdf' -size +24M -delete
+          npx --yes wrangler@4 pages deploy dist --project-name=deonissafaris --branch=revision --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
