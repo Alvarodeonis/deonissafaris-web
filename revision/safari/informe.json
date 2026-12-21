@@ -34,7 +34,7 @@
    "h3 «Lobo y jabalí en batida»",
    "h3 «Banteng y búfalo de agua»",
    "span «Paquete 10 días · 1×1»",
-   "b «2 × US$ 17.500»"
+   "span «TOTAL ESTIMADO»"
   ],
   "hiddenIcons": []
  },
@@ -95,21 +95,6 @@
    "a.btn «CALCULAR PRESUPUESTO»",
    "th «TROFEOS INCLUIDOS»",
    "td «Acompañante no cazador»",
-   "td «Greater kudu»",
-   "td «Hartebeest rojo»",
-   "td «Órix (gemsbok)»",
-   "td «Órix dorado»",
-   "td «Cebra de montaña»",
-   "td «Cebra común»",
-   "td «Sable (menos de 40\")»",
-   "td «Sable (más de 40\")»",
-   "td «Blesbuck blanco»",
-   "td «Impala común»",
-   "td «Springbok blanco / negro»",
-   "td «Leopardo (CITES)»",
-   "td «Guepardo (CITES)»",
-   "td «Impala de cara negra»",
-   "td «Chacal y babuino»",
    "h2 «Calcule su presupuesto»",
    "span «Propinas recomendadas»",
    "h3 «Caza con arco en Namibia»",
@@ -138,7 +123,6 @@
    "td.price «750 € / cazador»",
    "h3 «Cómo se calcula el precio»",
    "h2 «Calcule su presupuesto»",
-   "span.pkg-label «1×1 · un guía por cazador»",
    "b «José Ignacio Crespo»",
    "b «Oscar Maldonado»",
    "p.motto «Born wild · Free forever»"
@@ -153,12 +137,7 @@
   "W": 393,
   "scrollW": 393,
   "wide": [],
-  "edge": [
-   "label.pkg «7 días · 1 búfalo · 1×1 US$ 15.250 / caz» [20, 7]",
-   "label.pkg «10 días · 1 búfalo · 1×1 US$ 17.500 / ca» [20, 7]",
-   "label.pkg «10 días · 1 búfalo · 2×1 US$ 16.100 / ca» [20, 7]",
-   "p.hint «Tasas de abate por animal, además de los» [20, 7]"
-  ],
+  "edge": [],
   "broken": [],
   "wrapped": [
    "h1 «Búfalos Pack 7 y 10 días»",
@@ -166,9 +145,6 @@
    "td «2×1 (por cazador)»",
    "dt «Alquiler de rifle»",
    "h2 «Calcule su presupuesto»",
-   "span.pkg-label «7 días · 1 búfalo · 1×1»",
-   "span.pkg-label «10 días · 1 búfalo · 1×1»",
-   "span.pkg-label «10 días · 1 búfalo · 2×1»",
    "em «CITES»",
    "span «TOTAL CACERÍA»",
    "div.eyebrow «MOZAMBIQUE · TARIFAS 2026»",
@@ -457,10 +433,7 @@
   "W": 393,
   "scrollW": 393,
   "wide": [],
-  "edge": [
-   "h2 «Work out your quote in a minute» [20, 1]",
-   "p.lead «On every hunt you choose the package, ho» [20, 1]"
-  ],
+  "edge": [],
   "broken": [],
   "wrapped": [
    "small «5 COUNTRIES · 11 HUNTS»",
@@ -486,8 +459,8 @@
    "h3 «Driven wolf and boar»",
    "h3 «Banteng and water buffalo»",
    "span «10-day package · 1×1»",
-   "b «2 × US$17,500»",
-   "span «ESTIMATED TOTAL»"
+   "span «ESTIMATED TOTAL»",
+   "span.vtitle «Buffalo in Mozambique»"
   ],
   "hiddenIcons": []
  },
@@ -506,27 +479,14 @@
    "td «Windhoek 1»",
    "td «Windhoek 2»",
    "td «Non-hunting companion»",
-   "td «Greater kudu»",
-   "td «Red hartebeest»",
-   "td «On request»",
-   "td «Black wildebeest»",
-   "td «Oryx (gemsbok)»",
-   "td «Blue wildebeest»",
-   "td «Golden oryx»",
-   "td «Golden wildebeest»",
-   "td «Mountain zebra»",
-   "td «Plains zebra»",
-   "td «Sable (under 40\")»",
-   "td «Sable (over 40\")»",
-   "td «White blesbok»",
-   "td «Common impala»",
-   "td «White / black springbok»",
-   "td «Leopard (CITES)»",
-   "td «Cheetah (CITES)»",
-   "td «Black-faced impala»",
-   "td «Jackal and baboon»",
    "h2 «Work out your budget»",
-   "span.gc-h «Antelope hunting in Africa»"
+   "span.gc-h «Antelope hunting in Africa»",
+   "span.gl-k «FIREARMS AND AMMUNITION»",
+   "h3 «Bowhunting in Namibia»",
+   "b «José Ignacio Crespo»",
+   "b «Oscar Maldonado»",
+   "small «High mountains and Africa»",
+   "p.motto «Born wild · Free forever»"
   ],
   "hiddenIcons": []
  },
@@ -585,7 +545,6 @@
    "th «ОХОТНИЧИЙ СБОР»",
    "td.price «750 € / охотник»",
    "h2 «Рассчитайте стоимость»",
-   "span.pkg-label «2×1 · два охотника на гида»",
    "span.gl-h «Загон и монтерия»",
    "span.gl-h «Охотничьи калибры»",
    "h2#nota-importante «Важное примечание»",
