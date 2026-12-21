@@ -120,7 +120,8 @@ export const translateHtml = (html, dict, lang) => {
       // «Safaris de caza a medida con de Onís Safaris…» porque eran cortos: se traduce solo la coletilla.
       const pad = unesc(v).match(/^(.*?)\s*Safaris de caza a medida con de Onís Safaris\b.*$/);
       const tp = pad && !tr(unesc(v)) && tr1('Safaris de caza a medida con de Onís Safaris, más de 30 años de experiencia.');
-      return tp ? `${a}${escAttr(`${pad[1]} ${tp}`)}"` : m;
+      const b = pad && pad[1].replace(/([。！？])\.$/, '$1');
+      return tp ? `${a}${escAttr(`${b}${/[。！？]$/.test(b) ? '' : ' '}${tp}`)}"` : m;
     });
     part = part.replace(/(<meta property="(?:og:title|og:image:alt)" content=")([^"]*)"/g, (m, a, v) => { const t = tr1('⟨title⟩' + unesc(v)); return t ? `${a}${escAttr(t)}"` : m; });
     part = part.replace(/(\s(?:alt|aria-label|title|placeholder|data-title|content)=")([^"]*)"/g, (m, a, v) => {
