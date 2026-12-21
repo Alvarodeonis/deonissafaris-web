@@ -44,3 +44,36 @@ jobs:
           git add -f revision/safari
           git commit -m "Capturas de la revisión en Safari (iPhone/iPad) [skip ci]" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  # Copia de prueba para mirarla en el móvil: https://revision.deonissafaris.pages.dev
+  # (vista previa de Cloudflare: no es la web real y Google no la indexa).
+  vista-previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - if: env.HAS_TOKEN != 'true'
+        run: echo "Faltan los secretos de Cloudflare; no hay vista previa."
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v4
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: env.HAS_TOKEN == 'true'
+        run: npm ci
+      - if: env.HAS_TOKEN == 'true'
+        run: npm run build
+        env:
+          SITE_URL: https://revision.deonissafaris.pages.dev
+          SITE_BASE: /
+          LANGS: es,en,de,fr,it,pl,ro,pt,cs,hu,ru,zh,sw
+      - if: env.HAS_TOKEN == 'true'
+        run: |
+          find dist -type f -name '*.pdf' -size +24M -delete
+          npx --yes wrangler@4 pages deploy dist --project-name=deonissafaris --branch=revision --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
