@@ -12,14 +12,19 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15
 fs.mkdirSync(OUT, { recursive: true });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// GitHub Pages corta con 429 si se piden muchas cosas seguidas: al primer 429 todo el script espera.
+let pauseUntil = 0, n429 = 0;
 async function req(url, opt = {}, tries = 3) {
-  for (let i = 0; i < tries; i++) {
+  for (let i = 0; i < tries + 6; i++) {
+    while (Date.now() < pauseUntil) await sleep(1000);
+    await sleep(120);
     try {
       const ctl = new AbortController();
       const t = setTimeout(() => ctl.abort(), opt.timeout || 30000);
       const r = await fetch(url, { redirect: opt.redirect || 'follow', method: opt.method || 'GET', headers: { 'user-agent': UA, ...(opt.headers || {}) }, signal: ctl.signal });
       const body = opt.body ? await r.text() : (r.body?.cancel().catch(() => {}), '');
       clearTimeout(t);
+      if (r.status === 429 && /deonissafaris|github\.io/.test(url) && i < tries + 5) { n429++; pauseUntil = Math.max(pauseUntil, Date.now() + 45000 * (i + 1)); continue; }
       if (r.status >= 500 && i < tries - 1) { await sleep(1500 * (i + 1)); continue; }
       return { status: r.status, url: r.url, type: r.headers.get('content-type') || '', len: +(r.headers.get('content-length') || 0), headers: r.headers, body };
     } catch (e) {
@@ -40,8 +45,14 @@ const sm = await req(SITE + '/sitemap.xml', { body: true });
 let locs = [...sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1]));
 const sub = locs.filter((l) => /\.xml$/.test(l));
 for (const s of sub) { const r = await req(s, { body: true }); locs.push(...[...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1]))); }
-const pages = [...new Set(locs.filter((l) => !/\.xml$/.test(l)))];
-console.log('Páginas en el sitemap:', pages.length);
+const allPages = [...new Set(locs.filter((l) => !/\.xml$/.test(l)))];
+// Muestra: todas las páginas en español y 25 al azar de cada otro idioma (el resto se revisa con la copia compilada).
+const LANG_RE = /^\/(en|de|fr|it|pl|ro|pt|cs|hu|ru|zh|sw)(\/|$)/;
+const byLang = {};
+for (const p of allPages) { const l = new URL(p).pathname.match(LANG_RE)?.[1] || 'es'; (byLang[l] ||= []).push(p); }
+const pick = (a, n) => a.map((x) => [Math.sin(x.length * 9301 + x.charCodeAt(x.length - 2)) , x]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
+const pages = Object.entries(byLang).flatMap(([l, a]) => (l === 'es' ? a : [a[0], ...pick(a, 25)]));
+console.log('Páginas en el sitemap:', allPages.length, 'revisadas:', pages.length);
 
 // 2. Descarga cada página y saca todas las referencias
 const refs = new Map(); // url -> {kind, from:Set}
@@ -58,7 +69,7 @@ const addRef = (u, kind, from) => {
   e.from.add(from); if (kind !== 'a') e.kind = kind; refs.set(abs, e);
 };
 const htmlIssues = [];
-await pool(pages, 16, async (p) => {
+await pool(pages, 4, async (p) => {
   const r = await req(p, { body: true });
   pageStatus.push({ url: p, status: r.status, final: r.url });
   if (r.status !== 200) return;
@@ -74,7 +85,7 @@ await pool(pages, 16, async (p) => {
     addRef(href, /alternate/.test(rel) ? 'a' : 'link', p);
   }
   for (const m of h.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)) addRef(m[1], 'a', p);
-  for (const m of h.matchAll(/<meta\b[^>]*(?:og:image|twitter:image)[^>]*>/gi)) addRef(m[0].match(/content=["']([^"']+)["']/i)?.[1], 'img', p);
+  for (const m of h.matchAll(/<meta\b[^>]*(?:og:image|twitter:image)["'][^>]*>/gi)) addRef(m[0].match(/content=["']([^"']+)["']/i)?.[1], 'img', p);
   // Fotos y vídeos dentro de atributos data-*, estilos y JSON (galerías, carruseles, vídeos de fondo)
   for (const m of h.matchAll(/["'(\s,](\/[^"'()\s,<>]+\.(?:jpe?g|png|webp|avif|gif|svg|mp4|webm|pdf))(?=["')\s,?#])/gi)) addRef(m[1], /\.mp4|\.webm/i.test(m[1]) ? 'video' : /\.pdf/i.test(m[1]) ? 'pdf' : 'img', p);
   for (const m of h.matchAll(/https:\\?\/\\?\/www\.deonissafaris\.com(\\?\/[^"'\s<>\\]+\.(?:jpe?g|png|webp|avif|mp4|pdf))/gi)) addRef(m[1].replace(/\\\//g, '/'), /\.mp4/i.test(m[1]) ? 'video' : /\.pdf/i.test(m[1]) ? 'pdf' : 'img', p);
@@ -91,8 +102,9 @@ console.log('Referencias únicas:', refs.size, 'Vídeos de YouTube:', ytIds.size
 
 // 3. Comprueba cada referencia
 const SKIP_EXT = /(^|\.)(wa\.me|whatsapp\.com|instagram\.com|facebook\.com|fb\.com|tiktok\.com|linkedin\.com|x\.com|twitter\.com|google\.[a-z.]+|goo\.gl|maps\.app\.goo\.gl)$/i;
-const list = [...refs.entries()];
-const checked = await pool(list, 24, async ([u, e]) => {
+const pageSet = new Set(allPages.map((x) => x.replace(/\/$/, '')));
+const list = [...refs.entries()].filter(([u, e]) => !(e.kind === 'a' && pageSet.has(u.replace(/\/$/, ''))));
+const checked = await pool(list, 4, async ([u, e]) => {
   const host = new URL(u).host;
   const internal = host === HOST || host === HOST.replace(/^www\./, '');
   if (!internal && SKIP_EXT.test(host)) return { u, e, internal, skipped: true };
@@ -124,12 +136,13 @@ for (const f of fs.readdirSync('src/data/catalog')) {
   const x = (p.pdf || '').match(/^https:\/\/www\.deonissafaris\.com(\/media\/files\/.+\.pdf)$/i);
   if (x) oldUrls.push({ path: x[1].replace(/ /g, '%20'), kind: 'PDF' });
 }
-const old = await pool(oldUrls, 16, async (o) => {
+const tcache = new Map();
+const old = await pool(oldUrls, 4, async (o) => {
   const r = await req(SITE + o.path, { body: o.kind === 'página', method: o.kind === 'página' ? 'GET' : 'HEAD' });
   let target = null, tstatus = null;
   if (o.kind === 'página' && r.status === 200) {
     target = r.body.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1];
-    if (target) { const t = await req(new URL(decode(target), r.url).href, { method: 'HEAD' }); tstatus = t.status; }
+    if (target) { const tu = new URL(decode(target), r.url).href; if (!tcache.has(tu)) tcache.set(tu, (await req(tu, { method: 'HEAD' })).status); tstatus = tcache.get(tu); }
   }
   return { ...o, status: r.status, type: r.type, target, tstatus };
 });
@@ -162,7 +175,7 @@ const oldBad = old.filter((o) => o.status !== 200 || (o.kind === 'página' && (!
 const ytBad = yt.filter((y) => y.status !== 200);
 const fmt = (c) => `- ${c.r.status || c.r.error} ${c.u}  (${c.e.kind}; en ${c.e.from.size} pág., p. ej. ${[...c.e.from][0]})`;
 let md = `# Auditoría de ${SITE}\n\nFecha: ${new Date().toISOString()}\n\n`;
-md += `Páginas del sitemap: ${pages.length} (con error: ${badPages.length})\nReferencias comprobadas: ${checked.length} (internas ${checked.filter((c) => c.internal).length})\nYouTube: ${yt.length} vídeos\nDirecciones antiguas: ${old.length}\n\n`;
+md += `Avisos 429 (límite de GitHub) durante la prueba: ${n429}\nPáginas del sitemap: ${allPages.length}, revisadas a fondo: ${pages.length} (con error: ${badPages.length})\nReferencias comprobadas: ${checked.length} (internas ${checked.filter((c) => c.internal).length})\nYouTube: ${yt.length} vídeos\nDirecciones antiguas: ${old.length}\n\n`;
 md += `## Páginas del sitemap con error (${badPages.length})\n${badPages.map((p) => `- ${p.status} ${p.url}`).join('\n')}\n\n`;
 md += `## Recursos internos rotos (${bad.filter((c) => c.internal).length})\n${bad.filter((c) => c.internal).map(fmt).join('\n')}\n\n`;
 md += `## Enlaces externos rotos (${bad.filter((c) => !c.internal).length})\n${bad.filter((c) => !c.internal).map(fmt).join('\n')}\n\n`;
