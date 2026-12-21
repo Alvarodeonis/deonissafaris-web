@@ -1,6 +1,8 @@
 ---
 // Celdas con un importe (€, US$…): en negrita, como los precios de las listas.
 const CUR = /€|US\$|USD|\$|CAD|GBP|£|NOK|SEK|ZAR|RUB|TRY/;
+// «3.200 €» sin cortar entre la cifra y la moneda (en el iPhone el € bajaba a otra línea).
+const nb = (c) => typeof c === 'string' ? c.replace(/(\d) (€|US\$|USD|GBP|£)/g, '$1\u00a0$2').replace(/(US\$|£) (?=\d)/g, '$1\u00a0') : c;
 const isPrice = (c) => /\d/.test(String(c)) && /€|US\$|USD|\$|CAD|GBP|£|NOK|SEK|ZAR|RUB|TRY/.test(String(c)) && String(c).length <= 40;
 // Programa completo (tarifas, tasas, incluye, condiciones) de data/details.js.
 const { d, title } = Astro.props;
@@ -24,7 +26,7 @@ const { d, title } = Astro.props;
             <div class="tscroll">
               <table>
                 <thead><tr>{b.table.head.map((h) => <th>{h}</th>)}</tr></thead>
-                <tbody>{b.table.rows.map((r) => <tr>{r.map((c, i) => <td class:list={{ price: isPrice(c) || (CUR.test(b.table.head[i] ?? '') && /\d/.test(String(c))) }}>{c}</td>)}</tr>)}</tbody>
+                <tbody>{b.table.rows.map((r) => <tr>{r.map((c, i) => <td class:list={{ price: isPrice(c) || (CUR.test(b.table.head[i] ?? '') && /\d/.test(String(c))) }}>{nb(c)}</td>)}</tr>)}</tbody>
               </table>
             </div>
           )}

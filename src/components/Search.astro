@@ -24,7 +24,7 @@ const BUILD = Date.now().toString(36);
   .sx-open { display: inline-flex !important; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0 !important; background: none; border: 1px solid transparent; border-radius: 50%; cursor: pointer; color: inherit; transition: border-color .2s, color .2s; }
   .sx-open svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; }
   .sx-open:hover { border-color: currentColor; color: var(--red-hi); }
-  .sx { position: fixed; inset: 0; z-index: 200; background: rgba(12,10,8,.96); backdrop-filter: blur(8px); color: #f3ede3; overflow-y: auto; opacity: 0; transition: opacity .25s; }
+  .sx { position: fixed; inset: 0; z-index: 200; background: rgba(12,10,8,.985); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #f3ede3; overflow-y: auto; opacity: 0; transition: opacity .25s; }
   .sx.on { opacity: 1; }
   .sx[hidden] { display: none; }
   html.sx-lock { overflow: hidden; }

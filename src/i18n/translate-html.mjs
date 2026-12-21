@@ -54,7 +54,14 @@ const INLINE_TEST = /<(a|strong|em|b|i|span)\b/;
 const OTHER_TAG = /<(?!\/?(?:a|strong|em|b|i|span)\b)/;
 
 export const translateHtml = (html, dict, lang) => {
-  const tr1 = (raw) => dict.get(norm(raw));
+  // Si la frase lleva cifras que cambian (p. ej. «1545 fotos … en 43 países»), se busca también
+  // la plantilla con {0}, {1}… en lugar de las cifras, para que no deje de traducirse al cambiar el número.
+  const get = (k) => {
+    const t = dict.get(k); if (t || !/\d/.test(k)) return t;
+    const nums = [], w = dict.get(k.replace(/\d+/g, (d) => { nums.push(d); return `{${nums.length - 1}}`; }));
+    return w ? w.replace(/\{(\d+)\}/g, (m, i) => nums[+i] ?? m) : undefined;
+  };
+  const tr1 = (raw) => get(norm(raw));
   // Si no está la frase entera, se traducen por separado las partes separadas por « · »
   // (así los títulos «Programa · Caza en País» salen traducidos sin repetir cada combinación).
   const tr = (raw) => {
@@ -98,7 +105,7 @@ export const translateHtml = (html, dict, lang) => {
       const items = [];
       const marked = inner.replace(INLINE, (x, t, a, c) => { items.push([t, a]); return `[[${norm(unesc(c))}]]`; });
       if (/</.test(marked)) return m;
-      const t = dict.get('¶' + norm(unesc(marked).replace(/\[\[|\]\]/g, '')));
+      const t = get('¶' + norm(unesc(marked).replace(/\[\[|\]\]/g, '')));
       if (!t) return m;
       let i = 0;
       const body = escText(t).replace(/\[\[(.*?)\]\]/g, (x, c) => { const it = items[i++]; return it ? `<${it[0]}${it[1]}>${c}</${it[0]}>` : c; });
@@ -108,7 +115,12 @@ export const translateHtml = (html, dict, lang) => {
     // Descripción para Google: si la traducción del texto de la página queda larga (>165), se usa
     // la versión corta escrita a mano (clave «⟨desc⟩texto en español», en <lang>/55-meta-corta.json).
     part = part.replace(/(<meta (?:name="description"|property="og:description") content=")([^"]*)"/g, (m, a, v) => {
-      const t = tr1('⟨desc⟩' + unesc(v)); return t ? `${a}${escAttr(t)}"` : m;
+      const t = tr1('⟨desc⟩' + unesc(v)); if (t) return `${a}${escAttr(t)}"`;
+      // Textos escritos ya en su idioma (noticias de cada país) que llevan la coletilla en español
+      // «Safaris de caza a medida con de Onís Safaris…» porque eran cortos: se traduce solo la coletilla.
+      const pad = unesc(v).match(/^(.*?)\s*Safaris de caza a medida con de Onís Safaris\b.*$/);
+      const tp = pad && !tr(unesc(v)) && tr1('Safaris de caza a medida con de Onís Safaris, más de 30 años de experiencia.');
+      return tp ? `${a}${escAttr(`${pad[1]} ${tp}`)}"` : m;
     });
     part = part.replace(/(<meta property="(?:og:title|og:image:alt)" content=")([^"]*)"/g, (m, a, v) => { const t = tr1('⟨title⟩' + unesc(v)); return t ? `${a}${escAttr(t)}"` : m; });
     part = part.replace(/(\s(?:alt|aria-label|title|placeholder|data-title|content)=")([^"]*)"/g, (m, a, v) => {

@@ -165,7 +165,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
   .crumbs, .crumbs a { color: #cfc9bd; }
   .pills { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
   .pill { display: inline-block; padding: 7px 13px; border-radius: 999px; background: var(--red); color: #fff; font: 600 11px var(--label); letter-spacing: .14em; text-transform: uppercase; }
-  .pill.ghost { background: rgba(255,255,255,.14); backdrop-filter: blur(6px); }
+  .pill.ghost { background: rgba(255,255,255,.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .pill.sm { padding: 5px 10px; font-size: 10px; }
   h1 { font: 600 clamp(32px, 3.4vw, 52px)/1.08 var(--label); letter-spacing: -.015em; color: #fff; margin: 0; }
   .hlead { margin: 22px 0 0; font-size: 19px; line-height: 1.6; color: #e6e1d6; max-width: 640px; }
