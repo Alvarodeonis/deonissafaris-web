@@ -6,7 +6,7 @@ import { contact } from '../data/site.js';
 import { travel } from '../data/travel.js';
 const { p } = Astro.props;
 const s = p.simulator;
-const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryName} · ${p.title}`, whatsapp: p.category === 'caza-con-arco' ? contact.bowWhatsapp : contact.whatsapp, email: contact.email };
+const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryName} · ${p.title}`, country: p.countryName, ptitle: p.title, whatsapp: p.category === 'caza-con-arco' ? contact.bowWhatsapp : contact.whatsapp, email: contact.email };
 ---
 <section class="sim" id="simulador">
   <div class="wrap">
@@ -311,9 +311,9 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
       : `${tt('Coste aproximado del viaje completo')}<b>${fmt(total)} + ${rng(xa, xb)}</b>`;
 
     // Mensaje para WhatsApp: programa y enlace a la ficha, líneas de la cacería, total y gastos aparte.
-    const msg = [tt('Hola, me interesa el programa {x}.', { x: tt(cfg.title) }), location.origin + location.pathname, '', tt('CACERÍA'), ...lines.map(([l, v]) => `• ${l}: ${fmt(v)}`), tt('Total cacería (simulador web): {x}', { x: fmt(total) }), ...(state.hunters > 1 ? [tt('{x} por cazador', { x: fmt(total / state.hunters) })] : []), ...(extras.length ? ['', tt('GASTOS APARTE (aprox.)'), ...extras.map(([l, a, b]) => `• ${l}: ${rng(a, b)}`)] : []), '', tt('¿Me pueden confirmar el precio, las fechas y la disponibilidad?')].join('\n');
+    const msg = [tt('Hola, me interesa el programa {x}.', { x: `${tt(cfg.country)} · ${tt(cfg.ptitle)}` }), location.origin + location.pathname, '', tt('CACERÍA'), ...lines.map(([l, v]) => `• ${l}: ${fmt(v)}`), tt('Total cacería (simulador web): {x}', { x: fmt(total) }), ...(state.hunters > 1 ? [tt('{x} por cazador', { x: fmt(total / state.hunters) })] : []), ...(extras.length ? ['', tt('GASTOS APARTE (aprox.)'), ...extras.map(([l, a, b]) => `• ${l}: ${rng(a, b)}`)] : []), '', tt('¿Me pueden confirmar el precio, las fechas y la disponibilidad?')].join('\n');
     (root.querySelector('#send-wa') as HTMLAnchorElement).href = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`;
-    (root.querySelector('#send-mail') as HTMLAnchorElement).href = `mailto:${cfg.email}?subject=${encodeURIComponent(`${tt('Presupuesto')} ${tt(cfg.title)}`)}&body=${encodeURIComponent(msg)}`;
+    (root.querySelector('#send-mail') as HTMLAnchorElement).href = `mailto:${cfg.email}?subject=${encodeURIComponent(`${tt('Presupuesto')} ${tt(cfg.country)} · ${tt(cfg.ptitle)}`)}&body=${encodeURIComponent(msg)}`;
   }
 
   root.querySelectorAll<HTMLInputElement>('input[name="pkg"]').forEach((r) => r.addEventListener('change', () => {
