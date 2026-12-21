@@ -29,12 +29,12 @@
    "b «José Ignacio Crespo»",
    "b «Oscar Maldonado»",
    "b «Pachi Bourgon»",
+   "div.eyebrow «GROENLANDIA · TARIFAS 2026»",
+   "h3 «Caribú en Narsarsuaq»",
+   "h3 «Lobo y jabalí en batida»",
    "h3 «Banteng y búfalo de agua»",
    "span «Paquete 10 días · 1×1»",
-   "b «2 × US$ 17.500»",
-   "span «Certificados y transporte»",
-   "b «US$ 1.950»",
-   "span «TOTAL ESTIMADO»"
+   "b «2 × US$ 17.500»"
   ],
   "hiddenIcons": []
  },
@@ -74,6 +74,7 @@
   "broken": [],
   "wrapped": [
    "h1 «Caza en Namibia»",
+   "h3 «Paquete Windhoek»",
    "h3 «Paquete económico Windhoek»",
    "h3 «Programa general Windhoek»",
    "p.motto «Born wild · Free forever»"
@@ -92,8 +93,7 @@
   "broken": [],
   "wrapped": [
    "a.btn «CALCULAR PRESUPUESTO»",
-   "td.price «3.200 €»",
-   "td.price «4.300 €»",
+   "th «TROFEOS INCLUIDOS»",
    "td «Acompañante no cazador»",
    "td «Greater kudu»",
    "td «Hartebeest rojo»",
@@ -364,12 +364,12 @@
    "b «Oscar Maldonado»",
    "b «Pachi Bourgon»",
    "span «High mountains and Africa»",
+   "h3 «Caribou at Narsarsuaq»",
+   "h3 «Driven wolf and boar»",
    "h3 «Banteng and water buffalo»",
    "span «10-day package · 1×1»",
    "b «2 × US$17,500»",
-   "span «ESTIMATED TOTAL»",
-   "span.vtitle «Buffalo in Mozambique»",
-   "p.motto «Born wild · Free forever»"
+   "span «ESTIMATED TOTAL»"
   ],
   "hiddenIcons": []
  },
@@ -537,8 +537,6 @@
   "edge": [],
   "broken": [],
   "wrapped": [
-   "td.price «3.200 €»",
-   "td.price «4.300 €»",
    "td «Acompañante no cazador»",
    "h3 «Caza con arco en Namibia»",
    "b «José Ignacio Crespo»"
@@ -853,8 +851,6 @@
   "broken": [],
   "wrapped": [
    "h1 «Paquete Windhoek»",
-   "td.price «3.200 €»",
-   "td.price «4.300 €»",
    "td «Acompañante no cazador»",
    "h3 «Caza con arco en Namibia»",
    "b «Arturo de Onís»",
