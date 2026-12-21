@@ -24,6 +24,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Vídeos de la portada y webs externas que fallaban
+        run: |
+          mkdir -p revision/auditoria
+          {
+            for f in portada portada-av1 portada-hevc portada-movil portada-movil-av1 portada-movil-hevc; do
+              curl -s -o /dev/null -r 0-1023 -w "%{http_code} %{content_type} %{size_download} bytes /video/$f.mp4\n" "https://www.deonissafaris.com/video/$f.mp4"
+              curl -sI "https://www.deonissafaris.com/video/$f.mp4" | grep -iE '^(content-length|cache-control|accept-ranges)' | tr -d '\r' | sed 's/^/    /'
+            done
+            for u in https://www.fecaza.com/ http://www.fecaza.com/ https://fecaza.com/ https://gaia.xunta.gal/sites/default/files/lexislacion/res-16-06-2026_es.pdf https://eli.gov.pl/eli/DU/2025/1286/ogl https://www.e-sbirka.gov.cz/sb/2024/90; do
+              curl -s -o /dev/null -L --max-time 40 -A "Mozilla/5.0" -w "%{http_code} %{url_effective} %{errormsg}\n" "$u" || echo "fallo $u"
+            done
+          } > revision/auditoria/videos.txt 2>&1
+          cat revision/auditoria/videos.txt
       - run: node scripts/revision/auditoria-web.mjs https://www.deonissafaris.com
       - run: |
           git config user.name "github-actions[bot]"
