@@ -1,0 +1,35 @@
+206 video/mp4 1024 bytes /video/portada.mp4
+    cache-control: max-age=600
+    accept-ranges: bytes
+    content-length: 23277997
+206 video/mp4 1024 bytes /video/portada-av1.mp4
+    cache-control: max-age=600
+    accept-ranges: bytes
+    content-length: 11147009
+206 video/mp4 1024 bytes /video/portada-hevc.mp4
+    cache-control: max-age=600
+    accept-ranges: bytes
+    content-length: 13468030
+206 video/mp4 1024 bytes /video/portada-movil.mp4
+    cache-control: max-age=600
+    accept-ranges: bytes
+    content-length: 23486313
+206 video/mp4 1024 bytes /video/portada-movil-av1.mp4
+    cache-control: max-age=600
+    accept-ranges: bytes
+    content-length: 7590101
+206 video/mp4 1024 bytes /video/portada-movil-hevc.mp4
+    cache-control: max-age=600
+    accept-ranges: bytes
+    content-length: 9965574
+000 https://www.fecaza.com/ Connection timed out after 40002 milliseconds
+fallo https://www.fecaza.com/
+000 http://www.fecaza.com/ Connection timed out after 40001 milliseconds
+fallo http://www.fecaza.com/
+000 https://fecaza.com/ Connection timed out after 40001 milliseconds
+fallo https://fecaza.com/
+000 https://gaia.xunta.gal/sites/default/files/lexislacion/res-16-06-2026_es.pdf Connection timed out after 40002 milliseconds
+fallo https://gaia.xunta.gal/sites/default/files/lexislacion/res-16-06-2026_es.pdf
+200 https://eli.gov.pl/eli/DU/2025/1286/ogl 
+000 https://www.e-sbirka.gov.cz/sb/2024/90 Could not resolve host: www.e-sbirka.gov.cz
+fallo https://www.e-sbirka.gov.cz/sb/2024/90
