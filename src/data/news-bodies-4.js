@@ -143,6 +143,24 @@ export const bodies4 = {
 
   'vedas-region-de-murcia-2026-2027-arrui-monteria': [
     'La Consejería de Medio Ambiente, Universidades, Investigación y Mar Menor firmó el 29 de abril de 2026 la orden de periodos hábiles de caza para 2026/2027. Se publicó en el BORM número 98 el 30 de abril, entró en vigor al día siguiente y deroga la orden de 2023/2024.',
+    'El consejero Juan María Vázquez Rojas firmó el 24 de octubre una modificación. Salió en el BORM número 253 el 2 de noviembre y está en vigor desde el día 3. Toca el plomo, los visores, los perros y los comederos de jabalí.',
+    '## Plomo: suspendido hasta marzo de 2028',
+    'La orden de abril prohibía el plomo en su artículo 19.10. La modificación deja esa prohibición sin efecto del 1 de mayo de 2026 al 31 de marzo de 2028, ambos incluidos, y con efecto hacia atrás desde el 1 de mayo.',
+    [
+      'Afecta a las Zonas de Especial Protección para las Aves (ZEPA).',
+      'Y a la caza mayor en zonas de especies necrófagas, salvo el rececho.',
+      'La prohibición europea del plomo en humedales sigue igual: esta orden no la toca.',
+    ],
+    '## Térmicos en el aguardo al jabalí',
+    'Mientras esté en vigor la orden de emergencia cinegética del jabalí, en el aguardo nocturno se pueden usar visor de aumentos, monoculares y visores térmicos y nocturnos montados en el arma. Cuando acabe la emergencia, se acaba también este permiso.',
+    '## Perros, comunicación previa y comederos',
+    [
+      'Caza menor: dos perros por cazador y un cachorro de menos de 12 meses. Los galgos siguen prohibidos con carácter general, salvo lo previsto en el artículo 14.1.',
+      'Ganchos, batidas y monterías: la comunicación previa se presenta con al menos 20 días de antelación. Hay que adjuntar el certificado del curso de organización y seguridad del organizador y también del suplente. El curso puede ser de cualquier federación de caza, no solo de la murciana.',
+      'Comederos de jabalí: a más de 100 metros de la linde con otro coto, salvo acuerdo entre titulares, y a más de 300 metros de un refugio de fauna. En esos puntos no se pueden poner piedras de sal ni agua.',
+      'Siguen prohibidos los atrayentes como aceites o gasóleo. Los extractos de alimentos o plantas y los derivados de orina no cuentan como atrayentes.',
+      'Los puestos de aguardo deben estar separados de forma que queden a salvo de los disparos de otros cazadores. La orden no fija una distancia en metros.',
+    ],
     '## Caza mayor',
     [
       'Ganchos, batidas y monterías: del primer domingo de septiembre al segundo domingo de febrero. De marzo a agosto quedan prohibidas con carácter general.',
@@ -151,7 +169,7 @@ export const bodies4 = {
       'Aguardo de jabalí para evitar daños: cualquier día del año.',
     ],
     '## Seguridad: curso y chaleco',
-    'Es lo más nuevo de la orden. Los organizadores de ganchos, batidas y monterías tienen que acreditar un curso de organización y seguridad impartido por la Federación de Caza de la Región de Murcia. Y en aguardos, ganchos, batidas y monterías es obligatorio el chaleco reflectante amarillo o naranja.',
+    'Fue lo más nuevo de la orden de abril. Los organizadores de ganchos, batidas y monterías tienen que acreditar un curso de organización y seguridad. Desde noviembre vale el de cualquier federación de caza. Y en aguardos, ganchos, batidas y monterías es obligatorio el chaleco reflectante amarillo o naranja.',
     '## El arruí',
     'El arruí se trata como especie exótica invasora. Se caza solo en las zonas del anexo IX, con una proporción de un macho por cada dos hembras y con el objetivo de dejar menos de tres ejemplares por cada cien hectáreas.',
     '## Caza menor',
