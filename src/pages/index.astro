@@ -7,11 +7,12 @@ import VideoGrid from '../components/VideoGrid.astro';
 import WorldMap from '../components/WorldMap.astro';
 import { programs, programUrl } from '../data/programs.js';
 import { categories, videos, team } from '../data/site.js';
-import { u } from '../lib/url.js';
+import { u, raw } from '../lib/url.js';
 
 // Vídeo de portada propio (dic. 2026): horizontal para ordenador y vertical para móvil.
 // Cada vídeo está en tres formatos (AV1, HEVC y H.264): el navegador carga el más ligero que sepa reproducir.
-const heroVideo = { wide: u('video/portada'), tall: u('video/portada-movil') };
+// raw(): los vídeos son ficheros y no llevan /en/, /de/… delante (si no, en los otros idiomas no salía el vídeo).
+const heroVideo = { wide: raw('video/portada'), tall: raw('video/portada-movil') };
 const heroPoster = u('media/images/proyectos_85_dsc01123.jpg');
 const bySlug = (slug) => programs.find((p) => p.slug.startsWith(slug));
 // Mismo orden que la web actual.
@@ -146,7 +147,7 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
       <div>
         <div class="eyebrow">Nuevo</div>
         <h2>Calcule su presupuesto en un minuto</h2>
-        <p class="lead">En cada programa elige el paquete, cuántos cazadores y acompañantes van y los animales que quiere. Le mostramos el coste estimado al momento y nos lo puede enviar por WhatsApp.</p>
+        <p class="lead">En cada programa elija el paquete, cuántos cazadores y acompañantes van y los animales que quiere. Le mostramos el coste estimado al momento y nos lo puede enviar por WhatsApp.</p>
         <a class="btn" href={`${u(programUrl(simProgram))}#simulador`}>Probar con Namibia · paquete Windhoek</a>
       </div>
       <div class="sim-mock" aria-hidden="true">
@@ -186,7 +187,7 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
         <label>Teléfono<input id="h-phone" name="telefono" autocomplete="tel" /></label>
         <label class="full">Email<input id="h-email" name="email" type="email" required autocomplete="email" /></label>
         <label class="full">¿Qué le gustaría cazar?<textarea id="h-msg" name="mensaje" rows="4"></textarea></label>
-        <label class="full chk"><input type="checkbox" required /> He leído y acepto la política de privacidad</label>
+        <label class="full chk"><input type="checkbox" required /><span>He leído y acepto la <a href={u('politica-de-privacidad')} target="_blank">política de privacidad</a></span></label>
         <button class="btn full" type="submit">Enviar</button>
       </form>
     </div>
@@ -250,12 +251,13 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   .leads div { display: flex; gap: 16px; align-items: center; color: var(--stone); font-size: 15px; }
   .leads img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--char); }
   .leads b { display: block; color: var(--bone); font: 600 24px/1.2 var(--display); }
-  #home-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--char); padding: clamp(20px, 3vw, 40px); align-self: start; }
+  #home-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; background: var(--char); padding: clamp(20px, 3vw, 40px); align-self: start; }
   #home-form label { display: flex; flex-direction: column; gap: 6px; font: 500 10px var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--stone); }
   #home-form .full { grid-column: 1 / -1; }
-  #home-form input, #home-form textarea { font: 16px var(--body); color: var(--bone); background: var(--black); border: 1px solid var(--line); padding: 13px; min-width: 0; }
+  #home-form input, #home-form textarea { width: 100%; box-sizing: border-box; font: 16px var(--body); color: var(--bone); background: var(--black); border: 1px solid var(--line); padding: 13px; min-width: 0; }
   #home-form .chk { flex-direction: row; align-items: center; gap: 10px; letter-spacing: 0; text-transform: none; font: 15px var(--body); }
-  #home-form .chk input { width: 18px; height: 18px; accent-color: var(--red); }
+  #home-form .chk a { color: var(--red-hi); text-decoration: underline; }
+  #home-form .chk input { flex: none; width: 18px; height: 18px; accent-color: var(--red); }
   @media (max-width: 860px) { .contact-home .wrap, #home-form { grid-template-columns: 1fr; } }
 
 

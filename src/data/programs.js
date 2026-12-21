@@ -502,5 +502,6 @@ export const fromPrice = (p) => {
 
 export const money = (n, c) => {
   const v = Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return c === 'USD' ? `US$ ${v}` : c === 'GBP' ? `£ ${v}` : `${v} €`;
+  // Espacio que no se parte: en el iPhone «3.200 €» se cortaba en dos líneas.
+  return c === 'USD' ? `US$\u00a0${v}` : c === 'GBP' ? `£\u00a0${v}` : `${v}\u00a0€`;
 };

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { contact, team } from '../data/site.js';
+import { u } from '../lib/url.js';
 const lead = team.filter((t) => t.phone);
 ---
 <Layout title="Contacto" description="Cuéntenos qué quiere cazar y le preparamos una propuesta a medida.">
@@ -27,7 +28,7 @@ const lead = team.filter((t) => t.phone);
         <label>Fechas aproximadas<input name="fechas" /></label>
         <label>Cazadores y acompañantes<input name="grupo" /></label>
         <label class="full">¿Qué le gustaría cazar?<textarea name="mensaje" rows="5"></textarea></label>
-        <label class="full chk"><input type="checkbox" required /> Acepto la política de privacidad</label>
+        <label class="full chk"><input type="checkbox" required /><span>Acepto la <a href={u('politica-de-privacidad')} target="_blank">política de privacidad</a></span></label>
         <button class="btn full" type="submit">Enviar</button>
       </form>
     </div>
@@ -40,12 +41,13 @@ const lead = team.filter((t) => t.phone);
   .people div, .offices div { display: flex; flex-direction: column; border-top: 1px solid var(--red); padding-top: 12px; color: var(--stone); font-size: 15px; }
   .people b, .offices b { font: 600 22px var(--display); color: var(--bone); }
   .addr { color: var(--stone); margin-top: 24px; }
-  form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--char); padding: clamp(20px, 3vw, 40px); align-self: start; }
+  form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; background: var(--char); padding: clamp(20px, 3vw, 40px); align-self: start; }
   label { display: flex; flex-direction: column; gap: 6px; font: 500 10px var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--stone); }
   .full { grid-column: 1 / -1; }
-  input, select, textarea { font: 16px var(--body); color: var(--bone); background: var(--black); border: 1px solid var(--line); padding: 13px; min-width: 0; }
+  input, select, textarea { width: 100%; box-sizing: border-box; font: 16px var(--body); color: var(--bone); background: var(--black); border: 1px solid var(--line); padding: 13px; min-width: 0; }
   .chk { flex-direction: row; align-items: center; gap: 10px; letter-spacing: 0; text-transform: none; font: 15px var(--body); }
-  .chk input { width: 18px; height: 18px; accent-color: var(--red); }
+  .chk a { color: var(--red-hi); text-decoration: underline; }
+  .chk input { flex: none; width: 18px; height: 18px; accent-color: var(--red); }
   @media (max-width: 860px) { .ct, form, .people, .offices { grid-template-columns: 1fr; } }
 </style>
 <script>
