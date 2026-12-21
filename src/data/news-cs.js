@@ -23,7 +23,7 @@ export const newsCs = [
       'Nová pravidla uložení zbraní podle počtu a přeprava v autě nejdéle 4 hodiny, zbraň skrytá.',
     ],
     sources: [
-      ['Zákon č. 90/2024 Sb., o zbraních a střelivu (e-Sbírka)', 'https://www.e-sbirka.gov.cz/sb/2024/90'],
+      ['Zákon č. 90/2024 Sb., o zbraních a střelivu (e-Sbírka)', 'https://www.e-sbirka.cz/sb/2024/90'],
       ['Zákony pro lidi · Zákon č. 90/2024 Sb.', 'https://www.zakonyprolidi.cz/cs/2024-90'],
     ],
     tags: ['chequia', 'armas', 'municion'],
