@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { translateDist } from './src/i18n/translate-html.mjs';
 import { shrinkMedia } from './src/lib/shrink-media.mjs';
@@ -37,6 +37,14 @@ const localMedia = () => ({
       // En el dominio real, las fotos que enlazaba la web antigua siguen en su dirección .jpg (Google las conoce).
       const oldMedia = base === '/' ? new Set(JSON.parse(readFileSync(join(process.cwd(), 'src/data/old-media.json'), 'utf8'))) : new Set();
       await shrinkMedia(out, undefined, oldMedia);
+      // Nombres con tilde guardados con la tilde «suelta» (forma NFD, p. ej. «título»): el navegador los pide con la
+      // tilde junta (NFC) y GitHub no los encontraba. Se deja una copia con cada forma.
+      for (const d of ['media/images', 'media/files']) {
+        if (!existsSync(join(out, d))) continue;
+        for (const f of readdirSync(join(out, d))) {
+          for (const g of [f.normalize('NFC'), f.normalize('NFD')]) if (g !== f && !existsSync(join(out, d, g))) copyFileSync(join(out, d, f), join(out, d, g));
+        }
+      }
       await makePdfs(out.replace(/\/$/, ''), base);
       cloudflareFiles(out, base, process.cwd());
     },
