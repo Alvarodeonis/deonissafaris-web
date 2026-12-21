@@ -1,0 +1,5086 @@
+[
+ {
+  "p": "/caza-con-arco/canada/canada-arco-osos-negros/",
+  "errs": [],
+  "a": {
+   "total": "3.700 €",
+   "lines": [
+    [
+     "1 oso negro (5 días de caza) · 1 cazador × 3.500 €",
+     "3.500 €"
+    ],
+    [
+     "Preparación de piel, CITES y documentación (por oso)",
+     "200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · Osos negros en Quebec.\n\nCACERÍA\n• 1 oso negro (5 días de caza) · 1 cazador × 3.500 €: 3.500 €\n• Preparación de piel, CITES y documentación (por oso): 200 €\nTotal cacería (simulador web): 3.700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "8.850 €",
+   "lines": [
+    [
+     "1 oso negro (5 días de caza) · 2 cazadores × 3.500 €",
+     "7.000 €"
+    ],
+    [
+     "Segundo oso",
+     "1.250 €"
+    ],
+    [
+     "Preparación de piel, CITES y documentación (por oso) × 3",
+     "600 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · Osos negros en Quebec.\n\nCACERÍA\n• 1 oso negro (5 días de caza) · 2 cazadores × 3.500 €: 7.000 €\n• Segundo oso: 1.250 €\n• Preparación de piel, CITES y documentación (por oso) × 3: 600 €\nTotal cacería (simulador web): 8.850 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/canada/yukon-arco-alce/",
+  "errs": [],
+  "a": {
+   "total": "US$ 34.963",
+   "lines": [
+    [
+     "10 días de caza con un alce · 1 cazador × US$ 28.500",
+     "US$ 28.500"
+    ],
+    [
+     "Licencia y precinto de alce",
+     "US$ 750"
+    ],
+    [
+     "GST (tasa del gobierno)",
+     "US$ 1.463"
+    ],
+    [
+     "Chárter hasta el campamento",
+     "US$ 2.750"
+    ],
+    [
+     "Transporte de trofeo, carne y pieles",
+     "US$ 1.500"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · Alce en el Yukón.\n\nCACERÍA\n• 10 días de caza con un alce · 1 cazador × US$ 28.500: US$ 28.500\n• Licencia y precinto de alce: US$ 750\n• GST (tasa del gobierno): US$ 1.463\n• Chárter hasta el campamento: US$ 2.750\n• Transporte de trofeo, carne y pieles: US$ 1.500\nTotal cacería (simulador web): US$ 34.963\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 79.676",
+   "lines": [
+    [
+     "10 días de caza con un alce · 2 cazadores × US$ 28.500",
+     "US$ 57.000"
+    ],
+    [
+     "Segundo alce",
+     "US$ 9.750"
+    ],
+    [
+     "Licencia y precinto de alce × 2",
+     "US$ 1.500"
+    ],
+    [
+     "GST (tasa del gobierno) × 2",
+     "US$ 2.926"
+    ],
+    [
+     "Chárter hasta el campamento × 2",
+     "US$ 5.500"
+    ],
+    [
+     "Transporte de trofeo, carne y pieles × 2",
+     "US$ 3.000"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · Alce en el Yukón.\n\nCACERÍA\n• 10 días de caza con un alce · 2 cazadores × US$ 28.500: US$ 57.000\n• Segundo alce: US$ 9.750\n• Licencia y precinto de alce × 2: US$ 1.500\n• GST (tasa del gobierno) × 2: US$ 2.926\n• Chárter hasta el campamento × 2: US$ 5.500\n• Transporte de trofeo, carne y pieles × 2: US$ 3.000\nTotal cacería (simulador web): US$ 79.676\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/espana/espana-arco-ciervo-berrea-o-espera/",
+  "errs": [],
+  "a": {
+   "total": "300 €",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × 300 €",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Ciervo en berrea o espera.\n\nCACERÍA\n• 2 días de caza · 1 cazador × 300 €: 300 €\nTotal cacería (simulador web): 300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "1.100 €",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × 300 €",
+     "600 €"
+    ],
+    [
+     "Selectivo pequeño",
+     "500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Ciervo en berrea o espera.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × 300 €: 600 €\n• Selectivo pequeño: 500 €\nTotal cacería (simulador web): 1.100 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/espana/espana-arco-jabali-en-espera/",
+  "errs": [],
+  "a": {
+   "total": "300 €",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × 300 €",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Grandes jabalíes en espera.\n\nCACERÍA\n• 2 días de caza · 1 cazador × 300 €: 300 €\nTotal cacería (simulador web): 300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "1.200 €",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × 300 €",
+     "600 €"
+    ],
+    [
+     "Menos de 5 cm por fuera",
+     "600 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Grandes jabalíes en espera.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × 300 €: 600 €\n• Menos de 5 cm por fuera: 600 €\nTotal cacería (simulador web): 1.200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/espana/espana-arco-macho-montes/",
+  "errs": [],
+  "a": {
+   "total": "7.900 €",
+   "lines": [
+    [
+     "Caza, 2/3 días · 1 cazador × 1.000 €",
+     "1.000 €"
+    ],
+    [
+     "Macho hasta 79 cm",
+     "6.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Macho montés en Gredos.\n\nCACERÍA\n• Caza, 2/3 días · 1 cazador × 1.000 €: 1.000 €\n• Macho hasta 79 cm: 6.900 €\nTotal cacería (simulador web): 7.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "15.800 €",
+   "lines": [
+    [
+     "Caza, 2/3 días · 2 cazadores × 1.000 €",
+     "2.000 €"
+    ],
+    [
+     "Macho hasta 79 cm × 2",
+     "13.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Macho montés en Gredos.\n\nCACERÍA\n• Caza, 2/3 días · 2 cazadores × 1.000 €: 2.000 €\n• Macho hasta 79 cm × 2: 13.800 €\nTotal cacería (simulador web): 15.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/espana/espana-arco-muflon-espera-o-rececho/",
+  "errs": [],
+  "a": {
+   "total": "300 €",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × 300 €",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Muflón en espera o rececho.\n\nCACERÍA\n• 2 días de caza · 1 cazador × 300 €: 300 €\nTotal cacería (simulador web): 300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "1.600 €",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × 300 €",
+     "600 €"
+    ],
+    [
+     "Selectivo",
+     "1.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Muflón en espera o rececho.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × 300 €: 600 €\n• Selectivo: 1.000 €\nTotal cacería (simulador web): 1.600 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/groenlandia/groenlandia-arco-muskox/",
+  "errs": [],
+  "a": {
+   "total": "6.000 €",
+   "lines": [
+    [
+     "Paquete de 3 o 4 días, con 1 buey almizclero macho · 1 cazador × 6.000 €",
+     "6.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Groenlandia · Buey almizclero.\n\nCACERÍA\n• Paquete de 3 o 4 días, con 1 buey almizclero macho · 1 cazador × 6.000 €: 6.000 €\nTotal cacería (simulador web): 6.000 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Kangerlussuaq / Narsarsuaq (vía Copenhague) · 1 persona: 1.400 € – 2.200 €\n• Propinas recomendadas · 1 cazador × 4 días: 160 € – 280 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "14.900 €",
+   "lines": [
+    [
+     "Paquete de 3 o 4 días, con 1 buey almizclero macho · 2 cazadores × 6.000 €",
+     "12.000 €"
+    ],
+    [
+     "Trofeo adicional de buey almizclero",
+     "2.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Groenlandia · Buey almizclero.\n\nCACERÍA\n• Paquete de 3 o 4 días, con 1 buey almizclero macho · 2 cazadores × 6.000 €: 12.000 €\n• Trofeo adicional de buey almizclero: 2.900 €\nTotal cacería (simulador web): 14.900 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Kangerlussuaq / Narsarsuaq (vía Copenhague) · 2 personas: 2.800 € – 4.400 €\n• Propinas recomendadas · 2 cazadores × 4 días: 320 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/mauritania/mauritania-arco-facochero/",
+  "errs": [],
+  "a": {
+   "total": "3.930 €",
+   "lines": [
+    [
+     "4 días de caza 1×1, 5 facocheros por cazador, todo incluido · 1 cazador × 3.500 €",
+     "3.500 €"
+    ],
+    [
+     "Visado",
+     "55 €"
+    ],
+    [
+     "Certificado sanitario",
+     "125 €"
+    ],
+    [
+     "Preparación del cráneo, por animal × 5",
+     "250 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mauritania · Facocheros.\n\nCACERÍA\n• 4 días de caza 1×1, 5 facocheros por cazador, todo incluido · 1 cazador × 3.500 €: 3.500 €\n• Visado: 55 €\n• Certificado sanitario: 125 €\n• Preparación del cráneo, por animal × 5: 250 €\nTotal cacería (simulador web): 3.930 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "8.135 €",
+   "lines": [
+    [
+     "4 días de caza 1×1, 5 facocheros por cazador, todo incluido · 2 cazadores × 3.500 €",
+     "7.000 €"
+    ],
+    [
+     "Facochero extra, cada uno",
+     "350 €"
+    ],
+    [
+     "Visado × 2",
+     "110 €"
+    ],
+    [
+     "Certificado sanitario",
+     "125 €"
+    ],
+    [
+     "Preparación del cráneo, por animal × 11",
+     "550 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mauritania · Facocheros.\n\nCACERÍA\n• 4 días de caza 1×1, 5 facocheros por cazador, todo incluido · 2 cazadores × 3.500 €: 7.000 €\n• Facochero extra, cada uno: 350 €\n• Visado × 2: 110 €\n• Certificado sanitario: 125 €\n• Preparación del cráneo, por animal × 11: 550 €\nTotal cacería (simulador web): 8.135 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/mozambique/mozambique-arco-bufalos/",
+  "errs": [],
+  "a": {
+   "total": "US$ 11.950",
+   "lines": [
+    [
+     "5 días de caza, 1 búfalo incluido (1x1) · 1 cazador × US$ 11.950",
+     "US$ 11.950"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mozambique · Búfalos en el delta del Zambeze.\n\nCACERÍA\n• 5 días de caza, 1 búfalo incluido (1x1) · 1 cazador × US$ 11.950: US$ 11.950\nTotal cacería (simulador web): US$ 11.950\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Beira (vía Johannesburgo) · 1 persona: 1.200 € – 1.800 €\n• Propinas recomendadas · 1 cazador × 5 días: 300 € – 500 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 23.900",
+   "lines": [
+    [
+     "5 días de caza, 1 búfalo incluido (1x1) · 2 cazadores × US$ 11.950",
+     "US$ 23.900"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mozambique · Búfalos en el delta del Zambeze.\n\nCACERÍA\n• 5 días de caza, 1 búfalo incluido (1x1) · 2 cazadores × US$ 11.950: US$ 23.900\nTotal cacería (simulador web): US$ 23.900\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Beira (vía Johannesburgo) · 2 personas: 2.400 € – 3.600 €\n• Propinas recomendadas · 2 cazadores × 5 días: 600 € – 1.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/namibia/namibia-caza-con-arco-africa/",
+  "errs": [],
+  "a": {
+   "total": "2.700 €",
+   "lines": [
+    [
+     "6 días · facochero + 2 animales · 1 cazador × 2.700 €",
+     "2.700 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Caza con arco en Namibia.\n\nCACERÍA\n• 6 días · facochero + 2 animales · 1 cazador × 2.700 €: 2.700 €\nTotal cacería (simulador web): 2.700 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 1 persona: 900 € – 1.400 €\n• Propinas (50 € / día): 300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "7.350 €",
+   "lines": [
+    [
+     "6 días · facochero + 2 animales · 2 cazadores × 2.700 €",
+     "5.400 €"
+    ],
+    [
+     "Kudu",
+     "1.950 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Caza con arco en Namibia.\n\nCACERÍA\n• 6 días · facochero + 2 animales · 2 cazadores × 2.700 €: 5.400 €\n• Kudu: 1.950 €\nTotal cacería (simulador web): 7.350 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 2 personas: 1.800 € – 2.800 €\n• Propinas (50 € / día) × 2: 600 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/nueva-zelanda/nueva-zelanda-arco-ciervos/",
+  "errs": [],
+  "a": {
+   "total": "US$ 3.200",
+   "lines": [
+    [
+     "5 días de caza · 1 cazador × US$ 3.200",
+     "US$ 3.200"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Nueva Zelanda · Los ciervos más grandes del mundo.\n\nCACERÍA\n• 5 días de caza · 1 cazador × US$ 3.200: US$ 3.200\nTotal cacería (simulador web): US$ 3.200\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 9.900",
+   "lines": [
+    [
+     "5 días de caza · 2 cazadores × US$ 3.200",
+     "US$ 6.400"
+    ],
+    [
+     "Ciervo de 290 a 320 puntos SCI",
+     "US$ 3.500"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Nueva Zelanda · Los ciervos más grandes del mundo.\n\nCACERÍA\n• 5 días de caza · 2 cazadores × US$ 3.200: US$ 6.400\n• Ciervo de 290 a 320 puntos SCI: US$ 3.500\nTotal cacería (simulador web): US$ 9.900\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/sudafrica/sudafrica-arco-bufalos/",
+  "errs": [],
+  "a": {
+   "total": "19.900 €",
+   "lines": [
+    [
+     "León + búfalo sin límite de pulgadas · 1 cazador × 19.900 €",
+     "19.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Búfalos a la huella.\n\nCACERÍA\n• León + búfalo sin límite de pulgadas · 1 cazador × 19.900 €: 19.900 €\nTotal cacería (simulador web): 19.900 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 1 persona: 800 € – 1.300 €\n• Propinas recomendadas · 1 cazador × 7 días: 350 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "39.800 €",
+   "lines": [
+    [
+     "León + búfalo sin límite de pulgadas · 2 cazadores × 19.900 €",
+     "39.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Búfalos a la huella.\n\nCACERÍA\n• León + búfalo sin límite de pulgadas · 2 cazadores × 19.900 €: 39.800 €\nTotal cacería (simulador web): 39.800 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 2 personas: 1.600 € – 2.600 €\n• Propinas recomendadas · 2 cazadores × 7 días: 700 € – 1.120 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/sudafrica/sudafrica-arco-especial-facoceros/",
+  "errs": [],
+  "a": {
+   "total": "2.800 €",
+   "lines": [
+    [
+     "4 días de caza 1x1, 5 noches, con 5 facocheros · 1 cazador × 2.700 €",
+     "2.700 €"
+    ],
+    [
+     "Limpieza y preparación de colmillos (juego) × 5",
+     "100 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Especial facocheros.\n\nCACERÍA\n• 4 días de caza 1x1, 5 noches, con 5 facocheros · 1 cazador × 2.700 €: 2.700 €\n• Limpieza y preparación de colmillos (juego) × 5: 100 €\nTotal cacería (simulador web): 2.800 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 1 persona: 800 € – 1.300 €\n• Propinas recomendadas · 1 cazador × 5 días: 250 € – 400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "5.970 €",
+   "lines": [
+    [
+     "4 días de caza 1x1, 5 noches, con 5 facocheros · 2 cazadores × 2.700 €",
+     "5.400 €"
+    ],
+    [
+     "Facochero extra",
+     "350 €"
+    ],
+    [
+     "Limpieza y preparación de colmillos (juego) × 11",
+     "220 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Especial facocheros.\n\nCACERÍA\n• 4 días de caza 1x1, 5 noches, con 5 facocheros · 2 cazadores × 2.700 €: 5.400 €\n• Facochero extra: 350 €\n• Limpieza y preparación de colmillos (juego) × 11: 220 €\nTotal cacería (simulador web): 5.970 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 2 personas: 1.600 € – 2.600 €\n• Propinas recomendadas · 2 cazadores × 5 días: 500 € – 800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/sudafrica/sudafrica-arco-leones/",
+  "errs": [],
+  "a": {
+   "total": "10.900 €",
+   "lines": [
+    [
+     "León macho · 1 cazador × 10.900 €",
+     "10.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Leones a la huella.\n\nCACERÍA\n• León macho · 1 cazador × 10.900 €: 10.900 €\nTotal cacería (simulador web): 10.900 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 1 persona: 800 € – 1.300 €\n• Propinas recomendadas · 1 cazador × 7 días: 350 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "21.800 €",
+   "lines": [
+    [
+     "León macho · 2 cazadores × 10.900 €",
+     "21.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Leones a la huella.\n\nCACERÍA\n• León macho · 2 cazadores × 10.900 €: 21.800 €\nTotal cacería (simulador web): 21.800 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 2 personas: 1.600 € – 2.600 €\n• Propinas recomendadas · 2 cazadores × 7 días: 700 € – 1.120 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/sudafrica/sudafrica-arco-lodge-de-lujo/",
+  "errs": [],
+  "a": {
+   "total": "3.700 €",
+   "lines": [
+    [
+     "Paquete 1: ñu azul, impala y blesbok · 1 cazador × 3.700 €",
+     "3.700 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Paquetes en lodge de lujo.\n\nCACERÍA\n• Paquete 1: ñu azul, impala y blesbok · 1 cazador × 3.700 €: 3.700 €\nTotal cacería (simulador web): 3.700 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 1 persona: 800 € – 1.300 €\n• Propinas recomendadas · 1 cazador × 6 días: 300 € – 480 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "7.550 €",
+   "lines": [
+    [
+     "Paquete 1: ñu azul, impala y blesbok · 2 cazadores × 3.700 €",
+     "7.400 €"
+    ],
+    [
+     "Babuino",
+     "150 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Paquetes en lodge de lujo.\n\nCACERÍA\n• Paquete 1: ñu azul, impala y blesbok · 2 cazadores × 3.700 €: 7.400 €\n• Babuino: 150 €\nTotal cacería (simulador web): 7.550 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 2 personas: 1.600 € – 2.600 €\n• Propinas recomendadas · 2 cazadores × 6 días: 600 € – 960 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-con-arco/turquia/turquia-arco-jabali/",
+  "errs": [],
+  "a": {
+   "total": "3.495 €",
+   "lines": [
+    [
+     "Programa y precios · 1 cazador × 3.495 €",
+     "3.495 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Jabalí: esperas y rececho nocturnos.\n\nCACERÍA\n• Programa y precios · 1 cazador × 3.495 €: 3.495 €\nTotal cacería (simulador web): 3.495 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 1 persona: 200 € – 450 €\n• Propinas recomendadas · 1 cazador × 4 días: 120 € – 240 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "6.600 €",
+   "lines": [
+    [
+     "Programa y precios · 2 cazadores × 2.850 €",
+     "5.700 €"
+    ],
+    [
+     "Macho de 18 cm o más adicional (el primero está incluido)",
+     "900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Jabalí: esperas y rececho nocturnos.\n\nCACERÍA\n• Programa y precios · 2 cazadores × 2.850 €: 5.700 €\n• Macho de 18 cm o más adicional (el primero está incluido): 900 €\nTotal cacería (simulador web): 6.600 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 2 personas: 400 € – 900 €\n• Propinas recomendadas · 2 cazadores × 4 días: 240 € – 480 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34647686891",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/mauritania/mauritania-especial-facocheros/",
+  "errs": [],
+  "a": {
+   "total": "3.930 €",
+   "lines": [
+    [
+     "4 días de caza 1×1, 5 facocheros por cazador, todo incluido · 1 cazador × 3.500 €",
+     "3.500 €"
+    ],
+    [
+     "Visado",
+     "55 €"
+    ],
+    [
+     "Certificado sanitario",
+     "125 €"
+    ],
+    [
+     "Preparación del cráneo, por animal × 5",
+     "250 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mauritania · Especial facocheros.\n\nCACERÍA\n• 4 días de caza 1×1, 5 facocheros por cazador, todo incluido · 1 cazador × 3.500 €: 3.500 €\n• Visado: 55 €\n• Certificado sanitario: 125 €\n• Preparación del cráneo, por animal × 5: 250 €\nTotal cacería (simulador web): 3.930 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "8.135 €",
+   "lines": [
+    [
+     "4 días de caza 1×1, 5 facocheros por cazador, todo incluido · 2 cazadores × 3.500 €",
+     "7.000 €"
+    ],
+    [
+     "Facochero extra, cada uno",
+     "350 €"
+    ],
+    [
+     "Visado × 2",
+     "110 €"
+    ],
+    [
+     "Certificado sanitario",
+     "125 €"
+    ],
+    [
+     "Preparación del cráneo, por animal × 11",
+     "550 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mauritania · Especial facocheros.\n\nCACERÍA\n• 4 días de caza 1×1, 5 facocheros por cazador, todo incluido · 2 cazadores × 3.500 €: 7.000 €\n• Facochero extra, cada uno: 350 €\n• Visado × 2: 110 €\n• Certificado sanitario: 125 €\n• Preparación del cráneo, por animal × 11: 550 €\nTotal cacería (simulador web): 8.135 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/mozambique/mozambique-bufalo-en-5-dias/",
+  "errs": [],
+  "a": {
+   "total": "US$ 13.000",
+   "lines": [
+    [
+     "5 días de caza con 1 búfalo incluido, 1×1 · 1 cazador × US$ 13.000",
+     "US$ 13.000"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mozambique · Búfalo en 5 días.\n\nCACERÍA\n• 5 días de caza con 1 búfalo incluido, 1×1 · 1 cazador × US$ 13.000: US$ 13.000\nTotal cacería (simulador web): US$ 13.000\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Beira (vía Johannesburgo) · 1 persona: 1.200 € – 1.800 €\n• Propinas recomendadas · 1 cazador × 5 días: 300 € – 500 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 27.400",
+   "lines": [
+    [
+     "5 días de caza con 1 búfalo incluido, 1×1 · 2 cazadores × US$ 13.000",
+     "US$ 26.000"
+    ],
+    [
+     "Reedbuck común",
+     "US$ 1.400"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mozambique · Búfalo en 5 días.\n\nCACERÍA\n• 5 días de caza con 1 búfalo incluido, 1×1 · 2 cazadores × US$ 13.000: US$ 26.000\n• Reedbuck común: US$ 1.400\nTotal cacería (simulador web): US$ 27.400\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Beira (vía Johannesburgo) · 2 personas: 2.400 € – 3.600 €\n• Propinas recomendadas · 2 cazadores × 5 días: 600 € – 1.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/mozambique/mozambique-bufalos-pack-7-y-10-dias/",
+  "errs": [],
+  "a": {
+   "total": "US$ 16.150",
+   "lines": [
+    [
+     "7 días · 1 búfalo · 1×1 · 1 cazador × US$ 15.250",
+     "US$ 15.250"
+    ],
+    [
+     "Certificado veterinario",
+     "US$ 150"
+    ],
+    [
+     "Transporte de trofeos a Maputo",
+     "US$ 750"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mozambique · Búfalos Pack 7 y 10 días.\n\nCACERÍA\n• 7 días · 1 búfalo · 1×1 · 1 cazador × US$ 15.250: US$ 15.250\n• Certificado veterinario: US$ 150\n• Transporte de trofeos a Maputo: US$ 750\nTotal cacería (simulador web): US$ 16.150\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Beira (vía Johannesburgo) · 1 persona: 1.200 € – 1.800 €\n• Propinas recomendadas · 1 cazador × 7 días: 420 € – 700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 40.250",
+   "lines": [
+    [
+     "7 días · 1 búfalo · 1×1 · 2 cazadores × US$ 15.250",
+     "US$ 30.500"
+    ],
+    [
+     "Segundo búfalo",
+     "US$ 7.800"
+    ],
+    [
+     "Certificado veterinario × 3",
+     "US$ 450"
+    ],
+    [
+     "Transporte de trofeos a Maputo × 2",
+     "US$ 1.500"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mozambique · Búfalos Pack 7 y 10 días.\n\nCACERÍA\n• 7 días · 1 búfalo · 1×1 · 2 cazadores × US$ 15.250: US$ 30.500\n• Segundo búfalo: US$ 7.800\n• Certificado veterinario × 3: US$ 450\n• Transporte de trofeos a Maputo × 2: US$ 1.500\nTotal cacería (simulador web): US$ 40.250\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Beira (vía Johannesburgo) · 2 personas: 2.400 € – 3.600 €\n• Propinas recomendadas · 2 cazadores × 7 días: 840 € – 1.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/mozambique/mozambique-programa-general/",
+  "errs": [],
+  "a": {
+   "total": "US$ 4.900",
+   "lines": [
+    [
+     "7 días de caza · 1 cazador × US$ 4.900",
+     "US$ 4.900"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mozambique · Programa general.\n\nCACERÍA\n• 7 días de caza · 1 cazador × US$ 4.900: US$ 4.900\nTotal cacería (simulador web): US$ 4.900\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Beira (vía Johannesburgo) · 1 persona: 1.200 € – 1.800 €\n• Propinas recomendadas · 1 cazador × 7 días: 420 € – 700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 9.800",
+   "lines": [
+    [
+     "7 días de caza · 2 cazadores × US$ 4.900",
+     "US$ 9.800"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mozambique · Programa general.\n\nCACERÍA\n• 7 días de caza · 2 cazadores × US$ 4.900: US$ 9.800\nTotal cacería (simulador web): US$ 9.800\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Beira (vía Johannesburgo) · 2 personas: 2.400 € – 3.600 €\n• Propinas recomendadas · 2 cazadores × 7 días: 840 € – 1.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/namibia/namibia-campamento-de-lujo/",
+  "errs": [],
+  "a": {
+   "total": "2.400 €",
+   "lines": [
+    [
+     "5 días de caza · 1 cazador × 2.400 €",
+     "2.400 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Campamento de lujo · programa general.\n\nCACERÍA\n• 5 días de caza · 1 cazador × 2.400 €: 2.400 €\nTotal cacería (simulador web): 2.400 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 1 persona: 900 € – 1.400 €\n• Propinas recomendadas · 1 cazador × 5 días: 250 € – 400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.600 €",
+   "lines": [
+    [
+     "5 días de caza · 2 cazadores × 1.750 €",
+     "3.500 €"
+    ],
+    [
+     "Babuino (trofeo)",
+     "100 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Campamento de lujo · programa general.\n\nCACERÍA\n• 5 días de caza · 2 cazadores × 1.750 €: 3.500 €\n• Babuino (trofeo): 100 €\nTotal cacería (simulador web): 3.600 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 2 personas: 1.800 € – 2.800 €\n• Propinas recomendadas · 2 cazadores × 5 días: 500 € – 800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/namibia/namibia-guepardo/",
+  "errs": [],
+  "a": {
+   "total": "12.000 €",
+   "lines": [
+    [
+     "Programa guepardo · 1 cazador × 12.000 €",
+     "12.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Guepardo.\n\nCACERÍA\n• Programa guepardo · 1 cazador × 12.000 €: 12.000 €\nTotal cacería (simulador web): 12.000 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 1 persona: 900 € – 1.400 €\n• Propinas recomendadas · 1 cazador × 6 días: 300 € – 480 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "25.950 €",
+   "lines": [
+    [
+     "Programa guepardo · 2 cazadores × 12.000 €",
+     "24.000 €"
+    ],
+    [
+     "Kudu",
+     "1.950 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Guepardo.\n\nCACERÍA\n• Programa guepardo · 2 cazadores × 12.000 €: 24.000 €\n• Kudu: 1.950 €\nTotal cacería (simulador web): 25.950 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 2 personas: 1.800 € – 2.800 €\n• Propinas recomendadas · 2 cazadores × 6 días: 600 € – 960 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/namibia/namibia-leopardo/",
+  "errs": [],
+  "a": {
+   "total": "22.000 €",
+   "lines": [
+    [
+     "Programa leopardo (mínimo 10 días) · 1 cazador × 22.000 €",
+     "22.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Leopardo.\n\nCACERÍA\n• Programa leopardo (mínimo 10 días) · 1 cazador × 22.000 €: 22.000 €\nTotal cacería (simulador web): 22.000 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 1 persona: 900 € – 1.400 €\n• Propinas recomendadas · 1 cazador × 10 días: 500 € – 800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "45.950 €",
+   "lines": [
+    [
+     "Programa leopardo (mínimo 10 días) · 2 cazadores × 22.000 €",
+     "44.000 €"
+    ],
+    [
+     "Kudu",
+     "1.950 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Leopardo.\n\nCACERÍA\n• Programa leopardo (mínimo 10 días) · 2 cazadores × 22.000 €: 44.000 €\n• Kudu: 1.950 €\nTotal cacería (simulador web): 45.950 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 2 personas: 1.800 € – 2.800 €\n• Propinas recomendadas · 2 cazadores × 10 días: 1.000 € – 1.600 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/namibia/namibia-paquete-economico/",
+  "errs": [],
+  "a": {
+   "total": "3.600 €",
+   "lines": [
+    [
+     "Paquete económico Windhoek 1: 4 días de caza en 2×1 con órix, 2 springbok, babuino y chacal (5 trofeos) · 2 cazadores × 1.800 €",
+     "3.600 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Paquete económico Windhoek.\n\nCACERÍA\n• Paquete económico Windhoek 1: 4 días de caza en 2×1 con órix, 2 springbok, babuino y chacal (5 trofeos) · 2 cazadores × 1.800 €: 3.600 €\nTotal cacería (simulador web): 3.600 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 2 personas: 1.800 € – 2.800 €\n• Propinas recomendadas · 2 cazadores × 4 días: 400 € – 640 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "9.150 €",
+   "lines": [
+    [
+     "Paquete económico Windhoek 1: 4 días de caza en 2×1 con órix, 2 springbok, babuino y chacal (5 trofeos) · 4 cazadores × 1.800 €",
+     "7.200 €"
+    ],
+    [
+     "Kudu",
+     "1.950 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Paquete económico Windhoek.\n\nCACERÍA\n• Paquete económico Windhoek 1: 4 días de caza en 2×1 con órix, 2 springbok, babuino y chacal (5 trofeos) · 4 cazadores × 1.800 €: 7.200 €\n• Kudu: 1.950 €\nTotal cacería (simulador web): 9.150 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 4 personas: 3.600 € – 5.600 €\n• Propinas recomendadas · 4 cazadores × 4 días: 800 € – 1.280 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/namibia/namibia-paquete-windhoek/",
+  "errs": [],
+  "a": {
+   "total": "3.200 €",
+   "lines": [
+    [
+     "Windhoek 1 · órix, hartebeest, impala, steenbuck, facochero, babuino y chacal · 1 cazador × 3.200 €",
+     "3.200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Paquete Windhoek.\n\nCACERÍA\n• Windhoek 1 · órix, hartebeest, impala, steenbuck, facochero, babuino y chacal · 1 cazador × 3.200 €: 3.200 €\nTotal cacería (simulador web): 3.200 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 1 persona: 900 € – 1.400 €\n• Propinas recomendadas: 400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "8.350 €",
+   "lines": [
+    [
+     "Windhoek 1 · órix, hartebeest, impala, steenbuck, facochero, babuino y chacal · 2 cazadores × 3.200 €",
+     "6.400 €"
+    ],
+    [
+     "Kudu",
+     "1.950 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Paquete Windhoek.\n\nCACERÍA\n• Windhoek 1 · órix, hartebeest, impala, steenbuck, facochero, babuino y chacal · 2 cazadores × 3.200 €: 6.400 €\n• Kudu: 1.950 €\nTotal cacería (simulador web): 8.350 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 2 personas: 1.800 € – 2.800 €\n• Propinas recomendadas × 2: 800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/en/caza-en-africa/namibia/namibia-paquete-windhoek/",
+  "errs": [],
+  "a": {
+   "total": "€3,200",
+   "lines": [
+    [
+     "Windhoek 1 · oryx, hartebeest, impala, steenbuck, warthog, baboon and jackal · 1 hunter × €3,200",
+     "€3,200"
+    ]
+   ],
+   "wa": "Hello, I'm interested in the Namibia · Windhoek package programme.\n\nHUNT\n• Windhoek 1 · oryx, hartebeest, impala, steenbuck, warthog, baboon and jackal · 1 hunter × €3,200: €3,200\nHunt total (website calculator): €3,200\n\nEXTRA COSTS (approx.)\n• Flights Madrid – Windhoek · 1 person: €900 – €1,400\n• Recommended tips: €400\n\nCould you confirm the price, dates and availability?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "€8,350",
+   "lines": [
+    [
+     "Windhoek 1 · oryx, hartebeest, impala, steenbuck, warthog, baboon and jackal · 2 hunters × €3,200",
+     "€6,400"
+    ],
+    [
+     "Kudu",
+     "€1,950"
+    ]
+   ],
+   "wa": "Hello, I'm interested in the Namibia · Windhoek package programme.\n\nHUNT\n• Windhoek 1 · oryx, hartebeest, impala, steenbuck, warthog, baboon and jackal · 2 hunters × €3,200: €6,400\n• Kudu: €1,950\nHunt total (website calculator): €8,350\n\nEXTRA COSTS (approx.)\n• Flights Madrid – Windhoek · 2 people: €1,800 – €2,800\n• Recommended tips × 2: €800\n\nCould you confirm the price, dates and availability?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/de/caza-en-africa/namibia/namibia-paquete-windhoek/",
+  "errs": [],
+  "a": {
+   "total": "3.200 €",
+   "lines": [
+    [
+     "Windhoek 1 · Oryx, Kuhantilope, Impala, Steinböckchen, Warzenschwein, Pavian und Schakal · 1 Jäger × 3.200 €",
+     "3.200 €"
+    ]
+   ],
+   "wa": "Hallo, ich interessiere mich für das Programm Namibia · Windhoek-Paket.\n\nJAGD\n• Windhoek 1 · Oryx, Kuhantilope, Impala, Steinböckchen, Warzenschwein, Pavian und Schakal · 1 Jäger × 3.200 €: 3.200 €\nJagd gesamt (Rechner auf der Website): 3.200 €\n\nNEBENKOSTEN (ca.)\n• Flüge Madrid – Windhoek · 1 Person: 900 € – 1.400 €\n• Empfohlene Trinkgelder: 400 €\n\nKönnen Sie mir Preis, Termine und Verfügbarkeit bestätigen?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "8.350 €",
+   "lines": [
+    [
+     "Windhoek 1 · Oryx, Kuhantilope, Impala, Steinböckchen, Warzenschwein, Pavian und Schakal · 2 Jäger × 3.200 €",
+     "6.400 €"
+    ],
+    [
+     "Kudu",
+     "1.950 €"
+    ]
+   ],
+   "wa": "Hallo, ich interessiere mich für das Programm Namibia · Windhoek-Paket.\n\nJAGD\n• Windhoek 1 · Oryx, Kuhantilope, Impala, Steinböckchen, Warzenschwein, Pavian und Schakal · 2 Jäger × 3.200 €: 6.400 €\n• Kudu: 1.950 €\nJagd gesamt (Rechner auf der Website): 8.350 €\n\nNEBENKOSTEN (ca.)\n• Flüge Madrid – Windhoek · 2 Personen: 1.800 € – 2.800 €\n• Empfohlene Trinkgelder × 2: 800 €\n\nKönnen Sie mir Preis, Termine und Verfügbarkeit bestätigen?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/sw/caza-en-africa/namibia/namibia-paquete-windhoek/",
+  "errs": [],
+  "a": {
+   "total": "€3,200",
+   "lines": [
+    [
+     "Windhoek 1 · choroa, kongoni, swala pala, dondoo, ngiri, nyani na mbweha · 1 mwindaji × €3,200",
+     "€3,200"
+    ]
+   ],
+   "wa": "Habari, ninavutiwa na programu Namibia · kifurushi cha Windhoek.\n\nUWINDAJI\n• Windhoek 1 · choroa, kongoni, swala pala, dondoo, ngiri, nyani na mbweha · 1 mwindaji × €3,200: €3,200\nJumla ya uwindaji (kikokotoo cha tovuti): €3,200\n\nGHARAMA ZA ZIADA (takriban)\n• Ndege Madrid – Windhoek · 1 mtu: €900 – €1,400\n• Bakshishi zinazopendekezwa: €400\n\nMnaweza kuthibitisha bei, tarehe na nafasi?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "€8,350",
+   "lines": [
+    [
+     "Windhoek 1 · choroa, kongoni, swala pala, dondoo, ngiri, nyani na mbweha · 2 wawindaji × €3,200",
+     "€6,400"
+    ],
+    [
+     "Tandala",
+     "€1,950"
+    ]
+   ],
+   "wa": "Habari, ninavutiwa na programu Namibia · kifurushi cha Windhoek.\n\nUWINDAJI\n• Windhoek 1 · choroa, kongoni, swala pala, dondoo, ngiri, nyani na mbweha · 2 wawindaji × €3,200: €6,400\n• Tandala: €1,950\nJumla ya uwindaji (kikokotoo cha tovuti): €8,350\n\nGHARAMA ZA ZIADA (takriban)\n• Ndege Madrid – Windhoek · 2 watu: €1,800 – €2,800\n• Bakshishi zinazopendekezwa × 2: €800\n\nMnaweza kuthibitisha bei, tarehe na nafasi?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/namibia/namibia-programa-general-windhoek/",
+  "errs": [],
+  "a": {
+   "total": "1.800 €",
+   "lines": [
+    [
+     "1 cazador con 1 profesional · 1 cazador × 1.800 €",
+     "1.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Programa general Windhoek.\n\nCACERÍA\n• 1 cazador con 1 profesional · 1 cazador × 1.800 €: 1.800 €\nTotal cacería (simulador web): 1.800 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 1 persona: 900 € – 1.400 €\n• Propinas recomendadas · 1 cazador × 6 días: 300 € – 480 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "5.550 €",
+   "lines": [
+    [
+     "1 cazador con 1 profesional · 2 cazadores × 1.800 €",
+     "3.600 €"
+    ],
+    [
+     "Kudu",
+     "1.950 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Namibia · Programa general Windhoek.\n\nCACERÍA\n• 1 cazador con 1 profesional · 2 cazadores × 1.800 €: 3.600 €\n• Kudu: 1.950 €\nTotal cacería (simulador web): 5.550 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Windhoek · 2 personas: 1.800 € – 2.800 €\n• Propinas recomendadas · 2 cazadores × 6 días: 600 € – 960 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/sudafrica/sudafrica-bufalo-lodge-de-lujo/",
+  "errs": [],
+  "a": {
+   "total": "10.900 €",
+   "lines": [
+    [
+     "5 días de caza con 1 búfalo de boss duro incluido · 1 cazador × 10.900 €",
+     "10.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Búfalo en lodge de lujo · Limpopo.\n\nCACERÍA\n• 5 días de caza con 1 búfalo de boss duro incluido · 1 cazador × 10.900 €: 10.900 €\nTotal cacería (simulador web): 10.900 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 1 persona: 800 € – 1.300 €\n• Propinas recomendadas · 1 cazador × 7 días: 350 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "21.950 €",
+   "lines": [
+    [
+     "5 días de caza con 1 búfalo de boss duro incluido · 2 cazadores × 10.900 €",
+     "21.800 €"
+    ],
+    [
+     "Babuino",
+     "150 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Búfalo en lodge de lujo · Limpopo.\n\nCACERÍA\n• 5 días de caza con 1 búfalo de boss duro incluido · 2 cazadores × 10.900 €: 21.800 €\n• Babuino: 150 €\nTotal cacería (simulador web): 21.950 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 2 personas: 1.600 € – 2.600 €\n• Propinas recomendadas · 2 cazadores × 7 días: 700 € – 1.120 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/sudafrica/sudafrica-leones-y-bufalo-kalahari/",
+  "errs": [],
+  "a": {
+   "total": "10.900 €",
+   "lines": [
+    [
+     "León macho · 5 días de caza, 7 de estancia · 1 cazador × 10.900 €",
+     "10.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Leones y búfalo a la huella en el Kalahari.\n\nCACERÍA\n• León macho · 5 días de caza, 7 de estancia · 1 cazador × 10.900 €: 10.900 €\nTotal cacería (simulador web): 10.900 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 1 persona: 800 € – 1.300 €\n• Propinas recomendadas · 1 cazador × 7 días: 350 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "21.800 €",
+   "lines": [
+    [
+     "León macho · 5 días de caza, 7 de estancia · 2 cazadores × 10.900 €",
+     "21.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Leones y búfalo a la huella en el Kalahari.\n\nCACERÍA\n• León macho · 5 días de caza, 7 de estancia · 2 cazadores × 10.900 €: 21.800 €\nTotal cacería (simulador web): 21.800 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 2 personas: 1.600 € – 2.600 €\n• Propinas recomendadas · 2 cazadores × 7 días: 700 € – 1.120 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/sudafrica/sudafrica-limpopo-paquetes-en-lodge-de-lujo/",
+  "errs": [],
+  "a": {
+   "total": "3.700 €",
+   "lines": [
+    [
+     "Nº 1 · ñu azul, impala y blesbuck · 1 cazador × 3.700 €",
+     "3.700 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Limpopo · paquetes en lodge de lujo.\n\nCACERÍA\n• Nº 1 · ñu azul, impala y blesbuck · 1 cazador × 3.700 €: 3.700 €\nTotal cacería (simulador web): 3.700 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 1 persona: 800 € – 1.300 €\n• Propinas recomendadas · 1 cazador × 6 días: 300 € – 480 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "11.300 €",
+   "lines": [
+    [
+     "Nº 1 · ñu azul, impala y blesbuck · 2 cazadores × 3.700 €",
+     "7.400 €"
+    ],
+    [
+     "Kudu",
+     "3.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Limpopo · paquetes en lodge de lujo.\n\nCACERÍA\n• Nº 1 · ñu azul, impala y blesbuck · 2 cazadores × 3.700 €: 7.400 €\n• Kudu: 3.900 €\nTotal cacería (simulador web): 11.300 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 2 personas: 1.600 € – 2.600 €\n• Propinas recomendadas · 2 cazadores × 6 días: 600 € – 960 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/sudafrica/sudafrica-limpopo-programa-general/",
+  "errs": [],
+  "a": {
+   "total": "2.780 €",
+   "lines": [
+    [
+     "1 cazador con 1 profesional (antílopes) · 5 días de caza · 1 cazador × 2.780 €",
+     "2.780 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Limpopo · programa general en lodge de lujo.\n\nCACERÍA\n• 1 cazador con 1 profesional (antílopes) · 5 días de caza · 1 cazador × 2.780 €: 2.780 €\nTotal cacería (simulador web): 2.780 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 1 persona: 800 € – 1.300 €\n• Propinas recomendadas · 1 cazador × 7 días: 350 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "5.710 €",
+   "lines": [
+    [
+     "1 cazador con 1 profesional (antílopes) · 5 días de caza · 2 cazadores × 2.780 €",
+     "5.560 €"
+    ],
+    [
+     "Babuino",
+     "150 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Sudáfrica · Limpopo · programa general en lodge de lujo.\n\nCACERÍA\n• 1 cazador con 1 profesional (antílopes) · 5 días de caza · 2 cazadores × 2.780 €: 5.560 €\n• Babuino: 150 €\nTotal cacería (simulador web): 5.710 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Johannesburgo · 2 personas: 1.600 € – 2.600 €\n• Propinas recomendadas · 2 cazadores × 7 días: 700 € – 1.120 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/tanzania/tanzania-especial-bufalos/",
+  "errs": [],
+  "a": {
+   "total": "US$ 56.000",
+   "lines": [
+    [
+     "7 días de caza, 2×1, 2 búfalos por cazador · 2 cazadores × US$ 28.000",
+     "US$ 56.000"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Tanzania · Especial búfalos.\n\nCACERÍA\n• 7 días de caza, 2×1, 2 búfalos por cazador · 2 cazadores × US$ 28.000: US$ 56.000\nTotal cacería (simulador web): US$ 56.000\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 113.150",
+   "lines": [
+    [
+     "7 días de caza, 2×1, 2 búfalos por cazador · 4 cazadores × US$ 28.000",
+     "US$ 112.000"
+    ],
+    [
+     "Facochero",
+     "US$ 1.150"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Tanzania · Especial búfalos.\n\nCACERÍA\n• 7 días de caza, 2×1, 2 búfalos por cazador · 4 cazadores × US$ 28.000: US$ 112.000\n• Facochero: US$ 1.150\nTotal cacería (simulador web): US$ 113.150\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/tunez/tunez-batidas-jabali/",
+  "errs": [],
+  "a": {
+   "total": "4.080 €",
+   "lines": [
+    [
+     "2 días de caza · 4 cazadores × 1.020 €",
+     "4.080 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Túnez · Batidas de jabalí.\n\nCACERÍA\n• 2 días de caza · 4 cazadores × 1.020 €: 4.080 €\nTotal cacería (simulador web): 4.080 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "5.215 €",
+   "lines": [
+    [
+     "2 días de caza · 5 cazadores × 975 €",
+     "4.875 €"
+    ],
+    [
+     "Macho",
+     "340 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Túnez · Batidas de jabalí.\n\nCACERÍA\n• 2 días de caza · 5 cazadores × 975 €: 4.875 €\n• Macho: 340 €\nTotal cacería (simulador web): 5.215 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-africa/zambia/zambia-bufalo-hipo-cocodrilo-7-dias/",
+  "errs": [],
+  "a": {
+   "total": "US$ 27.250",
+   "lines": [
+    [
+     "7 días de caza 1×1: búfalo, hipopótamo y cocodrilo · 1 cazador × US$ 10.150",
+     "US$ 10.150"
+    ],
+    [
+     "Tasa de abate de búfalo",
+     "US$ 5.450"
+    ],
+    [
+     "Tasa de abate de cocodrilo",
+     "US$ 4.000"
+    ],
+    [
+     "Tasa de abate de hipopótamo",
+     "US$ 4.000"
+    ],
+    [
+     "Dip, pack y crate",
+     "US$ 2.000"
+    ],
+    [
+     "Licencia de safari, de aves y permiso de arma",
+     "US$ 1.650"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Zambia · Búfalo, hipopótamo y cocodrilo en 7 días.\n\nCACERÍA\n• 7 días de caza 1×1: búfalo, hipopótamo y cocodrilo · 1 cazador × US$ 10.150: US$ 10.150\n• Tasa de abate de búfalo: US$ 5.450\n• Tasa de abate de cocodrilo: US$ 4.000\n• Tasa de abate de hipopótamo: US$ 4.000\n• Dip, pack y crate: US$ 2.000\n• Licencia de safari, de aves y permiso de arma: US$ 1.650\nTotal cacería (simulador web): US$ 27.250\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 46.500",
+   "lines": [
+    [
+     "7 días de caza 1×1: búfalo, hipopótamo y cocodrilo · 2 cazadores × US$ 10.150",
+     "US$ 20.300"
+    ],
+    [
+     "Tasa de abate de búfalo × 2",
+     "US$ 10.900"
+    ],
+    [
+     "Tasa de abate de cocodrilo",
+     "US$ 4.000"
+    ],
+    [
+     "Tasa de abate de hipopótamo",
+     "US$ 4.000"
+    ],
+    [
+     "Dip, pack y crate × 2",
+     "US$ 4.000"
+    ],
+    [
+     "Licencia de safari, de aves y permiso de arma × 2",
+     "US$ 3.300"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Zambia · Búfalo, hipopótamo y cocodrilo en 7 días.\n\nCACERÍA\n• 7 días de caza 1×1: búfalo, hipopótamo y cocodrilo · 2 cazadores × US$ 10.150: US$ 20.300\n• Tasa de abate de búfalo × 2: US$ 10.900\n• Tasa de abate de cocodrilo: US$ 4.000\n• Tasa de abate de hipopótamo: US$ 4.000\n• Dip, pack y crate × 2: US$ 4.000\n• Licencia de safari, de aves y permiso de arma × 2: US$ 3.300\nTotal cacería (simulador web): US$ 46.500\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-america/argentina/argentina-chanchos-y-antilopes/",
+  "errs": [],
+  "a": {
+   "total": "950 €",
+   "lines": [
+    [
+     "3 días de caza · 1 cazador × 600 €",
+     "600 €"
+    ],
+    [
+     "Traslado aeropuerto/hotel, ida y vuelta (grupo de hasta 4)",
+     "350 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Argentina · Chanchos y antílopes.\n\nCACERÍA\n• 3 días de caza · 1 cazador × 600 €: 600 €\n• Traslado aeropuerto/hotel, ida y vuelta (grupo de hasta 4): 350 €\nTotal cacería (simulador web): 950 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "2.150 €",
+   "lines": [
+    [
+     "3 días de caza · 2 cazadores × 600 €",
+     "1.200 €"
+    ],
+    [
+     "Chancho (sin límite de tamaño)",
+     "600 €"
+    ],
+    [
+     "Traslado aeropuerto/hotel, ida y vuelta (grupo de hasta 4)",
+     "350 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Argentina · Chanchos y antílopes.\n\nCACERÍA\n• 3 días de caza · 2 cazadores × 600 €: 1.200 €\n• Chancho (sin límite de tamaño): 600 €\n• Traslado aeropuerto/hotel, ida y vuelta (grupo de hasta 4): 350 €\nTotal cacería (simulador web): 2.150 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-america/argentina/argentina-ciervo-en-los-andes/",
+  "errs": [],
+  "a": {
+   "total": "1.500 €",
+   "lines": [
+    [
+     "3 días de caza · 1 cazador × 1.500 €",
+     "1.500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Argentina · Ciervo en los Andes.\n\nCACERÍA\n• 3 días de caza · 1 cazador × 1.500 €: 1.500 €\nTotal cacería (simulador web): 1.500 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.800 €",
+   "lines": [
+    [
+     "3 días de caza · 2 cazadores × 1.500 €",
+     "3.000 €"
+    ],
+    [
+     "Selectivo",
+     "800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Argentina · Ciervo en los Andes.\n\nCACERÍA\n• 3 días de caza · 2 cazadores × 1.500 €: 3.000 €\n• Selectivo: 800 €\nTotal cacería (simulador web): 3.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-america/argentina/argentina-jabalies-y-ciervos-en-la-pampa/",
+  "errs": [],
+  "a": {
+   "total": "2.900 €",
+   "lines": [
+    [
+     "Paquete cochinos (5 días, 4 de caza, 3 machos de más de 15 cm y 4 hembras o jóvenes) · 1 cazador × 2.900 €",
+     "2.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Argentina · Jabalíes y ciervos en La Pampa.\n\nCACERÍA\n• Paquete cochinos (5 días, 4 de caza, 3 machos de más de 15 cm y 4 hembras o jóvenes) · 1 cazador × 2.900 €: 2.900 €\nTotal cacería (simulador web): 2.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "6.300 €",
+   "lines": [
+    [
+     "Paquete cochinos (5 días, 4 de caza, 3 machos de más de 15 cm y 4 hembras o jóvenes) · 2 cazadores × 2.900 €",
+     "5.800 €"
+    ],
+    [
+     "Jabalí macho de más de 15 cm (adicional)",
+     "500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Argentina · Jabalíes y ciervos en La Pampa.\n\nCACERÍA\n• Paquete cochinos (5 días, 4 de caza, 3 machos de más de 15 cm y 4 hembras o jóvenes) · 2 cazadores × 2.900 €: 5.800 €\n• Jabalí macho de más de 15 cm (adicional): 500 €\nTotal cacería (simulador web): 6.300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-america/argentina/argentina-programa-general/",
+  "errs": [],
+  "a": {
+   "total": "1.560 €",
+   "lines": [
+    [
+     "5 días de caza · 1 cazador × 1.500 €",
+     "1.500 €"
+    ],
+    [
+     "Licencia por cazador",
+     "60 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Argentina · Programa general.\n\nCACERÍA\n• 5 días de caza · 1 cazador × 1.500 €: 1.500 €\n• Licencia por cazador: 60 €\nTotal cacería (simulador web): 1.560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "5.070 €",
+   "lines": [
+    [
+     "5 días de caza · 2 cazadores × 1.500 €",
+     "3.000 €"
+    ],
+    [
+     "Ciervo colorado hasta 180 puntos CIC",
+     "1.950 €"
+    ],
+    [
+     "Licencia por cazador × 2",
+     "120 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Argentina · Programa general.\n\nCACERÍA\n• 5 días de caza · 2 cazadores × 1.500 €: 3.000 €\n• Ciervo colorado hasta 180 puntos CIC: 1.950 €\n• Licencia por cazador × 2: 120 €\nTotal cacería (simulador web): 5.070 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-america/canada/canada-british-columbia-programa-general/",
+  "errs": [],
+  "a": {
+   "total": "US$ 10.500",
+   "lines": [
+    [
+     "5 días, 1x1, incluye el abate de una especie · 1 cazador × US$ 10.500",
+     "US$ 10.500"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · British Columbia, programa general.\n\nCACERÍA\n• 5 días, 1x1, incluye el abate de una especie · 1 cazador × US$ 10.500: US$ 10.500\nTotal cacería (simulador web): US$ 10.500\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 26.250",
+   "lines": [
+    [
+     "5 días, 1x1, incluye el abate de una especie · 2 cazadores × US$ 10.500",
+     "US$ 21.000"
+    ],
+    [
+     "Animal adicional (harvest fee)",
+     "US$ 5.250"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · British Columbia, programa general.\n\nCACERÍA\n• 5 días, 1x1, incluye el abate de una especie · 2 cazadores × US$ 10.500: US$ 21.000\n• Animal adicional (harvest fee): US$ 5.250\nTotal cacería (simulador web): US$ 26.250\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-america/canada/canada-oso-negro-en-quebec/",
+  "errs": [],
+  "a": {
+   "total": "3.700 €",
+   "lines": [
+    [
+     "1 oso negro, 5 días de caza · 1 cazador × 3.500 €",
+     "3.500 €"
+    ],
+    [
+     "Preparación de piel, CITES y documentación (por oso)",
+     "200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · Oso negro en Quebec.\n\nCACERÍA\n• 1 oso negro, 5 días de caza · 1 cazador × 3.500 €: 3.500 €\n• Preparación de piel, CITES y documentación (por oso): 200 €\nTotal cacería (simulador web): 3.700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "8.850 €",
+   "lines": [
+    [
+     "1 oso negro, 5 días de caza · 2 cazadores × 3.500 €",
+     "7.000 €"
+    ],
+    [
+     "Segundo oso",
+     "1.250 €"
+    ],
+    [
+     "Preparación de piel, CITES y documentación (por oso) × 3",
+     "600 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · Oso negro en Quebec.\n\nCACERÍA\n• 1 oso negro, 5 días de caza · 2 cazadores × 3.500 €: 7.000 €\n• Segundo oso: 1.250 €\n• Preparación de piel, CITES y documentación (por oso) × 3: 600 €\nTotal cacería (simulador web): 8.850 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-america/canada/canada-yukon-alce-dall-grizzly/",
+  "errs": [],
+  "a": {
+   "total": "US$ 24.500",
+   "lines": [
+    [
+     "Programa base (incluye 1 carnero de Dall) · 1 cazador × US$ 24.500",
+     "US$ 24.500"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · Yukón: alce, carnero de Dall y oso grizzly.\n\nCACERÍA\n• Programa base (incluye 1 carnero de Dall) · 1 cazador × US$ 24.500: US$ 24.500\nTotal cacería (simulador web): US$ 24.500\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 58.750",
+   "lines": [
+    [
+     "Programa base (incluye 1 carnero de Dall) · 2 cazadores × US$ 24.500",
+     "US$ 49.000"
+    ],
+    [
+     "Oso grizzly adicional",
+     "US$ 9.750"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Canadá · Yukón: alce, carnero de Dall y oso grizzly.\n\nCACERÍA\n• Programa base (incluye 1 carnero de Dall) · 2 cazadores × US$ 24.500: US$ 49.000\n• Oso grizzly adicional: US$ 9.750\nTotal cacería (simulador web): US$ 58.750\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-america/eeuu/eeuu-alaska-oso-kodiak-desde-el-barco/",
+  "errs": [],
+  "a": {
+   "total": "US$ 19.900",
+   "lines": [
+    [
+     "Cazador · 1 cazador × US$ 18.950",
+     "US$ 18.950"
+    ],
+    [
+     "Licencia general de caza",
+     "US$ 300"
+    ],
+    [
+     "Oso pardo",
+     "US$ 650"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Estados Unidos · Alaska: oso Kodiak desde el barco.\n\nCACERÍA\n• Cazador · 1 cazador × US$ 18.950: US$ 18.950\n• Licencia general de caza: US$ 300\n• Oso pardo: US$ 650\nTotal cacería (simulador web): US$ 19.900\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 39.800",
+   "lines": [
+    [
+     "Cazador · 2 cazadores × US$ 18.950",
+     "US$ 37.900"
+    ],
+    [
+     "Licencia general de caza × 2",
+     "US$ 600"
+    ],
+    [
+     "Oso pardo × 2",
+     "US$ 1.300"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Estados Unidos · Alaska: oso Kodiak desde el barco.\n\nCACERÍA\n• Cazador · 2 cazadores × US$ 18.950: US$ 37.900\n• Licencia general de caza × 2: US$ 600\n• Oso pardo × 2: US$ 1.300\nTotal cacería (simulador web): US$ 39.800\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/azerbaiyan/azerbaiyan-caucaso-tur/",
+  "errs": [],
+  "a": {
+   "total": "4.000 €",
+   "lines": [
+    [
+     "Tarifas por cazador (iguales en los tres destinos) · 1 cazador × 4.000 €",
+     "4.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Azerbaiyán · Tur del Cáucaso.\n\nCACERÍA\n• Tarifas por cazador (iguales en los tres destinos) · 1 cazador × 4.000 €: 4.000 €\nTotal cacería (simulador web): 4.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "11.200 €",
+   "lines": [
+    [
+     "Tarifas por cazador (iguales en los tres destinos) · 2 cazadores × 3.800 €",
+     "7.600 €"
+    ],
+    [
+     "Primer tur",
+     "3.600 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Azerbaiyán · Tur del Cáucaso.\n\nCACERÍA\n• Tarifas por cazador (iguales en los tres destinos) · 2 cazadores × 3.800 €: 7.600 €\n• Primer tur: 3.600 €\nTotal cacería (simulador web): 11.200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/iran/iran-batidas-jabali/",
+  "errs": [],
+  "a": {
+   "total": "4.400 €",
+   "lines": [
+    [
+     "5 días de caza · 2 cazadores × 2.200 €",
+     "4.400 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Irán · Batidas de jabalí.\n\nCACERÍA\n• 5 días de caza · 2 cazadores × 2.200 €: 4.400 €\nTotal cacería (simulador web): 4.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "7.190 €",
+   "lines": [
+    [
+     "5 días de caza · 3 cazadores × 2.200 €",
+     "6.600 €"
+    ],
+    [
+     "Macho, colmillo hasta 17,9 cm",
+     "590 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Irán · Batidas de jabalí.\n\nCACERÍA\n• 5 días de caza · 3 cazadores × 2.200 €: 6.600 €\n• Macho, colmillo hasta 17,9 cm: 590 €\nTotal cacería (simulador web): 7.190 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/kazakhstan/kazakhstan-ibex-zonas-premium/",
+  "errs": [],
+  "a": {
+   "total": "9.050 €",
+   "lines": [
+    [
+     "Cacería de íbice desde Almaty · 1 cazador × 3.600 €",
+     "3.600 €"
+    ],
+    [
+     "Íbice 110–120 cm",
+     "4.000 €"
+    ],
+    [
+     "Documentación (invitación, recepción, transporte y permiso de un rifle)",
+     "350 €"
+    ],
+    [
+     "Suplemento cazador individual",
+     "800 €"
+    ],
+    [
+     "Certificado veterinario",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Kazajistán · Íbice · zonas premium.\n\nCACERÍA\n• Cacería de íbice desde Almaty · 1 cazador × 3.600 €: 3.600 €\n• Íbice 110–120 cm: 4.000 €\n• Documentación (invitación, recepción, transporte y permiso de un rifle): 350 €\n• Suplemento cazador individual: 800 €\n• Certificado veterinario: 300 €\nTotal cacería (simulador web): 9.050 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Almaty · 1 persona: 600 € – 1.000 €\n• Propinas recomendadas · 1 cazador × 9 días: 360 € – 630 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "15.700 €",
+   "lines": [
+    [
+     "Cacería de íbice desde Almaty · 2 cazadores × 3.600 €",
+     "7.200 €"
+    ],
+    [
+     "Íbice hasta 110 cm",
+     "3.500 €"
+    ],
+    [
+     "Íbice 110–120 cm",
+     "4.000 €"
+    ],
+    [
+     "Documentación (invitación, recepción, transporte y permiso de un rifle) × 2",
+     "700 €"
+    ],
+    [
+     "Certificado veterinario",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Kazajistán · Íbice · zonas premium.\n\nCACERÍA\n• Cacería de íbice desde Almaty · 2 cazadores × 3.600 €: 7.200 €\n• Íbice hasta 110 cm: 3.500 €\n• Íbice 110–120 cm: 4.000 €\n• Documentación (invitación, recepción, transporte y permiso de un rifle) × 2: 700 €\n• Certificado veterinario: 300 €\nTotal cacería (simulador web): 15.700 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Almaty · 2 personas: 1.200 € – 2.000 €\n• Propinas recomendadas · 2 cazadores × 9 días: 720 € – 1.260 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/kazakhstan/kazakhstan-maral/",
+  "errs": [],
+  "a": {
+   "total": "US$ 16.200",
+   "lines": [
+    [
+     "12 días, 10 de caza de maral, 2×2 · 2 cazadores × US$ 5.400",
+     "US$ 10.800"
+    ],
+    [
+     "Hasta 12 kg",
+     "US$ 4.500"
+    ],
+    [
+     "Trámites cazador (invitación, permisos de armas y caza, tasa estatal, certificado veterinario, recepción y traslados en Almaty, intérprete) × 2",
+     "US$ 900"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Kazajistán · Maral.\n\nCACERÍA\n• 12 días, 10 de caza de maral, 2×2 · 2 cazadores × US$ 5.400: US$ 10.800\n• Hasta 12 kg: US$ 4.500\n• Trámites cazador (invitación, permisos de armas y caza, tasa estatal, certificado veterinario, recepción y traslados en Almaty, intérprete) × 2: US$ 900\nTotal cacería (simulador web): US$ 16.200\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Almaty · 2 personas: 1.200 € – 2.000 €\n• Propinas recomendadas · 2 cazadores × 12 días: 960 € – 1.680 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 26.550",
+   "lines": [
+    [
+     "12 días, 10 de caza de maral, 2×2 · 3 cazadores × US$ 5.400",
+     "US$ 16.200"
+    ],
+    [
+     "Hasta 12 kg × 2",
+     "US$ 9.000"
+    ],
+    [
+     "Trámites cazador (invitación, permisos de armas y caza, tasa estatal, certificado veterinario, recepción y traslados en Almaty, intérprete) × 3",
+     "US$ 1.350"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Kazajistán · Maral.\n\nCACERÍA\n• 12 días, 10 de caza de maral, 2×2 · 3 cazadores × US$ 5.400: US$ 16.200\n• Hasta 12 kg × 2: US$ 9.000\n• Trámites cazador (invitación, permisos de armas y caza, tasa estatal, certificado veterinario, recepción y traslados en Almaty, intérprete) × 3: US$ 1.350\nTotal cacería (simulador web): US$ 26.550\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Almaty · 3 personas: 1.800 € – 3.000 €\n• Propinas recomendadas · 3 cazadores × 12 días: 1.440 € – 2.520 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/kirguizia/kirguizia-ibex/",
+  "errs": [],
+  "a": {
+   "total": "5.150 €",
+   "lines": [
+    [
+     "Programa desde Bishkek, 7 días de caza, 1 íbex incluido · 1 cazador × 4.900 €",
+     "4.900 €"
+    ],
+    [
+     "Gestión y documentación (invitación, aeropuerto, licencias, importación de armas)",
+     "250 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Kirguizia · Íbex.\n\nCACERÍA\n• Programa desde Bishkek, 7 días de caza, 1 íbex incluido · 1 cazador × 4.900 €: 4.900 €\n• Gestión y documentación (invitación, aeropuerto, licencias, importación de armas): 250 €\nTotal cacería (simulador web): 5.150 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "12.500 €",
+   "lines": [
+    [
+     "Programa desde Bishkek, 7 días de caza, 1 íbex incluido · 2 cazadores × 4.900 €",
+     "9.800 €"
+    ],
+    [
+     "Segundo íbex",
+     "2.200 €"
+    ],
+    [
+     "Gestión y documentación (invitación, aeropuerto, licencias, importación de armas) × 2",
+     "500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Kirguizia · Íbex.\n\nCACERÍA\n• Programa desde Bishkek, 7 días de caza, 1 íbex incluido · 2 cazadores × 4.900 €: 9.800 €\n• Segundo íbex: 2.200 €\n• Gestión y documentación (invitación, aeropuerto, licencias, importación de armas) × 2: 500 €\nTotal cacería (simulador web): 12.500 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/kirguizia/kirguizia-marco-polo/",
+  "errs": [],
+  "a": {
+   "total": "20.400 €",
+   "lines": [
+    [
+     "Programa desde Bishkek, 1 Marco Polo incluido · 1 cazador × 20.000 €",
+     "20.000 €"
+    ],
+    [
+     "Gestión y documentación",
+     "250 €"
+    ],
+    [
+     "CITES y documentación de exportación",
+     "150 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Kirguizia · Marco Polo.\n\nCACERÍA\n• Programa desde Bishkek, 1 Marco Polo incluido · 1 cazador × 20.000 €: 20.000 €\n• Gestión y documentación: 250 €\n• CITES y documentación de exportación: 150 €\nTotal cacería (simulador web): 20.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "60.950 €",
+   "lines": [
+    [
+     "Programa desde Bishkek, 1 Marco Polo incluido · 2 cazadores × 20.000 €",
+     "40.000 €"
+    ],
+    [
+     "Segundo Marco Polo",
+     "20.000 €"
+    ],
+    [
+     "Gestión y documentación × 2",
+     "500 €"
+    ],
+    [
+     "CITES y documentación de exportación × 3",
+     "450 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Kirguizia · Marco Polo.\n\nCACERÍA\n• Programa desde Bishkek, 1 Marco Polo incluido · 2 cazadores × 20.000 €: 40.000 €\n• Segundo Marco Polo: 20.000 €\n• Gestión y documentación × 2: 500 €\n• CITES y documentación de exportación × 3: 450 €\nTotal cacería (simulador web): 60.950 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/mongolia/mongolia-batidas-de-lobos/",
+  "errs": [],
+  "a": {
+   "total": "US$ 4.300",
+   "lines": [
+    [
+     "Lobo 1×1 (1 lobo incluido) · 1 cazador × US$ 4.300",
+     "US$ 4.300"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mongolia · Batidas de lobos.\n\nCACERÍA\n• Lobo 1×1 (1 lobo incluido) · 1 cazador × US$ 4.300: US$ 4.300\nTotal cacería (simulador web): US$ 4.300\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 9.500",
+   "lines": [
+    [
+     "Lobo 1×1 (1 lobo incluido) · 2 cazadores × US$ 4.300",
+     "US$ 8.600"
+    ],
+    [
+     "Lobo adicional",
+     "US$ 900"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mongolia · Batidas de lobos.\n\nCACERÍA\n• Lobo 1×1 (1 lobo incluido) · 2 cazadores × US$ 4.300: US$ 8.600\n• Lobo adicional: US$ 900\nTotal cacería (simulador web): US$ 9.500\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/mongolia/mongolia-corzo-siberiano/",
+  "errs": [],
+  "a": {
+   "total": "US$ 5.000",
+   "lines": [
+    [
+     "Caza 1×1 (1 corzo incluido) · 1 cazador × US$ 5.000",
+     "US$ 5.000"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mongolia · Corzo siberiano.\n\nCACERÍA\n• Caza 1×1 (1 corzo incluido) · 1 cazador × US$ 5.000: US$ 5.000\nTotal cacería (simulador web): US$ 5.000\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 11.300",
+   "lines": [
+    [
+     "Caza 1×1 (1 corzo incluido) · 2 cazadores × US$ 5.000",
+     "US$ 10.000"
+    ],
+    [
+     "Corzo adicional",
+     "US$ 1.300"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mongolia · Corzo siberiano.\n\nCACERÍA\n• Caza 1×1 (1 corzo incluido) · 2 cazadores × US$ 5.000: US$ 10.000\n• Corzo adicional: US$ 1.300\nTotal cacería (simulador web): US$ 11.300\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/mongolia/mongolia-ibex/",
+  "errs": [],
+  "a": {
+   "total": "US$ 6.950",
+   "lines": [
+    [
+     "Íbex del Altái · 1×1 (1 íbex incluido) · 1 cazador × US$ 6.950",
+     "US$ 6.950"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mongolia · Íbex del Altái y del Gobi.\n\nCACERÍA\n• Íbex del Altái · 1×1 (1 íbex incluido) · 1 cazador × US$ 6.950: US$ 6.950\nTotal cacería (simulador web): US$ 6.950\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 15.600",
+   "lines": [
+    [
+     "Íbex del Altái · 1×1 (1 íbex incluido) · 2 cazadores × US$ 6.950",
+     "US$ 13.900"
+    ],
+    [
+     "Íbex adicional",
+     "US$ 1.700"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Mongolia · Íbex del Altái y del Gobi.\n\nCACERÍA\n• Íbex del Altái · 1×1 (1 íbex incluido) · 2 cazadores × US$ 6.950: US$ 13.900\n• Íbex adicional: US$ 1.700\nTotal cacería (simulador web): US$ 15.600\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/rusia/rusia-caucaso-tur/",
+  "errs": [],
+  "a": {
+   "total": "4.000 €",
+   "lines": [
+    [
+     "Tarifas por cazador · 1 cazador × 4.000 €",
+     "4.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Tur del Cáucaso.\n\nCACERÍA\n• Tarifas por cazador · 1 cazador × 4.000 €: 4.000 €\nTotal cacería (simulador web): 4.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "11.200 €",
+   "lines": [
+    [
+     "Tarifas por cazador · 2 cazadores × 3.800 €",
+     "7.600 €"
+    ],
+    [
+     "Primer tur",
+     "3.600 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Tur del Cáucaso.\n\nCACERÍA\n• Tarifas por cazador · 2 cazadores × 3.800 €: 7.600 €\n• Primer tur: 3.600 €\nTotal cacería (simulador web): 11.200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/rusia/rusia-siberia-black-grizzly/",
+  "errs": [],
+  "a": {
+   "total": "7.900 €",
+   "lines": [
+    [
+     "Grizzly negro (7 días, 1 oso incluido) · 1 cazador × 7.900 €",
+     "7.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Grizzly negro de Siberia.\n\nCACERÍA\n• Grizzly negro (7 días, 1 oso incluido) · 1 cazador × 7.900 €: 7.900 €\nTotal cacería (simulador web): 7.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "19.300 €",
+   "lines": [
+    [
+     "Grizzly negro (7 días, 1 oso incluido) · 2 cazadores × 7.900 €",
+     "15.800 €"
+    ],
+    [
+     "Oso negro del Himalaya",
+     "3.500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Grizzly negro de Siberia.\n\nCACERÍA\n• Grizzly negro (7 días, 1 oso incluido) · 2 cazadores × 7.900 €: 15.800 €\n• Oso negro del Himalaya: 3.500 €\nTotal cacería (simulador web): 19.300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/rusia/rusia-siberia-oso-negro-en-la-osera/",
+  "errs": [],
+  "a": {
+   "total": "5.900 €",
+   "lines": [
+    [
+     "6 días de viaje, 3 de caza · 1 cazador × 5.900 €",
+     "5.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Oso negro del Himalaya en la osera.\n\nCACERÍA\n• 6 días de viaje, 3 de caza · 1 cazador × 5.900 €: 5.900 €\nTotal cacería (simulador web): 5.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "11.800 €",
+   "lines": [
+    [
+     "6 días de viaje, 3 de caza · 2 cazadores × 5.900 €",
+     "11.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Oso negro del Himalaya en la osera.\n\nCACERÍA\n• 6 días de viaje, 3 de caza · 2 cazadores × 5.900 €: 11.800 €\nTotal cacería (simulador web): 11.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/rusia/rusia-siberia-oso-pardo-desde-el-barco/",
+  "errs": [],
+  "a": {
+   "total": "11.650 €",
+   "lines": [
+    [
+     "Precios (7 días de caza, 1 oso incluido) · 1 cazador × 11.500 €",
+     "11.500 €"
+    ],
+    [
+     "Preparación de trofeos",
+     "150 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Oso pardo siberiano desde el barco.\n\nCACERÍA\n• Precios (7 días de caza, 1 oso incluido) · 1 cazador × 11.500 €: 11.500 €\n• Preparación de trofeos: 150 €\nTotal cacería (simulador web): 11.650 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "18.450 €",
+   "lines": [
+    [
+     "Precios (7 días de caza, 1 oso incluido) · 2 cazadores × 8.500 €",
+     "17.000 €"
+    ],
+    [
+     "Foca del Baikal",
+     "1.000 €"
+    ],
+    [
+     "Preparación de trofeos × 3",
+     "450 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Oso pardo siberiano desde el barco.\n\nCACERÍA\n• Precios (7 días de caza, 1 oso incluido) · 2 cazadores × 8.500 €: 17.000 €\n• Foca del Baikal: 1.000 €\n• Preparación de trofeos × 3: 450 €\nTotal cacería (simulador web): 18.450 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/rusia/rusia-siberia-oso-pardo-en-la-cueva/",
+  "errs": [],
+  "a": {
+   "total": "6.900 €",
+   "lines": [
+    [
+     "5 días de caza, 1 oso incluido · 1 cazador × 6.900 €",
+     "6.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Oso pardo en la cueva.\n\nCACERÍA\n• 5 días de caza, 1 oso incluido · 1 cazador × 6.900 €: 6.900 €\nTotal cacería (simulador web): 6.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "13.800 €",
+   "lines": [
+    [
+     "5 días de caza, 1 oso incluido · 2 cazadores × 6.900 €",
+     "13.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Oso pardo en la cueva.\n\nCACERÍA\n• 5 días de caza, 1 oso incluido · 2 cazadores × 6.900 €: 13.800 €\nTotal cacería (simulador web): 13.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/rusia/rusia-siberia-oso-pardo-espera-y-rececho/",
+  "errs": [],
+  "a": {
+   "total": "8.450 €",
+   "lines": [
+    [
+     "Oso pardo siberiano · 1 cazador × 8.300 €",
+     "8.300 €"
+    ],
+    [
+     "Preparación de trofeos",
+     "150 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Oso pardo en espera y rececho.\n\nCACERÍA\n• Oso pardo siberiano · 1 cazador × 8.300 €: 8.300 €\n• Preparación de trofeos: 150 €\nTotal cacería (simulador web): 8.450 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "19.250 €",
+   "lines": [
+    [
+     "Oso pardo siberiano · 2 cazadores × 8.300 €",
+     "16.600 €"
+    ],
+    [
+     "Opcional: urogallo (dos especies, Buriatia) y gallo lira",
+     "2.200 €"
+    ],
+    [
+     "Preparación de trofeos × 3",
+     "450 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rusia · Oso pardo en espera y rececho.\n\nCACERÍA\n• Oso pardo siberiano · 2 cazadores × 8.300 €: 16.600 €\n• Opcional: urogallo (dos especies, Buriatia) y gallo lira: 2.200 €\n• Preparación de trofeos × 3: 450 €\nTotal cacería (simulador web): 19.250 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/tayikistan/tayikistan-grandes-cochinos/",
+  "errs": [],
+  "a": {
+   "total": "1.780 €",
+   "lines": [
+    [
+     "5 días de caza · 1 cazador × 1.400 €",
+     "1.400 €"
+    ],
+    [
+     "Un solo cazador",
+     "280 €"
+    ],
+    [
+     "Traslado al área de caza",
+     "100 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Tayikistán · Grandes cochinos en rececho y espera.\n\nCACERÍA\n• 5 días de caza · 1 cazador × 1.400 €: 1.400 €\n• Un solo cazador: 280 €\n• Traslado al área de caza: 100 €\nTotal cacería (simulador web): 1.780 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.200 €",
+   "lines": [
+    [
+     "5 días de caza · 2 cazadores × 1.400 €",
+     "2.800 €"
+    ],
+    [
+     "Hembras y machos de menos de 140 mm",
+     "200 €"
+    ],
+    [
+     "Traslado al área de caza × 2",
+     "200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Tayikistán · Grandes cochinos en rececho y espera.\n\nCACERÍA\n• 5 días de caza · 2 cazadores × 1.400 €: 2.800 €\n• Hembras y machos de menos de 140 mm: 200 €\n• Traslado al área de caza × 2: 200 €\nTotal cacería (simulador web): 3.200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/tayikistan/tayikistan-ibex/",
+  "errs": [],
+  "a": {
+   "total": "6.900 €",
+   "lines": [
+    [
+     "Caza, 9 días (7 de caza) · 1 cazador × 3.000 €",
+     "3.000 €"
+    ],
+    [
+     "Íbex",
+     "3.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Tayikistán · Íbex.\n\nCACERÍA\n• Caza, 9 días (7 de caza) · 1 cazador × 3.000 €: 3.000 €\n• Íbex: 3.900 €\nTotal cacería (simulador web): 6.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "13.800 €",
+   "lines": [
+    [
+     "Caza, 9 días (7 de caza) · 2 cazadores × 3.000 €",
+     "6.000 €"
+    ],
+    [
+     "Íbex × 2",
+     "7.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Tayikistán · Íbex.\n\nCACERÍA\n• Caza, 9 días (7 de caza) · 2 cazadores × 3.000 €: 6.000 €\n• Íbex × 2: 7.800 €\nTotal cacería (simulador web): 13.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/tayikistan/tayikistan-marco-polo/",
+  "errs": [],
+  "a": {
+   "total": "38.000 €",
+   "lines": [
+    [
+     "Caza · 1 cazador × 20.000 €",
+     "20.000 €"
+    ],
+    [
+     "Marco Polo (unas 55 pulgadas)",
+     "18.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Tayikistán · Marco Polo.\n\nCACERÍA\n• Caza · 1 cazador × 20.000 €: 20.000 €\n• Marco Polo (unas 55 pulgadas): 18.000 €\nTotal cacería (simulador web): 38.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "76.000 €",
+   "lines": [
+    [
+     "Caza · 2 cazadores × 20.000 €",
+     "40.000 €"
+    ],
+    [
+     "Marco Polo (unas 55 pulgadas) × 2",
+     "36.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Tayikistán · Marco Polo.\n\nCACERÍA\n• Caza · 2 cazadores × 20.000 €: 40.000 €\n• Marco Polo (unas 55 pulgadas) × 2: 36.000 €\nTotal cacería (simulador web): 76.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/turquia/turquia-batidas-jabali-caza-en-reservas/",
+  "errs": [],
+  "a": {
+   "total": "36.000 €",
+   "lines": [
+    [
+     "Batidas 4 días · 5 noches · 8 cazadores × 4.390 €",
+     "35.120 €"
+    ],
+    [
+     "Documentación de caza × 8",
+     "640 €"
+    ],
+    [
+     "Importación de rifle × 8",
+     "240 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Batidas de jabalí en reservas.\n\nCACERÍA\n• Batidas 4 días · 5 noches · 8 cazadores × 4.390 €: 35.120 €\n• Documentación de caza × 8: 640 €\n• Importación de rifle × 8: 240 €\nTotal cacería (simulador web): 36.000 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 8 personas: 1.600 € – 3.600 €\n• Propinas recomendadas para ojeadores × 8: 1.360 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "39.090 €",
+   "lines": [
+    [
+     "Batidas 4 días · 5 noches · 9 cazadores × 4.190 €",
+     "37.710 €"
+    ],
+    [
+     "Macho de 20 a 23,9 cm",
+     "390 €"
+    ],
+    [
+     "Documentación de caza × 9",
+     "720 €"
+    ],
+    [
+     "Importación de rifle × 9",
+     "270 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Batidas de jabalí en reservas.\n\nCACERÍA\n• Batidas 4 días · 5 noches · 9 cazadores × 4.190 €: 37.710 €\n• Macho de 20 a 23,9 cm: 390 €\n• Documentación de caza × 9: 720 €\n• Importación de rifle × 9: 270 €\nTotal cacería (simulador web): 39.090 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 9 personas: 1.800 € – 4.050 €\n• Propinas recomendadas para ojeadores × 9: 1.530 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/turquia/turquia-ciervo-de-anatolia/",
+  "errs": [],
+  "a": {
+   "total": "9.580 €",
+   "lines": [
+    [
+     "Servicio de caza · 1 cazador × 2.950 €",
+     "2.950 €"
+    ],
+    [
+     "Trofeo hasta 10 kg",
+     "6.500 €"
+    ],
+    [
+     "Solo cráneo",
+     "130 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Ciervo de Anatolia.\n\nCACERÍA\n• Servicio de caza · 1 cazador × 2.950 €: 2.950 €\n• Trofeo hasta 10 kg: 6.500 €\n• Solo cráneo: 130 €\nTotal cacería (simulador web): 9.580 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 1 persona: 200 € – 450 €\n• Propinas recomendadas · 1 cazador × 5 días: 150 € – 300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "19.160 €",
+   "lines": [
+    [
+     "Servicio de caza · 2 cazadores × 2.950 €",
+     "5.900 €"
+    ],
+    [
+     "Trofeo hasta 10 kg × 2",
+     "13.000 €"
+    ],
+    [
+     "Solo cráneo × 2",
+     "260 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Ciervo de Anatolia.\n\nCACERÍA\n• Servicio de caza · 2 cazadores × 2.950 €: 5.900 €\n• Trofeo hasta 10 kg × 2: 13.000 €\n• Solo cráneo × 2: 260 €\nTotal cacería (simulador web): 19.160 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 2 personas: 400 € – 900 €\n• Propinas recomendadas · 2 cazadores × 5 días: 300 € – 600 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/turquia/turquia-ibex-bezoar/",
+  "errs": [],
+  "a": {
+   "total": "19.250 €",
+   "lines": [
+    [
+     "Programa de 6 noches y 5 días de caza (al reservar) · 1 cazador × 4.000 €",
+     "4.000 €"
+    ],
+    [
+     "Íbex (al terminar la caza)",
+     "15.000 €"
+    ],
+    [
+     "Preparación del trofeo",
+     "250 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Íbex bezoar.\n\nCACERÍA\n• Programa de 6 noches y 5 días de caza (al reservar) · 1 cazador × 4.000 €: 4.000 €\n• Íbex (al terminar la caza): 15.000 €\n• Preparación del trofeo: 250 €\nTotal cacería (simulador web): 19.250 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 1 persona: 200 € – 450 €\n• Propinas recomendadas · 1 cazador × 6 días: 180 € – 360 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "38.500 €",
+   "lines": [
+    [
+     "Programa de 6 noches y 5 días de caza (al reservar) · 2 cazadores × 4.000 €",
+     "8.000 €"
+    ],
+    [
+     "Íbex (al terminar la caza) × 2",
+     "30.000 €"
+    ],
+    [
+     "Preparación del trofeo × 2",
+     "500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Íbex bezoar.\n\nCACERÍA\n• Programa de 6 noches y 5 días de caza (al reservar) · 2 cazadores × 4.000 €: 8.000 €\n• Íbex (al terminar la caza) × 2: 30.000 €\n• Preparación del trofeo × 2: 500 €\nTotal cacería (simulador web): 38.500 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 2 personas: 400 € – 900 €\n• Propinas recomendadas · 2 cazadores × 6 días: 360 € – 720 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/turquia/turquia-jabali-caza-mixta/",
+  "errs": [],
+  "a": {
+   "total": "12.100 €",
+   "lines": [
+    [
+     "Por cazador · 5 noches, 4 días, batidas y 3-4 recechos nocturnos (grupo de 4 a 6) · 4 cazadores × 2.990 €",
+     "11.960 €"
+    ],
+    [
+     "Tasas de aeropuerto e importación de armas × 4",
+     "140 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Jabalí: batida y rececho nocturno.\n\nCACERÍA\n• Por cazador · 5 noches, 4 días, batidas y 3-4 recechos nocturnos (grupo de 4 a 6) · 4 cazadores × 2.990 €: 11.960 €\n• Tasas de aeropuerto e importación de armas × 4: 140 €\nTotal cacería (simulador web): 12.100 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 4 personas: 800 € – 1.800 €\n• Propina a los ojeadores, por cazador (recomendada) × 4: 680 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "16.055 €",
+   "lines": [
+    [
+     "Por cazador · 5 noches, 4 días, batidas y 3-4 recechos nocturnos (grupo de 4 a 6) · 5 cazadores × 2.990 €",
+     "14.950 €"
+    ],
+    [
+     "Batida: machos de más de 19 cm",
+     "890 €"
+    ],
+    [
+     "Tasas de aeropuerto e importación de armas × 5",
+     "175 €"
+    ],
+    [
+     "Preparación de colmillos, por jabalí",
+     "40 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Jabalí: batida y rececho nocturno.\n\nCACERÍA\n• Por cazador · 5 noches, 4 días, batidas y 3-4 recechos nocturnos (grupo de 4 a 6) · 5 cazadores × 2.990 €: 14.950 €\n• Batida: machos de más de 19 cm: 890 €\n• Tasas de aeropuerto e importación de armas × 5: 175 €\n• Preparación de colmillos, por jabalí: 40 €\nTotal cacería (simulador web): 16.055 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 5 personas: 1.000 € – 2.250 €\n• Propina a los ojeadores, por cazador (recomendada) × 5: 850 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/turquia/turquia-jabali-paquetes-caza-nocturna/",
+  "errs": [],
+  "a": {
+   "total": "6.750 €",
+   "lines": [
+    [
+     "Paquete 1 · 6 jabalíes, 5 días con 4 jornadas de caza · 1 cazador × 6.750 €",
+     "6.750 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Jabalí: programa estándar de caza nocturna.\n\nCACERÍA\n• Paquete 1 · 6 jabalíes, 5 días con 4 jornadas de caza · 1 cazador × 6.750 €: 6.750 €\nTotal cacería (simulador web): 6.750 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 1 persona: 200 € – 450 €\n• Propinas (60 € por jabalí) × 6: 360 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "14.500 €",
+   "lines": [
+    [
+     "Paquete 1 · 6 jabalíes, 5 días con 4 jornadas de caza · 2 cazadores × 6.750 €",
+     "13.500 €"
+    ],
+    [
+     "Jabalí adicional con colmillos de 20 cm o más",
+     "1.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Jabalí: programa estándar de caza nocturna.\n\nCACERÍA\n• Paquete 1 · 6 jabalíes, 5 días con 4 jornadas de caza · 2 cazadores × 6.750 €: 13.500 €\n• Jabalí adicional con colmillos de 20 cm o más: 1.000 €\nTotal cacería (simulador web): 14.500 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 2 personas: 400 € – 900 €\n• Propinas (60 € por jabalí) × 13: 780 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/turquia/turquia-jabali-vip-caza-nocturna/",
+  "errs": [],
+  "a": {
+   "total": "8.370 €",
+   "lines": [
+    [
+     "1×1 · un guía por cazador · 1 cazador × 750 €",
+     "750 €"
+    ],
+    [
+     "Macho de 20 a 24 cm × 6",
+     "7.140 €"
+    ],
+    [
+     "Documentación de caza",
+     "80 €"
+    ],
+    [
+     "Importación de armas",
+     "40 €"
+    ],
+    [
+     "Preparación de colmillos × 6",
+     "360 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Jabalí VIP · caza nocturna.\n\nCACERÍA\n• 1×1 · un guía por cazador · 1 cazador × 750 €: 750 €\n• Macho de 20 a 24 cm × 6: 7.140 €\n• Documentación de caza: 80 €\n• Importación de armas: 40 €\n• Preparación de colmillos × 6: 360 €\nTotal cacería (simulador web): 8.370 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 1 persona: 200 € – 450 €\n• Propinas (60 € por jabalí) × 6: 360 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "17.990 €",
+   "lines": [
+    [
+     "1×1 · un guía por cazador · 2 cazadores × 750 €",
+     "1.500 €"
+    ],
+    [
+     "Macho de 20 a 24 cm × 13",
+     "15.470 €"
+    ],
+    [
+     "Documentación de caza × 2",
+     "160 €"
+    ],
+    [
+     "Importación de armas × 2",
+     "80 €"
+    ],
+    [
+     "Preparación de colmillos × 13",
+     "780 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Jabalí VIP · caza nocturna.\n\nCACERÍA\n• 1×1 · un guía por cazador · 2 cazadores × 750 €: 1.500 €\n• Macho de 20 a 24 cm × 13: 15.470 €\n• Documentación de caza × 2: 160 €\n• Importación de armas × 2: 80 €\n• Preparación de colmillos × 13: 780 €\nTotal cacería (simulador web): 17.990 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 2 personas: 400 € – 900 €\n• Propinas (60 € por jabalí) × 13: 780 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/en/caza-en-asia/turquia/turquia-jabali-vip-caza-nocturna/",
+  "errs": [],
+  "a": {
+   "total": "€8,370",
+   "lines": [
+    [
+     "1x1 · one guide per hunter · 1 hunter × €750",
+     "€750"
+    ],
+    [
+     "Male of 20 to 24 cm × 6",
+     "€7,140"
+    ],
+    [
+     "Hunting paperwork",
+     "€80"
+    ],
+    [
+     "Firearm import",
+     "€40"
+    ],
+    [
+     "Tusk preparation × 6",
+     "€360"
+    ]
+   ],
+   "wa": "Hello, I'm interested in the Turquía · Jabalí VIP · caza nocturna programme.\n\nHUNT\n• 1x1 · one guide per hunter · 1 hunter × €750: €750\n• Male of 20 to 24 cm × 6: €7,140\n• Hunting paperwork: €80\n• Firearm import: €40\n• Tusk preparation × 6: €360\nHunt total (website calculator): €8,370\n\nEXTRA COSTS (approx.)\n• Flights Madrid – Istanbul / Antalya · 1 person: €200 – €450\n• Tips (€60 per boar) × 6: €360\n\nCould you confirm the price, dates and availability?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "€17,990",
+   "lines": [
+    [
+     "1x1 · one guide per hunter · 2 hunters × €750",
+     "€1,500"
+    ],
+    [
+     "Male of 20 to 24 cm × 13",
+     "€15,470"
+    ],
+    [
+     "Hunting paperwork × 2",
+     "€160"
+    ],
+    [
+     "Firearm import × 2",
+     "€80"
+    ],
+    [
+     "Tusk preparation × 13",
+     "€780"
+    ]
+   ],
+   "wa": "Hello, I'm interested in the Turquía · Jabalí VIP · caza nocturna programme.\n\nHUNT\n• 1x1 · one guide per hunter · 2 hunters × €750: €1,500\n• Male of 20 to 24 cm × 13: €15,470\n• Hunting paperwork × 2: €160\n• Firearm import × 2: €80\n• Tusk preparation × 13: €780\nHunt total (website calculator): €17,990\n\nEXTRA COSTS (approx.)\n• Flights Madrid – Istanbul / Antalya · 2 people: €400 – €900\n• Tips (€60 per boar) × 13: €780\n\nCould you confirm the price, dates and availability?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/de/caza-en-asia/turquia/turquia-jabali-vip-caza-nocturna/",
+  "errs": [],
+  "a": {
+   "total": "8.370 €",
+   "lines": [
+    [
+     "1x1 · ein Jagdführer pro Jäger · 1 Jäger × 750 €",
+     "750 €"
+    ],
+    [
+     "Keiler von 20 bis 24 cm × 6",
+     "7.140 €"
+    ],
+    [
+     "Jagddokumente",
+     "80 €"
+    ],
+    [
+     "Waffeneinfuhr",
+     "40 €"
+    ],
+    [
+     "Präparation der Waffen × 6",
+     "360 €"
+    ]
+   ],
+   "wa": "Hallo, ich interessiere mich für das Programm Turquía · Jabalí VIP · caza nocturna.\n\nJAGD\n• 1x1 · ein Jagdführer pro Jäger · 1 Jäger × 750 €: 750 €\n• Keiler von 20 bis 24 cm × 6: 7.140 €\n• Jagddokumente: 80 €\n• Waffeneinfuhr: 40 €\n• Präparation der Waffen × 6: 360 €\nJagd gesamt (Rechner auf der Website): 8.370 €\n\nNEBENKOSTEN (ca.)\n• Flüge Madrid – Istanbul / Antalya · 1 Person: 200 € – 450 €\n• Trinkgelder (60 € pro Keiler) × 6: 360 €\n\nKönnen Sie mir Preis, Termine und Verfügbarkeit bestätigen?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "17.990 €",
+   "lines": [
+    [
+     "1x1 · ein Jagdführer pro Jäger · 2 Jäger × 750 €",
+     "1.500 €"
+    ],
+    [
+     "Keiler von 20 bis 24 cm × 13",
+     "15.470 €"
+    ],
+    [
+     "Jagddokumente × 2",
+     "160 €"
+    ],
+    [
+     "Waffeneinfuhr × 2",
+     "80 €"
+    ],
+    [
+     "Präparation der Waffen × 13",
+     "780 €"
+    ]
+   ],
+   "wa": "Hallo, ich interessiere mich für das Programm Turquía · Jabalí VIP · caza nocturna.\n\nJAGD\n• 1x1 · ein Jagdführer pro Jäger · 2 Jäger × 750 €: 1.500 €\n• Keiler von 20 bis 24 cm × 13: 15.470 €\n• Jagddokumente × 2: 160 €\n• Waffeneinfuhr × 2: 80 €\n• Präparation der Waffen × 13: 780 €\nJagd gesamt (Rechner auf der Website): 17.990 €\n\nNEBENKOSTEN (ca.)\n• Flüge Madrid – Istanbul / Antalya · 2 Personen: 400 € – 900 €\n• Trinkgelder (60 € pro Keiler) × 13: 780 €\n\nKönnen Sie mir Preis, Termine und Verfügbarkeit bestätigen?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/sw/caza-en-asia/turquia/turquia-jabali-vip-caza-nocturna/",
+  "errs": [],
+  "a": {
+   "total": "€8,370",
+   "lines": [
+    [
+     "1x1 · kiongozi mmoja kwa kila mwindaji · 1 mwindaji × €750",
+     "€750"
+    ],
+    [
+     "Dume wa sm 20 hadi 24 × 6",
+     "€7,140"
+    ],
+    [
+     "Makaratasi ya uwindaji",
+     "€80"
+    ],
+    [
+     "Kuingiza bunduki",
+     "€40"
+    ],
+    [
+     "Kuandaa meno × 6",
+     "€360"
+    ]
+   ],
+   "wa": "Habari, ninavutiwa na programu Turquía · Jabalí VIP · caza nocturna.\n\nUWINDAJI\n• 1x1 · kiongozi mmoja kwa kila mwindaji · 1 mwindaji × €750: €750\n• Dume wa sm 20 hadi 24 × 6: €7,140\n• Makaratasi ya uwindaji: €80\n• Kuingiza bunduki: €40\n• Kuandaa meno × 6: €360\nJumla ya uwindaji (kikokotoo cha tovuti): €8,370\n\nGHARAMA ZA ZIADA (takriban)\n• Ndege Madrid – Istanbul / Antalya · 1 mtu: €200 – €450\n• Bakshishi (€60 kwa kila nguruwe) × 6: €360\n\nMnaweza kuthibitisha bei, tarehe na nafasi?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "€17,990",
+   "lines": [
+    [
+     "1x1 · kiongozi mmoja kwa kila mwindaji · 2 wawindaji × €750",
+     "€1,500"
+    ],
+    [
+     "Dume wa sm 20 hadi 24 × 13",
+     "€15,470"
+    ],
+    [
+     "Makaratasi ya uwindaji × 2",
+     "€160"
+    ],
+    [
+     "Kuingiza bunduki × 2",
+     "€80"
+    ],
+    [
+     "Kuandaa meno × 13",
+     "€780"
+    ]
+   ],
+   "wa": "Habari, ninavutiwa na programu Turquía · Jabalí VIP · caza nocturna.\n\nUWINDAJI\n• 1x1 · kiongozi mmoja kwa kila mwindaji · 2 wawindaji × €750: €1,500\n• Dume wa sm 20 hadi 24 × 13: €15,470\n• Makaratasi ya uwindaji × 2: €160\n• Kuingiza bunduki × 2: €80\n• Kuandaa meno × 13: €780\nJumla ya uwindaji (kikokotoo cha tovuti): €17,990\n\nGHARAMA ZA ZIADA (takriban)\n• Ndege Madrid – Istanbul / Antalya · 2 watu: €400 – €900\n• Bakshishi (€60 kwa kila nguruwe) × 13: €780\n\nMnaweza kuthibitisha bei, tarehe na nafasi?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-asia/turquia/turquia-jabalies-y-pesca-de-atunes/",
+  "errs": [],
+  "a": {
+   "total": "8.130 €",
+   "lines": [
+    [
+     "1×1 · un guía por cazador · 1 cazador × 750 €",
+     "750 €"
+    ],
+    [
+     "De 20 a 24 cm × 6",
+     "7.140 €"
+    ],
+    [
+     "Taxidermia por trofeo × 6",
+     "240 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Caza de jabalíes y pesca de atunes.\n\nCACERÍA\n• 1×1 · un guía por cazador · 1 cazador × 750 €: 750 €\n• De 20 a 24 cm × 6: 7.140 €\n• Taxidermia por trofeo × 6: 240 €\nTotal cacería (simulador web): 8.130 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 1 persona: 200 € – 450 €\n• Propinas recomendadas · 1 cazador × 5 días: 150 € – 300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "17.490 €",
+   "lines": [
+    [
+     "1×1 · un guía por cazador · 2 cazadores × 750 €",
+     "1.500 €"
+    ],
+    [
+     "De 20 a 24 cm × 13",
+     "15.470 €"
+    ],
+    [
+     "Taxidermia por trofeo × 13",
+     "520 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Turquía · Caza de jabalíes y pesca de atunes.\n\nCACERÍA\n• 1×1 · un guía por cazador · 2 cazadores × 750 €: 1.500 €\n• De 20 a 24 cm × 13: 15.470 €\n• Taxidermia por trofeo × 13: 520 €\nTotal cacería (simulador web): 17.490 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Estambul / Antalya · 2 personas: 400 € – 900 €\n• Propinas recomendadas · 2 cazadores × 5 días: 300 € – 600 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/austria/austria-programa-general/",
+  "errs": [],
+  "a": {
+   "total": "900 €",
+   "lines": [
+    [
+     "4 días de estancia y 3 de caza · 1 cazador × 900 €",
+     "900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Austria · Programa general.\n\nCACERÍA\n• 4 días de estancia y 3 de caza · 1 cazador × 900 €: 900 €\nTotal cacería (simulador web): 900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.900 €",
+   "lines": [
+    [
+     "4 días de estancia y 3 de caza · 2 cazadores × 900 €",
+     "1.800 €"
+    ],
+    [
+     "Hasta 6 kg",
+     "2.100 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Austria · Programa general.\n\nCACERÍA\n• 4 días de estancia y 3 de caza · 2 cazadores × 900 €: 1.800 €\n• Hasta 6 kg: 2.100 €\nTotal cacería (simulador web): 3.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/bielorrusia/bielorrusia-alce/",
+  "errs": [],
+  "a": {
+   "total": "6.330 €",
+   "lines": [
+    [
+     "Grupo de 3-4 cazadores, por persona (4 días de caza, 5 noches) · 3 cazadores × 1.800 €",
+     "5.400 €"
+    ],
+    [
+     "Traslado al cazadero × 3",
+     "480 €"
+    ],
+    [
+     "Documentación × 3",
+     "450 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bielorrusia · Alce europeo.\n\nCACERÍA\n• Grupo de 3-4 cazadores, por persona (4 días de caza, 5 noches) · 3 cazadores × 1.800 €: 5.400 €\n• Traslado al cazadero × 3: 480 €\n• Documentación × 3: 450 €\nTotal cacería (simulador web): 6.330 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "10.910 €",
+   "lines": [
+    [
+     "Grupo de 3-4 cazadores, por persona (4 días de caza, 5 noches) · 4 cazadores × 1.800 €",
+     "7.200 €"
+    ],
+    [
+     "Macho hasta 6,99 kg",
+     "2.300 €"
+    ],
+    [
+     "Traslado al cazadero × 4",
+     "640 €"
+    ],
+    [
+     "Documentación × 4",
+     "600 €"
+    ],
+    [
+     "Certificado veterinario",
+     "80 €"
+    ],
+    [
+     "Primera preparación del cráneo",
+     "90 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bielorrusia · Alce europeo.\n\nCACERÍA\n• Grupo de 3-4 cazadores, por persona (4 días de caza, 5 noches) · 4 cazadores × 1.800 €: 7.200 €\n• Macho hasta 6,99 kg: 2.300 €\n• Traslado al cazadero × 4: 640 €\n• Documentación × 4: 600 €\n• Certificado veterinario: 80 €\n• Primera preparación del cráneo: 90 €\nTotal cacería (simulador web): 10.910 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/bielorrusia/bielorrusia-bisonte/",
+  "errs": [],
+  "a": {
+   "total": "4.000 €",
+   "lines": [
+    [
+     "Precio por cazador · 2 cazadores × 2.000 €",
+     "4.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bielorrusia · Bisonte europeo.\n\nCACERÍA\n• Precio por cazador · 2 cazadores × 2.000 €: 4.000 €\nTotal cacería (simulador web): 4.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "13.900 €",
+   "lines": [
+    [
+     "Precio por cazador · 3 cazadores × 1.800 €",
+     "5.400 €"
+    ],
+    [
+     "Sin medalla (hasta 129,99 puntos)",
+     "8.500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bielorrusia · Bisonte europeo.\n\nCACERÍA\n• Precio por cazador · 3 cazadores × 1.800 €: 5.400 €\n• Sin medalla (hasta 129,99 puntos): 8.500 €\nTotal cacería (simulador web): 13.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/bielorrusia/bielorrusia-ciervos-grandes/",
+  "errs": [],
+  "a": {
+   "total": "1.900 €",
+   "lines": [
+    [
+     "Precio por cazador · 1 cazador × 1.900 €",
+     "1.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bielorrusia · Grandes ciervos en berrea.\n\nCACERÍA\n• Precio por cazador · 1 cazador × 1.900 €: 1.900 €\nTotal cacería (simulador web): 1.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "5.400 €",
+   "lines": [
+    [
+     "Precio por cazador · 2 cazadores × 1.700 €",
+     "3.400 €"
+    ],
+    [
+     "Hasta 4,99 kg",
+     "2.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bielorrusia · Grandes ciervos en berrea.\n\nCACERÍA\n• Precio por cazador · 2 cazadores × 1.700 €: 3.400 €\n• Hasta 4,99 kg: 2.000 €\nTotal cacería (simulador web): 5.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/bulgaria/bulgaria-becadas/",
+  "errs": [],
+  "a": {
+   "total": "3.800 €",
+   "lines": [
+    [
+     "4 noches, 3 días de caza · 2 cazadores × 1.900 €",
+     "3.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bulgaria · Becadas.\n\nCACERÍA\n• 4 noches, 3 días de caza · 2 cazadores × 1.900 €: 3.800 €\nTotal cacería (simulador web): 3.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "5.700 €",
+   "lines": [
+    [
+     "4 noches, 3 días de caza · 3 cazadores × 1.900 €",
+     "5.700 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bulgaria · Becadas.\n\nCACERÍA\n• 4 noches, 3 días de caza · 3 cazadores × 1.900 €: 5.700 €\nTotal cacería (simulador web): 5.700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/bulgaria/bulgaria-programa-general/",
+  "errs": [],
+  "a": {
+   "total": "1.690 €",
+   "lines": [
+    [
+     "1 cazador · 3 días de caza, 4 noches · 1 cazador × 1.690 €",
+     "1.690 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bulgaria · Programa general.\n\nCACERÍA\n• 1 cazador · 3 días de caza, 4 noches · 1 cazador × 1.690 €: 1.690 €\nTotal cacería (simulador web): 1.690 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.980 €",
+   "lines": [
+    [
+     "1 cazador · 3 días de caza, 4 noches · 2 cazadores × 1.690 €",
+     "3.380 €"
+    ],
+    [
+     "Hasta 60 cm",
+     "600 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bulgaria · Programa general.\n\nCACERÍA\n• 1 cazador · 3 días de caza, 4 noches · 2 cazadores × 1.690 €: 3.380 €\n• Hasta 60 cm: 600 €\nTotal cacería (simulador web): 3.980 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/bulgaria/bulgaria-rebeco-balcanico/",
+  "errs": [],
+  "a": {
+   "total": "1.490 €",
+   "lines": [
+    [
+     "Por persona · 3 días de caza, 4 noches · 1 cazador × 1.490 €",
+     "1.490 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bulgaria · Rebeco balcánico.\n\nCACERÍA\n• Por persona · 3 días de caza, 4 noches · 1 cazador × 1.490 €: 1.490 €\nTotal cacería (simulador web): 1.490 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.980 €",
+   "lines": [
+    [
+     "Por persona · 3 días de caza, 4 noches · 2 cazadores × 1.490 €",
+     "2.980 €"
+    ],
+    [
+     "Hasta 80",
+     "1.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bulgaria · Rebeco balcánico.\n\nCACERÍA\n• Por persona · 3 días de caza, 4 noches · 2 cazadores × 1.490 €: 2.980 €\n• Hasta 80: 1.000 €\nTotal cacería (simulador web): 3.980 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/bulgaria/bulgaria-urogallo/",
+  "errs": [],
+  "a": {
+   "total": "1.900 €",
+   "lines": [
+    [
+     "Cazador · 3 días de caza, 4 noches · 1 cazador × 1.900 €",
+     "1.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bulgaria · Urogallo.\n\nCACERÍA\n• Cazador · 3 días de caza, 4 noches · 1 cazador × 1.900 €: 1.900 €\nTotal cacería (simulador web): 1.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "6.600 €",
+   "lines": [
+    [
+     "Cazador · 3 días de caza, 4 noches · 2 cazadores × 1.900 €",
+     "3.800 €"
+    ],
+    [
+     "Urogallo abatido",
+     "2.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Bulgaria · Urogallo.\n\nCACERÍA\n• Cazador · 3 días de caza, 4 noches · 2 cazadores × 1.900 €: 3.800 €\n• Urogallo abatido: 2.800 €\nTotal cacería (simulador web): 6.600 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/croacia/croacia-oso/",
+  "errs": [],
+  "a": {
+   "total": "2.295 €",
+   "lines": [
+    [
+     "Cacería con 1 guía por cazador · 1 cazador × 1.900 €",
+     "1.900 €"
+    ],
+    [
+     "Licencia de caza",
+     "80 €"
+    ],
+    [
+     "Permiso temporal del arma",
+     "15 €"
+    ],
+    [
+     "Traslado al hotel, por vehículo",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Croacia · Oso pardo.\n\nCACERÍA\n• Cacería con 1 guía por cazador · 1 cazador × 1.900 €: 1.900 €\n• Licencia de caza: 80 €\n• Permiso temporal del arma: 15 €\n• Traslado al hotel, por vehículo: 300 €\nTotal cacería (simulador web): 2.295 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "9.190 €",
+   "lines": [
+    [
+     "Cacería con 1 guía por cazador · 2 cazadores × 1.900 €",
+     "3.800 €"
+    ],
+    [
+     "Oso bronce o plata (hasta 300 puntos CIC)",
+     "4.900 €"
+    ],
+    [
+     "Licencia de caza × 2",
+     "160 €"
+    ],
+    [
+     "Permiso temporal del arma × 2",
+     "30 €"
+    ],
+    [
+     "Traslado al hotel, por vehículo",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Croacia · Oso pardo.\n\nCACERÍA\n• Cacería con 1 guía por cazador · 2 cazadores × 1.900 €: 3.800 €\n• Oso bronce o plata (hasta 300 puntos CIC): 4.900 €\n• Licencia de caza × 2: 160 €\n• Permiso temporal del arma × 2: 30 €\n• Traslado al hotel, por vehículo: 300 €\nTotal cacería (simulador web): 9.190 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/croacia/croacia-rebeco-y-muflon/",
+  "errs": [],
+  "a": {
+   "total": "4.120 €",
+   "lines": [
+    [
+     "Rebeco · 3 días de caza 1×1, 4 noches, 1 rebeco hasta 100 puntos CIC · 1 cazador × 3.990 €",
+     "3.990 €"
+    ],
+    [
+     "Licencia de caza",
+     "80 €"
+    ],
+    [
+     "Preparación del trofeo",
+     "50 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Croacia · Rebeco y muflón.\n\nCACERÍA\n• Rebeco · 3 días de caza 1×1, 4 noches, 1 rebeco hasta 100 puntos CIC · 1 cazador × 3.990 €: 3.990 €\n• Licencia de caza: 80 €\n• Preparación del trofeo: 50 €\nTotal cacería (simulador web): 4.120 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "10.390 €",
+   "lines": [
+    [
+     "Rebeco · 3 días de caza 1×1, 4 noches, 1 rebeco hasta 100 puntos CIC · 2 cazadores × 3.990 €",
+     "7.980 €"
+    ],
+    [
+     "Hasta 100",
+     "2.100 €"
+    ],
+    [
+     "Licencia de caza × 2",
+     "160 €"
+    ],
+    [
+     "Preparación del trofeo × 3",
+     "150 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Croacia · Rebeco y muflón.\n\nCACERÍA\n• Rebeco · 3 días de caza 1×1, 4 noches, 1 rebeco hasta 100 puntos CIC · 2 cazadores × 3.990 €: 7.980 €\n• Hasta 100: 2.100 €\n• Licencia de caza × 2: 160 €\n• Preparación del trofeo × 3: 150 €\nTotal cacería (simulador web): 10.390 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/escocia/escocia-corzos-y-ciervos/",
+  "errs": [],
+  "a": {
+   "total": "£ 1.500",
+   "lines": [
+    [
+     "3 días de caza · 1 cazador × £ 1.500",
+     "£ 1.500"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Escocia · Corzos y ciervos.\n\nCACERÍA\n• 3 días de caza · 1 cazador × £ 1.500: £ 1.500\nTotal cacería (simulador web): £ 1.500\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "GBP"
+  },
+  "b": {
+   "total": "£ 3.100",
+   "lines": [
+    [
+     "3 días de caza · 2 cazadores × £ 1.500",
+     "£ 3.000"
+    ],
+    [
+     "Hembra (21 octubre – 31 marzo)",
+     "£ 100"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Escocia · Corzos y ciervos.\n\nCACERÍA\n• 3 días de caza · 2 cazadores × £ 1.500: £ 3.000\n• Hembra (21 octubre – 31 marzo): £ 100\nTotal cacería (simulador web): £ 3.100\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "GBP"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/eslovenia/eslovenia-rebeco-alpino/",
+  "errs": [],
+  "a": {
+   "total": "1.950 €",
+   "lines": [
+    [
+     "3 días de caza, 4 noches, por persona · 1 cazador × 1.790 €",
+     "1.790 €"
+    ],
+    [
+     "Suplemento cazador solo",
+     "160 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Eslovenia · Rebeco alpino.\n\nCACERÍA\n• 3 días de caza, 4 noches, por persona · 1 cazador × 1.790 €: 1.790 €\n• Suplemento cazador solo: 160 €\nTotal cacería (simulador web): 1.950 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "4.980 €",
+   "lines": [
+    [
+     "3 días de caza, 4 noches, por persona · 2 cazadores × 1.790 €",
+     "3.580 €"
+    ],
+    [
+     "Hasta 85",
+     "1.400 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Eslovenia · Rebeco alpino.\n\nCACERÍA\n• 3 días de caza, 4 noches, por persona · 2 cazadores × 1.790 €: 3.580 €\n• Hasta 85: 1.400 €\nTotal cacería (simulador web): 4.980 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/espana/espana-boc-balear/",
+  "errs": [],
+  "a": {
+   "total": "2.100 €",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × 300 €",
+     "300 €"
+    ],
+    [
+     "Representativo",
+     "1.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Boc balear.\n\nCACERÍA\n• 2 días de caza · 1 cazador × 300 €: 300 €\n• Representativo: 1.800 €\nTotal cacería (simulador web): 2.100 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "4.200 €",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × 300 €",
+     "600 €"
+    ],
+    [
+     "Representativo × 2",
+     "3.600 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Boc balear.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × 300 €: 600 €\n• Representativo × 2: 3.600 €\nTotal cacería (simulador web): 4.200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/espana/espana-grandes-corzos/",
+  "errs": [],
+  "a": {
+   "total": "1.800 €",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × 300 €",
+     "300 €"
+    ],
+    [
+     "Hasta 130 puntos",
+     "1.500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Grandes corzos en finca privada.\n\nCACERÍA\n• 2 días de caza · 1 cazador × 300 €: 300 €\n• Hasta 130 puntos: 1.500 €\nTotal cacería (simulador web): 1.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.600 €",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × 300 €",
+     "600 €"
+    ],
+    [
+     "Hasta 130 puntos × 2",
+     "3.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Grandes corzos en finca privada.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × 300 €: 600 €\n• Hasta 130 puntos × 2: 3.000 €\nTotal cacería (simulador web): 3.600 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/espana/espana-grandes-muflones/",
+  "errs": [],
+  "a": {
+   "total": "900 €",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × 900 €",
+     "900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Grandes muflones en finca privada.\n\nCACERÍA\n• 2 días de caza · 1 cazador × 900 €: 900 €\nTotal cacería (simulador web): 900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "2.800 €",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × 900 €",
+     "1.800 €"
+    ],
+    [
+     "Selectivo",
+     "1.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Grandes muflones en finca privada.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × 900 €: 1.800 €\n• Selectivo: 1.000 €\nTotal cacería (simulador web): 2.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/espana/espana-grandes-venados/",
+  "errs": [],
+  "a": {
+   "total": "900 €",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × 900 €",
+     "900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Grandes venados en finca privada.\n\nCACERÍA\n• 2 días de caza · 1 cazador × 900 €: 900 €\nTotal cacería (simulador web): 900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "5.300 €",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × 900 €",
+     "1.800 €"
+    ],
+    [
+     "Hasta 190 puntos CIC",
+     "3.500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Grandes venados en finca privada.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × 900 €: 1.800 €\n• Hasta 190 puntos CIC: 3.500 €\nTotal cacería (simulador web): 5.300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/espana/espana-macho-montes-gredos-finca-privada/",
+  "errs": [],
+  "a": {
+   "total": "7.900 €",
+   "lines": [
+    [
+     "Caza, 2/3 días + Macho hasta 79 cm · 1 cazador × 7.900 €",
+     "7.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Macho montés en Gredos, finca privada.\n\nCACERÍA\n• Caza, 2/3 días + Macho hasta 79 cm · 1 cazador × 7.900 €: 7.900 €\nTotal cacería (simulador web): 7.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "16.300 €",
+   "lines": [
+    [
+     "Caza, 2/3 días + Macho hasta 79 cm · 2 cazadores × 7.900 €",
+     "15.800 €"
+    ],
+    [
+     "Hembra (solo después de cazar el macho)",
+     "500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Macho montés en Gredos, finca privada.\n\nCACERÍA\n• Caza, 2/3 días + Macho hasta 79 cm · 2 cazadores × 7.900 €: 15.800 €\n• Hembra (solo después de cazar el macho): 500 €\nTotal cacería (simulador web): 16.300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/espana/espana-rebeco-pirineo/",
+  "errs": [],
+  "a": {
+   "total": "3.700 €",
+   "lines": [
+    [
+     "Rebeco pirineo sin límite de puntos · 1 cazador × 3.600 €",
+     "3.600 €"
+    ],
+    [
+     "Licencia de caza",
+     "100 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Rebeco pirineo.\n\nCACERÍA\n• Rebeco pirineo sin límite de puntos · 1 cazador × 3.600 €: 3.600 €\n• Licencia de caza: 100 €\nTotal cacería (simulador web): 3.700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "7.400 €",
+   "lines": [
+    [
+     "Rebeco pirineo sin límite de puntos · 2 cazadores × 3.600 €",
+     "7.200 €"
+    ],
+    [
+     "Licencia de caza × 2",
+     "200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa España · Rebeco pirineo.\n\nCACERÍA\n• Rebeco pirineo sin límite de puntos · 2 cazadores × 3.600 €: 7.200 €\n• Licencia de caza × 2: 200 €\nTotal cacería (simulador web): 7.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/francia/francia-caza-de-rececho/",
+  "errs": [],
+  "a": {
+   "total": "760 €",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × 600 €",
+     "600 €"
+    ],
+    [
+     "Licencia de caza 9 días",
+     "90 €"
+    ],
+    [
+     "Seguro anual",
+     "30 €"
+    ],
+    [
+     "Gastos administrativos",
+     "40 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Francia · Caza de rececho.\n\nCACERÍA\n• 2 días de caza · 1 cazador × 600 €: 600 €\n• Licencia de caza 9 días: 90 €\n• Seguro anual: 30 €\n• Gastos administrativos: 40 €\nTotal cacería (simulador web): 760 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "1.520 €",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × 600 €",
+     "1.200 €"
+    ],
+    [
+     "Licencia de caza 9 días × 2",
+     "180 €"
+    ],
+    [
+     "Seguro anual × 2",
+     "60 €"
+    ],
+    [
+     "Gastos administrativos × 2",
+     "80 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Francia · Caza de rececho.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × 600 €: 1.200 €\n• Licencia de caza 9 días × 2: 180 €\n• Seguro anual × 2: 60 €\n• Gastos administrativos × 2: 80 €\nTotal cacería (simulador web): 1.520 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/groenlandia/groenlandia-caribous/",
+  "errs": [],
+  "a": {
+   "total": "11.900 €",
+   "lines": [
+    [
+     "1 caribú trofeo · 1 cazador × 11.900 €",
+     "11.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Groenlandia · Caribú en Narsarsuaq.\n\nCACERÍA\n• 1 caribú trofeo · 1 cazador × 11.900 €: 11.900 €\nTotal cacería (simulador web): 11.900 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Kangerlussuaq / Narsarsuaq (vía Copenhague) · 1 persona: 1.400 € – 2.200 €\n• Propinas recomendadas · 1 cazador × 6 días: 240 € – 420 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "23.800 €",
+   "lines": [
+    [
+     "1 caribú trofeo · 2 cazadores × 11.900 €",
+     "23.800 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Groenlandia · Caribú en Narsarsuaq.\n\nCACERÍA\n• 1 caribú trofeo · 2 cazadores × 11.900 €: 23.800 €\nTotal cacería (simulador web): 23.800 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Kangerlussuaq / Narsarsuaq (vía Copenhague) · 2 personas: 2.800 € – 4.400 €\n• Propinas recomendadas · 2 cazadores × 6 días: 480 € – 840 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/groenlandia/groenlandia-muskox-en-primavera/",
+  "errs": [],
+  "a": {
+   "total": "US$ 8.500",
+   "lines": [
+    [
+     "Cazador · 1 cazador × US$ 8.500",
+     "US$ 8.500"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Groenlandia · Muskox en primavera.\n\nCACERÍA\n• Cazador · 1 cazador × US$ 8.500: US$ 8.500\nTotal cacería (simulador web): US$ 8.500\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Kangerlussuaq / Narsarsuaq (vía Copenhague) · 1 persona: 1.400 € – 2.200 €\n• Propinas recomendadas · 1 cazador × 4 días: 160 € – 280 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 17.000",
+   "lines": [
+    [
+     "Cazador · 2 cazadores × US$ 8.500",
+     "US$ 17.000"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Groenlandia · Muskox en primavera.\n\nCACERÍA\n• Cazador · 2 cazadores × US$ 8.500: US$ 17.000\nTotal cacería (simulador web): US$ 17.000\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Kangerlussuaq / Narsarsuaq (vía Copenhague) · 2 personas: 2.800 € – 4.400 €\n• Propinas recomendadas · 2 cazadores × 4 días: 320 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/groenlandia/groenlandia-muskox-en-verano/",
+  "errs": [],
+  "a": {
+   "total": "6.000 €",
+   "lines": [
+    [
+     "Paquete de caza de 3 o 4 días (incluye abate de 1 muskox macho) · 1 cazador × 6.000 €",
+     "6.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Groenlandia · Muskox en verano.\n\nCACERÍA\n• Paquete de caza de 3 o 4 días (incluye abate de 1 muskox macho) · 1 cazador × 6.000 €: 6.000 €\nTotal cacería (simulador web): 6.000 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Kangerlussuaq / Narsarsuaq (vía Copenhague) · 1 persona: 1.400 € – 2.200 €\n• Propinas recomendadas · 1 cazador × 4 días: 160 € – 280 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "14.900 €",
+   "lines": [
+    [
+     "Paquete de caza de 3 o 4 días (incluye abate de 1 muskox macho) · 2 cazadores × 6.000 €",
+     "12.000 €"
+    ],
+    [
+     "Trofeo adicional de muskox",
+     "2.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Groenlandia · Muskox en verano.\n\nCACERÍA\n• Paquete de caza de 3 o 4 días (incluye abate de 1 muskox macho) · 2 cazadores × 6.000 €: 12.000 €\n• Trofeo adicional de muskox: 2.900 €\nTotal cacería (simulador web): 14.900 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Kangerlussuaq / Narsarsuaq (vía Copenhague) · 2 personas: 2.800 € – 4.400 €\n• Propinas recomendadas · 2 cazadores × 4 días: 320 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/hungria/hungria-corzos-a-peso/",
+  "errs": [],
+  "a": {
+   "total": "2.400 €",
+   "lines": [
+    [
+     "3 días de caza / 4 de estancia · 1 cazador × 2.400 €",
+     "2.400 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Hungría · Corzos a peso.\n\nCACERÍA\n• 3 días de caza / 4 de estancia · 1 cazador × 2.400 €: 2.400 €\nTotal cacería (simulador web): 2.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.900 €",
+   "lines": [
+    [
+     "3 días de caza / 4 de estancia · 2 cazadores × 1.850 €",
+     "3.700 €"
+    ],
+    [
+     "Hasta 249 g",
+     "200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Hungría · Corzos a peso.\n\nCACERÍA\n• 3 días de caza / 4 de estancia · 2 cazadores × 1.850 €: 3.700 €\n• Hasta 249 g: 200 €\nTotal cacería (simulador web): 3.900 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/inglaterra/inglaterra-caza-de-acuaticas/",
+  "errs": [],
+  "a": {
+   "total": "£ 900",
+   "lines": [
+    [
+     "2 días de caza · 1 cazador × £ 500",
+     "£ 500"
+    ],
+    [
+     "Acuáticas (por unidad) × 20",
+     "£ 400"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Inglaterra · Caza de acuáticas.\n\nCACERÍA\n• 2 días de caza · 1 cazador × £ 500: £ 500\n• Acuáticas (por unidad) × 20: £ 400\nTotal cacería (simulador web): £ 900\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "GBP"
+  },
+  "b": {
+   "total": "£ 1.600",
+   "lines": [
+    [
+     "2 días de caza · 2 cazadores × £ 500",
+     "£ 1.000"
+    ],
+    [
+     "Acuáticas (por unidad) × 30",
+     "£ 600"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Inglaterra · Caza de acuáticas.\n\nCACERÍA\n• 2 días de caza · 2 cazadores × £ 500: £ 1.000\n• Acuáticas (por unidad) × 30: £ 600\nTotal cacería (simulador web): £ 1.600\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "GBP"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/inglaterra/inglaterra-caza-de-corzos/",
+  "errs": [],
+  "a": {
+   "total": "£ 900",
+   "lines": [
+    [
+     "3 días de caza · 1 cazador × £ 900",
+     "£ 900"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Inglaterra · Caza de corzos.\n\nCACERÍA\n• 3 días de caza · 1 cazador × £ 900: £ 900\nTotal cacería (simulador web): £ 900\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "GBP"
+  },
+  "b": {
+   "total": "£ 2.450",
+   "lines": [
+    [
+     "3 días de caza · 2 cazadores × £ 900",
+     "£ 1.800"
+    ],
+    [
+     "Corzo representativo",
+     "£ 650"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Inglaterra · Caza de corzos.\n\nCACERÍA\n• 3 días de caza · 2 cazadores × £ 900: £ 1.800\n• Corzo representativo: £ 650\nTotal cacería (simulador web): £ 2.450\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "GBP"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/inglaterra/inglaterra-caza-de-muntjac-y-cwd/",
+  "errs": [],
+  "a": {
+   "total": "£ 900",
+   "lines": [
+    [
+     "3 días de caza · 1 cazador × £ 900",
+     "£ 900"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Inglaterra · Caza de muntjac y CWD.\n\nCACERÍA\n• 3 días de caza · 1 cazador × £ 900: £ 900\nTotal cacería (simulador web): £ 900\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "GBP"
+  },
+  "b": {
+   "total": "£ 2.800",
+   "lines": [
+    [
+     "3 días de caza · 2 cazadores × £ 900",
+     "£ 1.800"
+    ],
+    [
+     "Muntjac medalla",
+     "£ 1.000"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Inglaterra · Caza de muntjac y CWD.\n\nCACERÍA\n• 3 días de caza · 2 cazadores × £ 900: £ 1.800\n• Muntjac medalla: £ 1.000\nTotal cacería (simulador web): £ 2.800\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "GBP"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/italia/italia-caza-de-rebecos-en-los-alpes/",
+  "errs": [],
+  "a": {
+   "total": "3.100 €",
+   "lines": [
+    [
+     "2 días de caza con 1 rebeco sin límite de puntos · 1 cazador × 3.000 €",
+     "3.000 €"
+    ],
+    [
+     "Licencia de caza",
+     "100 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Italia · Rebecos en los Alpes.\n\nCACERÍA\n• 2 días de caza con 1 rebeco sin límite de puntos · 1 cazador × 3.000 €: 3.000 €\n• Licencia de caza: 100 €\nTotal cacería (simulador web): 3.100 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "6.200 €",
+   "lines": [
+    [
+     "2 días de caza con 1 rebeco sin límite de puntos · 2 cazadores × 3.000 €",
+     "6.000 €"
+    ],
+    [
+     "Licencia de caza × 2",
+     "200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Italia · Rebecos en los Alpes.\n\nCACERÍA\n• 2 días de caza con 1 rebeco sin límite de puntos · 2 cazadores × 3.000 €: 6.000 €\n• Licencia de caza × 2: 200 €\nTotal cacería (simulador web): 6.200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/macedonia/macedonia-caza-de-rebecos/",
+  "errs": [],
+  "a": {
+   "total": "4.190 €",
+   "lines": [
+    [
+     "2 días de caza, 3 noches, 1 rebeco sin límite de puntos · 1 cazador × 4.190 €",
+     "4.190 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Macedonia · Rebeco balcánico.\n\nCACERÍA\n• 2 días de caza, 3 noches, 1 rebeco sin límite de puntos · 1 cazador × 4.190 €: 4.190 €\nTotal cacería (simulador web): 4.190 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Skopie · 1 persona: 200 € – 450 €\n• Propinas recomendadas · 1 cazador × 3 días: 90 € – 150 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "12.170 €",
+   "lines": [
+    [
+     "2 días de caza, 3 noches, 1 rebeco sin límite de puntos · 2 cazadores × 4.190 €",
+     "8.380 €"
+    ],
+    [
+     "Segundo rebeco",
+     "3.790 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Macedonia · Rebeco balcánico.\n\nCACERÍA\n• 2 días de caza, 3 noches, 1 rebeco sin límite de puntos · 2 cazadores × 4.190 €: 8.380 €\n• Segundo rebeco: 3.790 €\nTotal cacería (simulador web): 12.170 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Skopie · 2 personas: 400 € – 900 €\n• Propinas recomendadas · 2 cazadores × 3 días: 180 € – 300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/macedonia/macedonia-lobo-en-espera/",
+  "errs": [],
+  "a": {
+   "total": "1.900 €",
+   "lines": [
+    [
+     "3 días de caza de lobo, 4 noches (por persona) · 1 cazador × 1.900 €",
+     "1.900 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Macedonia · Lobo en espera.\n\nCACERÍA\n• 3 días de caza de lobo, 4 noches (por persona) · 1 cazador × 1.900 €: 1.900 €\nTotal cacería (simulador web): 1.900 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Skopie · 1 persona: 200 € – 450 €\n• Propinas recomendadas · 1 cazador × 4 días: 120 € – 200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "7.200 €",
+   "lines": [
+    [
+     "3 días de caza de lobo, 4 noches (por persona) · 2 cazadores × 1.900 €",
+     "3.800 €"
+    ],
+    [
+     "Tasa de abate lobo",
+     "2.900 €"
+    ],
+    [
+     "CITES para el lobo",
+     "500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Macedonia · Lobo en espera.\n\nCACERÍA\n• 3 días de caza de lobo, 4 noches (por persona) · 2 cazadores × 1.900 €: 3.800 €\n• Tasa de abate lobo: 2.900 €\n• CITES para el lobo: 500 €\nTotal cacería (simulador web): 7.200 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Skopie · 2 personas: 400 € – 900 €\n• Propinas recomendadas · 2 cazadores × 4 días: 240 € – 400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/macedonia/macedonia-lobo-y-jabali-en-batida/",
+  "errs": [],
+  "a": {
+   "total": "2.715 €",
+   "lines": [
+    [
+     "Batida 3 días · 4 noches · 1 cazador × 2.690 €",
+     "2.690 €"
+    ],
+    [
+     "Importación de rifle (en el aeropuerto)",
+     "25 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Macedonia · Lobo y jabalí en batida.\n\nCACERÍA\n• Batida 3 días · 4 noches · 1 cazador × 2.690 €: 2.690 €\n• Importación de rifle (en el aeropuerto): 25 €\nTotal cacería (simulador web): 2.715 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Skopie · 1 persona: 200 € – 450 €\n• Propinas recomendadas · 1 cazador × 4 días: 120 € – 200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "7.380 €",
+   "lines": [
+    [
+     "Batida 3 días · 4 noches · 2 cazadores × 2.690 €",
+     "5.380 €"
+    ],
+    [
+     "Lobo en batida (incluye CITES 350 €)",
+     "1.950 €"
+    ],
+    [
+     "Importación de rifle (en el aeropuerto) × 2",
+     "50 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Macedonia · Lobo y jabalí en batida.\n\nCACERÍA\n• Batida 3 días · 4 noches · 2 cazadores × 2.690 €: 5.380 €\n• Lobo en batida (incluye CITES 350 €): 1.950 €\n• Importación de rifle (en el aeropuerto) × 2: 50 €\nTotal cacería (simulador web): 7.380 €\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Skopie · 2 personas: 400 € – 900 €\n• Propinas recomendadas · 2 cazadores × 4 días: 240 € – 400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/polonia/polonia-caza-de-corzos-a-peso/",
+  "errs": [],
+  "a": {
+   "total": "870 €",
+   "lines": [
+    [
+     "3 días de caza · 1 cazador × 870 €",
+     "870 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Polonia · Corzos a peso.\n\nCACERÍA\n• 3 días de caza · 1 cazador × 870 €: 870 €\nTotal cacería (simulador web): 870 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "2.130 €",
+   "lines": [
+    [
+     "3 días de caza · 2 cazadores × 870 €",
+     "1.740 €"
+    ],
+    [
+     "Hasta 350 g",
+     "390 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Polonia · Corzos a peso.\n\nCACERÍA\n• 3 días de caza · 2 cazadores × 870 €: 1.740 €\n• Hasta 350 g: 390 €\nTotal cacería (simulador web): 2.130 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/rumania/rumania-batidas-de-jabali/",
+  "errs": [],
+  "a": {
+   "total": "1.400 €",
+   "lines": [
+    [
+     "3 noches con 2 días de caza · 1 cazador × 1.400 €",
+     "1.400 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Batidas de jabalí.\n\nCACERÍA\n• 3 noches con 2 días de caza · 1 cazador × 1.400 €: 1.400 €\nTotal cacería (simulador web): 1.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.100 €",
+   "lines": [
+    [
+     "3 noches con 2 días de caza · 2 cazadores × 1.400 €",
+     "2.800 €"
+    ],
+    [
+     "Colmillos hasta 12,0 cm (media del arma inferior)",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Batidas de jabalí.\n\nCACERÍA\n• 3 noches con 2 días de caza · 2 cazadores × 1.400 €: 2.800 €\n• Colmillos hasta 12,0 cm (media del arma inferior): 300 €\nTotal cacería (simulador web): 3.100 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/rumania/rumania-caza-de-ciervo/",
+  "errs": [],
+  "a": {
+   "total": "1.200 €",
+   "lines": [
+    [
+     "Cazador en bosque de llanura · 1 cazador × 1.200 €",
+     "1.200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Caza de ciervo.\n\nCACERÍA\n• Cazador en bosque de llanura · 1 cazador × 1.200 €: 1.200 €\nTotal cacería (simulador web): 1.200 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "4.350 €",
+   "lines": [
+    [
+     "Cazador en bosque de llanura · 2 cazadores × 1.200 €",
+     "2.400 €"
+    ],
+    [
+     "Hasta 7,0 kg",
+     "1.950 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Caza de ciervo.\n\nCACERÍA\n• Cazador en bosque de llanura · 2 cazadores × 1.200 €: 2.400 €\n• Hasta 7,0 kg: 1.950 €\nTotal cacería (simulador web): 4.350 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/rumania/rumania-caza-de-corzos/",
+  "errs": [],
+  "a": {
+   "total": "1.000 €",
+   "lines": [
+    [
+     "4 noches con 3 días de caza · 1 cazador × 1.000 €",
+     "1.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Caza de corzos.\n\nCACERÍA\n• 4 noches con 3 días de caza · 1 cazador × 1.000 €: 1.000 €\nTotal cacería (simulador web): 1.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "2.300 €",
+   "lines": [
+    [
+     "4 noches con 3 días de caza · 2 cazadores × 1.000 €",
+     "2.000 €"
+    ],
+    [
+     "Hasta 300 g",
+     "300 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Caza de corzos.\n\nCACERÍA\n• 4 noches con 3 días de caza · 2 cazadores × 1.000 €: 2.000 €\n• Hasta 300 g: 300 €\nTotal cacería (simulador web): 2.300 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/rumania/rumania-caza-de-oso-en-batida/",
+  "errs": [],
+  "a": {
+   "total": "2.700 €",
+   "lines": [
+    [
+     "Programa por cazador · 1 cazador × 2.700 €",
+     "2.700 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Osos en batida.\n\nCACERÍA\n• Programa por cazador · 1 cazador × 2.700 €: 2.700 €\nTotal cacería (simulador web): 2.700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "18.600 €",
+   "lines": [
+    [
+     "Programa por cazador · 2 cazadores × 2.700 €",
+     "5.400 €"
+    ],
+    [
+     "Oso abatido",
+     "13.200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Osos en batida.\n\nCACERÍA\n• Programa por cazador · 2 cazadores × 2.700 €: 5.400 €\n• Oso abatido: 13.200 €\nTotal cacería (simulador web): 18.600 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/rumania/rumania-jabali-en-espera/",
+  "errs": [],
+  "a": {
+   "total": "1.700 €",
+   "lines": [
+    [
+     "Programa (4 noches, 3 días de caza en espera), por cazador · 1 cazador × 1.600 €",
+     "1.600 €"
+    ],
+    [
+     "Licencia de caza",
+     "100 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Jabalí en espera.\n\nCACERÍA\n• Programa (4 noches, 3 días de caza en espera), por cazador · 1 cazador × 1.600 €: 1.600 €\n• Licencia de caza: 100 €\nTotal cacería (simulador web): 1.700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "3.800 €",
+   "lines": [
+    [
+     "Programa (4 noches, 3 días de caza en espera), por cazador · 2 cazadores × 1.600 €",
+     "3.200 €"
+    ],
+    [
+     "Machos hasta 12 cm",
+     "400 €"
+    ],
+    [
+     "Licencia de caza × 2",
+     "200 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Jabalí en espera.\n\nCACERÍA\n• Programa (4 noches, 3 días de caza en espera), por cazador · 2 cazadores × 1.600 €: 3.200 €\n• Machos hasta 12 cm: 400 €\n• Licencia de caza × 2: 200 €\nTotal cacería (simulador web): 3.800 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/rumania/rumania-osos-en-espera/",
+  "errs": [],
+  "a": {
+   "total": "2.400 €",
+   "lines": [
+    [
+     "Precio por cazador · 1 cazador × 2.400 €",
+     "2.400 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Oso en espera.\n\nCACERÍA\n• Precio por cazador · 1 cazador × 2.400 €: 2.400 €\nTotal cacería (simulador web): 2.400 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "14.500 €",
+   "lines": [
+    [
+     "Precio por cazador · 2 cazadores × 2.400 €",
+     "4.800 €"
+    ],
+    [
+     "Oso abatido: trofeo hasta 400 CIC",
+     "9.700 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Oso en espera.\n\nCACERÍA\n• Precio por cazador · 2 cazadores × 2.400 €: 4.800 €\n• Oso abatido: trofeo hasta 400 CIC: 9.700 €\nTotal cacería (simulador web): 14.500 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/rumania/rumania-rebeco-carpatico/",
+  "errs": [],
+  "a": {
+   "total": "1.700 €",
+   "lines": [
+    [
+     "5 días y 4 noches, 3 de caza · 1 cazador × 1.700 €",
+     "1.700 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Rebeco carpático.\n\nCACERÍA\n• 5 días y 4 noches, 3 de caza · 1 cazador × 1.700 €: 1.700 €\nTotal cacería (simulador web): 1.700 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "4.750 €",
+   "lines": [
+    [
+     "5 días y 4 noches, 3 de caza · 2 cazadores × 1.700 €",
+     "3.400 €"
+    ],
+    [
+     "Hasta 90 puntos",
+     "1.300 €"
+    ],
+    [
+     "Preparación del trofeo",
+     "50 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Rebeco carpático.\n\nCACERÍA\n• 5 días y 4 noches, 3 de caza · 2 cazadores × 1.700 €: 3.400 €\n• Hasta 90 puntos: 1.300 €\n• Preparación del trofeo: 50 €\nTotal cacería (simulador web): 4.750 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-europa/rumania/rumania-rececho-de-gamo/",
+  "errs": [],
+  "a": {
+   "total": "1.000 €",
+   "lines": [
+    [
+     "4 noches con 3 días de caza · 1 cazador × 1.000 €",
+     "1.000 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Rececho de gamo.\n\nCACERÍA\n• 4 noches con 3 días de caza · 1 cazador × 1.000 €: 1.000 €\nTotal cacería (simulador web): 1.000 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "b": {
+   "total": "2.500 €",
+   "lines": [
+    [
+     "4 noches con 3 días de caza · 2 cazadores × 1.000 €",
+     "2.000 €"
+    ],
+    [
+     "Hasta 2 kg",
+     "500 €"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Rumanía · Rececho de gamo.\n\nCACERÍA\n• 4 noches con 3 días de caza · 2 cazadores × 1.000 €: 2.000 €\n• Hasta 2 kg: 500 €\nTotal cacería (simulador web): 2.500 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "EUR"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-oceania/australia/australia-caza-de-banteng-y-bufalo-de-agua/",
+  "errs": [],
+  "a": {
+   "total": "US$ 14.900",
+   "lines": [
+    [
+     "Búfalo de agua · 5 días de caza · 1 cazador × US$ 14.500",
+     "US$ 14.500"
+    ],
+    [
+     "Preparación del trofeo (cabeza con capa)",
+     "US$ 400"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Australia · Banteng y búfalo de agua.\n\nCACERÍA\n• Búfalo de agua · 5 días de caza · 1 cazador × US$ 14.500: US$ 14.500\n• Preparación del trofeo (cabeza con capa): US$ 400\nTotal cacería (simulador web): US$ 14.900\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Darwin · 1 persona: 1.500 € – 2.500 €\n• Propinas recomendadas · 1 cazador × 7 días: 350 € – 560 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 24.500",
+   "lines": [
+    [
+     "Búfalo de agua · 5 días de caza · 2 cazadores × US$ 9.900",
+     "US$ 19.800"
+    ],
+    [
+     "Búfalo de agua adicional",
+     "US$ 3.500"
+    ],
+    [
+     "Preparación del trofeo (cabeza con capa) × 3",
+     "US$ 1.200"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Australia · Banteng y búfalo de agua.\n\nCACERÍA\n• Búfalo de agua · 5 días de caza · 2 cazadores × US$ 9.900: US$ 19.800\n• Búfalo de agua adicional: US$ 3.500\n• Preparación del trofeo (cabeza con capa) × 3: US$ 1.200\nTotal cacería (simulador web): US$ 24.500\n\nGASTOS APARTE (aprox.)\n• Vuelos Madrid – Darwin · 2 personas: 3.000 € – 5.000 €\n• Propinas recomendadas · 2 cazadores × 7 días: 700 € – 1.120 €\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ },
+ {
+  "p": "/caza-en-oceania/nueva-zelanda/nueva-zelanda-programa-general/",
+  "errs": [],
+  "a": {
+   "total": "US$ 13.000",
+   "lines": [
+    [
+     "Puntos SCI 400-450 · 1 cazador × US$ 13.000",
+     "US$ 13.000"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Nueva Zelanda · Programa general de caza.\n\nCACERÍA\n• Puntos SCI 400-450 · 1 cazador × US$ 13.000: US$ 13.000\nTotal cacería (simulador web): US$ 13.000\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "b": {
+   "total": "US$ 38.000",
+   "lines": [
+    [
+     "Puntos SCI 400-450 · 2 cazadores × US$ 13.000",
+     "US$ 26.000"
+    ],
+    [
+     "Hasta 400 puntos SCI",
+     "US$ 12.000"
+    ]
+   ],
+   "wa": "Hola, me interesa el programa Nueva Zelanda · Programa general de caza.\n\nCACERÍA\n• Puntos SCI 400-450 · 2 cazadores × US$ 13.000: US$ 26.000\n• Hasta 400 puntos SCI: US$ 12.000\nTotal cacería (simulador web): US$ 38.000\n\n¿Me podéis confirmar el precio, fechas y disponibilidad?",
+   "num": "34629110612",
+   "cur": "USD"
+  },
+  "ca": {
+   "sumOK": true,
+   "badFmt": false
+  },
+  "cb": {
+   "sumOK": true,
+   "badFmt": false
+  }
+ }
+]
