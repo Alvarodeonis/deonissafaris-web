@@ -2,8 +2,11 @@
 // Página para direcciones que no existen (Cloudflare la sirve con el código 404).
 import Layout from '../layouts/Layout.astro';
 import { u } from '../lib/url.js';
+import { LANGS } from '../i18n/index.js';
+// El selector de idioma lleva a la portada de cada idioma (no existe /en/404/).
+const home = Object.fromEntries(LANGS.map((x) => [x.code, '']));
 ---
-<Layout title="Página no encontrada" description="Esta página no existe o ha cambiado de dirección. Vea nuestros programas de caza con rifle y con arco en cinco continentes.">
+<Layout altPaths={home} noindex title="Página no encontrada" description="Esta página no existe o ha cambiado de dirección. Vea nuestros programas de caza con rifle y con arco en cinco continentes.">
   <section class="nf">
     <div class="wrap">
       <h1>Página no encontrada</h1>
