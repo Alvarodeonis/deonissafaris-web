@@ -266,9 +266,10 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   .sim-band .lead { margin-bottom: 30px; }
   .sim-mock { background: var(--char); border-top: 1px solid var(--red); padding: 28px; font-variant-numeric: tabular-nums; }
   .sim-mock .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--stone); }
-  .sim-mock .row b { color: var(--bone); font-weight: 600; }
+  .sim-mock .row b { color: var(--bone); font-weight: 600; white-space: nowrap; }
   .sim-mock .total { border: 0; padding-top: 20px; color: var(--bone); font: 500 12px var(--label); text-transform: uppercase; letter-spacing: .22em; align-items: baseline; }
   .sim-mock .total b { font: 600 34px var(--display); letter-spacing: 0; color: #fff; }
+  @media (max-width: 480px) { .sim-mock { padding: 22px 18px; } .sim-mock .total b { font-size: 28px; } }
   @media (max-width: 860px) { .sim-band .wrap { grid-template-columns: 1fr; } }
 
   .videos { background: var(--char); }

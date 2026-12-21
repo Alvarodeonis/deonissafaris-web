@@ -160,7 +160,8 @@ export const translateHtml = (html, dict, lang) => {
 // del simulador que lleva cada página en data-sim.
 const clientDict = (html, dict, keys) => {
   const out = {};
-  const add = (k) => { const t = dict.get(norm(k)); if (t) out[k] = t; };
+  // Textos compuestos («Namibia · Paquete Windhoek»): también cada parte, para que window.tt los traduzca por trozos.
+  const add = (k) => { const t = dict.get(norm(k)); if (t) out[k] = t; else if (k.includes(' · ')) k.split(' · ').forEach((p) => { const tp = dict.get(norm(p)); if (tp) out[p] = tp; }); };
   keys.forEach(add);
   const m = html.match(/data-sim="([^"]*)"/);
   if (m) {
