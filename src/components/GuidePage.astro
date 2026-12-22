@@ -236,7 +236,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
   .fig figcaption { font-size: 14px; color: var(--stone); margin-top: 8px; }
   .rel { margin-top: 70px; }
   .rel h2 { font-size: 36px; margin-bottom: 22px; }
-  .pgrid, .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .pgrid, .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px; }
   .mgrid a { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.08); text-decoration: none; color: inherit; transition: transform .3s; }
   .mgrid a:hover { transform: translateY(-4px); }
   .mgrid .ph { aspect-ratio: 4 / 3; }
