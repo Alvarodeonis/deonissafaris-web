@@ -55,6 +55,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
 
     <div class="wrap cols">
       <aside class="side">
+        <div class="side-in">
         <nav class="toc" aria-label="Índice">
           <p class="toc-h">En esta guía</p>
           <ol>{idx.map(([t, a]) => <li><a href={`#${a}`}>{t}</a></li>)}<li><a href="#preguntas">Preguntas frecuentes</a></li></ol>
@@ -64,6 +65,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
           <p>Somos cazadores. Le decimos qué rifle y qué munición llevar a cada destino.</p>
           <a class="btn" href={wa} target="_blank" rel="noopener">Escríbanos por WhatsApp</a>
           <a class="btn alt" href={u() + '#destinos'}>Ver destinos</a>
+        </div>
         </div>
       </aside>
 
@@ -178,7 +180,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
   .facts span { font-size: 14.5px; color: #cfc9bd; }
   .cols { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 56px; margin-top: 48px; }
   .side { position: relative; }
-  .toc { position: sticky; top: 130px; }
+  .side-in { position: sticky; top: 130px; max-height: calc(100vh - 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 4px; }
   .toc-h, .ask-h { font: 600 12px var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 12px; }
   .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
   .toc li a { display: block; padding: 7px 0 7px 16px; margin-left: -2px; border-left: 2px solid transparent; font: 500 14.5px/1.35 var(--label); color: var(--stone); text-decoration: none; }
@@ -243,7 +245,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
   @media (max-width: 1000px) {
     .hgrid { grid-template-columns: 1fr; gap: 26px; }
     .cols { grid-template-columns: 1fr; gap: 10px; }
-    .toc { position: static; }
+    .side-in { position: static; max-height: none; overflow: visible; }
     .main { margin-top: 26px; }
     .toc ol { columns: 1; }
     .ask { display: none; }
