@@ -1,0 +1,40 @@
+name: Medir la web real (Lighthouse y movimientos al cargar)
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/medir-web.yml', 'scripts/revision/cls.cjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright lighthouse && npx playwright install --with-deps chromium
+      - name: Lighthouse y PageSpeed
+        run: |
+          mkdir -p revision/medir
+          CH=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          for u in "https://www.deonissafaris.com/" "https://www.deonissafaris.com/en/"; do
+            n=$(echo $u | sed 's#https://www.deonissafaris.com/##; s#/##g'); n=${n:-es}
+            for f in mobile desktop; do P=""; [ $f = desktop ] && P="--preset=desktop"
+              CHROME_PATH=$CH npx lighthouse "$u" $P --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=revision/medir/lh-$n-$f.json --quiet || true
+            done
+          done
+          for f in mobile desktop; do curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://www.deonissafaris.com/&strategy=$f&category=performance&category=seo&category=accessibility" -o revision/medir/psi-$f.json || true; done
+      - name: Movimientos al cargar y al bajar (CLS)
+        run: |
+          for p in "" caza-en-africa/namibia/ caza-en-africa/namibia/namibia-paquete-windhoek/ noticias/ guias/calibres-de-caza/ especies/antilope-negro/ videos/ contacto/; do
+            echo "##### /$p" >> revision/medir/cls.txt
+            node scripts/revision/cls.cjs "https://www.deonissafaris.com/$p" >> revision/medir/cls.txt 2>&1 || true
+          done
+      - name: Guardar resultados en la rama
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add revision/medir && git commit -m "Medición de la web real [skip ci]" && git pull --rebase origin ${GITHUB_REF_NAME} && git push || true
