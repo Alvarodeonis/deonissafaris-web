@@ -76,6 +76,25 @@ const cats = allCategories.map((c) => c.slug);
         if (o === 'simulador') send('presupuesto_enviado', { via: via, origen: o });
         else send(via === 'whatsapp' ? 'clic_whatsapp' : via === 'telefono' ? 'clic_telefono' : 'clic_correo', { via: via, origen: o });
       }, true);
+      // Vídeos: cada vez que alguien abre un vídeo de YouTube en la web (fichas, portada, películas).
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-yt], .film-card[data-play]'); if (!b) return;
+        send('video_reproducido', { video: b.dataset.yt || b.dataset.play, titulo: (b.dataset.title || b.getAttribute('aria-label') || b.textContent || '').trim().slice(0, 90) });
+      }, true);
+      // Noticias y guías leídas: quien llega al final del texto o pasa 40 segundos en la página.
+      function lectura() {
+        var art = document.querySelector('article.nw .body'), guia = !art && document.querySelector('article.gd');
+        if (guia) art = guia;
+        if (!art) return;
+        var done = false, slug = location.pathname.replace(/\/$/, '').split('/').pop();
+        var leida = function (como) { if (done) return; done = true; send(guia ? 'guia_leida' : 'noticia_leida', guia ? { guia: slug, como: como } : { noticia: slug, como: como }); };
+        setTimeout(function () { if (!document.hidden) leida('tiempo'); }, 40000);
+        if ('IntersectionObserver' in window) {
+          var end = document.createElement('span'); art.appendChild(end);
+          new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { o.disconnect(); leida('final'); } }).observe(end);
+        }
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lectura); else lectura();
       document.addEventListener('submit', function (e) {
         if (e.target.id === 'contact-form') send('formulario_contacto', { via: 'whatsapp', origen: 'formulario' });
       }, true);
