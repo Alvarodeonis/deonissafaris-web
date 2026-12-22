@@ -34,3 +34,9 @@ Copiar `ejemplo-datos.json`, poner las cifras nuevas (sin campo `aviso` en el en
 `python3 scripts/informe/informe.py datos.json informe.html`
 Bloques: resumen, 30 días, semana, contactos, países, cómo llegan, programas (vistas + contactos), noticias y guías,
 vídeos, búsquedas de Google, tres mejoras concretas (distintas cada semana, con datos). Tono: claro, frases cortas, sin jerga.
+
+## Mejoras ya en marcha (no repetirlas como nuevas)
+
+- 22-12-2026, Álvaro aprobó y están en otros hilos: ampliar las páginas de país (Turquía, Argentina, Tayikistán/Marco Polo)
+  para subir en Google, y ampliar y crear guías nuevas. En el informe del 23-12 ponerlas como «en marcha»; después, mirar si
+  esas páginas suben de posición y contarlo.
