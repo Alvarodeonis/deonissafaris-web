@@ -170,6 +170,25 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
     </div>
   </section>
 
+  <section class="seo-home">
+    <div class="wrap">
+      <div class="seo-head">
+        <div class="eyebrow">Agencia de caza en Madrid</div>
+        <h2>Caza internacional, organizada por cazadores</h2>
+      </div>
+      <div class="seo-body">
+        <p>de Onís Safaris es una agencia española de caza. Desde la oficina de Madrid preparamos cacerías en África, Asia, Europa, América y Oceanía: búfalo en Mozambique, íbex en Kazajistán, antílopes en Namibia y Sudáfrica, jabalí en Turquía o buey almizclero en Groenlandia.</p>
+        <p>Conocemos cada campamento y a cada outfitter con el que trabajamos. Antes de reservar le contamos cuánto se anda en un día de rececho, qué calibre conviene llevar y qué tiempo hará en esas fechas.</p>
+        <p>La mayoría de los programas tienen las tarifas publicadas y un simulador de presupuesto: elija días, cazadores, acompañantes y animales, y envíelo por WhatsApp. Le respondemos con disponibilidad y fechas.</p>
+        <p>La caza con arco tiene su propia sección, con destinos elegidos para el arquero y un teléfono directo.</p>
+        <nav class="seo-links" aria-label="Destinos más pedidos">
+          <span>Destinos más pedidos</span>
+          {[['caza-en-africa/namibia', 'Namibia'], ['caza-en-africa/sudafrica', 'Sudáfrica'], ['caza-en-africa/mozambique', 'Mozambique'], ['caza-en-asia/kazakhstan', 'Kazajistán'], ['caza-en-asia/turquia', 'Turquía'], ['caza-con-arco', 'Caza con arco']].map(([h, n]) => <a href={u(h)}>{n}</a>)}
+        </nav>
+      </div>
+    </div>
+  </section>
+
   <section class="contact-home" id="contacto">
     <div class="wrap">
       <div>
@@ -206,7 +225,7 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   .hero-media video.on { opacity: 1; }
   .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 35%, rgba(0,0,0,.4) 60%, rgba(13,14,13,.95) 100%); }
   .hero-content { position: relative; z-index: 1; width: 100%; padding-bottom: 0; text-align: center; display: flex; flex-direction: column; align-items: center; padding-top: 80px; }
-  .hero h1 { font: 400 clamp(30px, 3.7vw, 68px)/1.15 'Montserrat', sans-serif; margin: 0 auto 26px; max-width: none; text-shadow: 0 2px 20px rgba(0,0,0,.4); }
+  .hero h1 { font: 400 clamp(30px, 3.7vw, 68px)/1.15 'Montserrat', 'Montserrat Fallback', sans-serif; margin: 0 auto 26px; max-width: none; text-shadow: 0 2px 20px rgba(0,0,0,.4); }
   .hero-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .hero-cats + .hero-cats { margin-top: 10px; }
   .hero-cats a { font: 400 clamp(15px, 1.25vw, 20px) Arial, Helvetica, sans-serif; text-transform: uppercase; text-decoration: none; padding: 15px clamp(24px, 3.2vw, 60px); border: 1px solid #fff; border-radius: 3px; background: rgba(0,0,0,.25); color: #fff; transition: .2s; }
@@ -217,12 +236,12 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   .hero-arco:hover { background: var(--red-hi); border-color: var(--red-hi); }
   .hero-videos { display: inline-flex; align-items: center; gap: 10px; font: 500 11px var(--label); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
   .hero-videos svg { width: 30px; height: 30px; padding: 8px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); fill: #fff; }
-  .hero p { font: 400 clamp(17px, 1.6vw, 24px)/1.4 'Roboto Slab', serif; color: #fff; max-width: none; margin: 0 auto 40px; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
+  .hero p { font: 400 clamp(17px, 1.6vw, 24px)/1.4 'Roboto Slab', 'Roboto Slab Fallback', serif; color: #fff; max-width: none; margin: 0 auto 40px; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
   .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
   .sound { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(64px, 11vh, 120px); display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.4); color: #fff; padding: 10px 16px; cursor: pointer; font: 500 10px var(--label); letter-spacing: .14em; text-transform: uppercase; backdrop-filter: blur(6px); }
   .sound svg { width: 20px; height: 20px; fill: #fff; stroke: #fff; stroke-width: 2; }
   .sound[aria-pressed='true'] #sound-x { display: none; }
-  @media (max-width: 700px) { .sound { bottom: auto; top: 96px; } .sound span { display: none; } }
+  @media (max-width: 700px) { .sound { bottom: auto; top: 96px; } .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 
 
   .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(170px, 16vw, 230px); gap: 10px; }
@@ -256,7 +275,7 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   #home-form .full { grid-column: 1 / -1; }
   #home-form input, #home-form textarea { width: 100%; box-sizing: border-box; font: 16px var(--body); color: var(--bone); background: var(--black); border: 1px solid var(--line); padding: 13px; min-width: 0; }
   #home-form .chk { flex-direction: row; align-items: center; gap: 10px; letter-spacing: 0; text-transform: none; font: 15px var(--body); }
-  #home-form .chk a { color: var(--red-hi); text-decoration: underline; }
+  #home-form .chk a { color: var(--red-text); text-decoration: underline; }
   #home-form .chk input { flex: none; width: 18px; height: 18px; accent-color: var(--red); }
   @media (max-width: 860px) { .contact-home .wrap, #home-form { grid-template-columns: 1fr; } }
 
@@ -273,6 +292,16 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   @media (max-width: 860px) { .sim-band .wrap { grid-template-columns: 1fr; } }
 
   .videos { background: var(--char); }
+  /* Texto de presentación para Google y para quien llega por primera vez. */
+  .seo-home { padding: clamp(48px, 6vw, 88px) 0; }
+  .seo-home .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .seo-home h2 { font-size: clamp(32px, 3.4vw, 50px); margin-top: 12px; }
+  .seo-body p { font-size: 17px; line-height: 1.65; margin: 0 0 16px; max-width: 62ch; }
+  .seo-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 24px; }
+  .seo-links span { font: 500 11px var(--label); letter-spacing: .22em; text-transform: uppercase; margin-right: 6px; }
+  .seo-links a { padding: 7px 14px; border: 1px solid var(--line); font: 500 12px var(--label); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: .2s; }
+  .seo-links a:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  @media (max-width: 860px) { .seo-home .wrap { grid-template-columns: 1fr; gap: 8px; } }
 
   .faces { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 2px; overflow-x: auto; scrollbar-width: none; }
   .faces figure { position: relative; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--char); }
@@ -289,7 +318,7 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   .map-txt p { color: var(--stone); margin: 0; }
   .map-conts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; }
   .map-conts a { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid transparent; text-decoration: none; font: 500 12px var(--label); letter-spacing: .16em; text-transform: uppercase; transition: color .2s, padding .2s; }
-  .map-conts b { font: 500 22px var(--display); letter-spacing: 0; color: var(--red); }
+  .map-conts b { font: 500 22px var(--display); letter-spacing: 0; color: var(--red-text); }
   .map-conts a:hover { color: var(--red); border-color: var(--red); }
 </style>
 

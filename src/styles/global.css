@@ -9,10 +9,12 @@
   --red: #bf121d;
   --page-top: 200px;
   --red-hi: #d81e2a;
+  /* Rojo para textos pequeños (antetítulos): más oscuro sobre marfil y más claro sobre negro, para que se lea bien (contraste mínimo 4,5). */
+  --red-text: #bf121d;
   --line: rgba(28, 27, 24, 0.14);
-  --display: 'Cormorant Garamond', Garamond, Georgia, serif;
-  --label: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Cormorant Garamond', 'Cormorant Fallback', Garamond, Georgia, serif;
+  --label: 'Jost', 'Jost Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body: 'Jost', 'Jost Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --wrap: 1320px;
   --gutter: max(20px, 4vw);
   color-scheme: light;
@@ -25,6 +27,7 @@ section.dark { background: var(--black); color: var(--bone); }
   --bone: #f2efe8;
   --stone: #c2beb4;
   --line: rgba(242, 239, 232, 0.14);
+  --red-text: #f04a54;
   color-scheme: dark;
   color: var(--bone);
 }
@@ -61,7 +64,7 @@ h1, h2, h3, h4 {
   font-size: 12px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--red-hi);
+  color: var(--red-text);
 }
 .lead { font-size: 17px; color: var(--stone); max-width: 60ch; }
 section { padding-block: clamp(24px, 2.6vw, 40px); scroll-margin-top: 70px; }
@@ -244,8 +247,8 @@ body:has(.program-hero) .site-header .logo img { width: 92px; }
 .f-nav a { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--bone); }
 .f-nav a:hover { color: var(--red-hi); }
 .site-footer .cols { display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr; gap: 32px; }
-.site-footer h4 { color: var(--bone); font: 500 11px var(--label); letter-spacing: .28em; text-transform: uppercase; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.site-footer h4.f-h4-2 { margin-top: 28px; }
+.site-footer h4, .site-footer .fh { margin-top: 0; max-width: none; color: var(--bone); font: 500 11px var(--label); letter-spacing: .28em; text-transform: uppercase; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.site-footer .f-h4-2 { margin-top: 28px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .site-footer .contacts { gap: 16px; }
 .site-footer .contacts b { display: block; font: 500 19px var(--display); color: var(--bone); line-height: 1.2; }
@@ -302,7 +305,7 @@ body:has(.program-hero) .site-header .logo img { width: 92px; }
 .site-footer .links { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-size: 13px; }
 .site-footer .links span { font: 500 10px var(--label); letter-spacing: .24em; text-transform: uppercase; color: var(--bone); align-self: center; }
 .site-footer .legal { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font: 400 11px var(--label); letter-spacing: .14em; text-transform: uppercase; }
-.site-footer .legal a { margin-left: 18px; }
+.site-footer .legal a { margin-left: 18px; display: inline-block; padding: 6px 0; }
 @media (max-width: 1100px) { .site-footer .cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 800px) { .site-footer .cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .site-footer .cols { grid-template-columns: 1fr; text-align: center; } .social { justify-content: center; } .site-footer .legal { justify-content: center; text-align: center; } .site-footer .legal a { margin: 0 9px; } }
