@@ -1,0 +1,59 @@
+name: Vista previa en revision.deonissafaris.pages.dev (y medirla)
+
+# Solo en ramas de revisión: publica una copia de prueba (no es la web real) y mide
+# con Lighthouse y con el script de movimientos (CLS) para comparar con la web real.
+on:
+  push:
+    branches: ['claude/**']
+    paths-ignore: ['revision/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vista-previa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vista-previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: https://revision.deonissafaris.pages.dev
+          SITE_BASE: /
+          LANGS: es,en,de,fr,it,pl,ro,pt,cs,hu,ru,zh,sw
+      - run: |
+          find dist -type f -name '*.pdf' -size +24M -delete
+          npx --yes wrangler@4 pages deploy dist --project-name=deonissafaris --branch=revision --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  medir:
+    needs: vista-previa
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright lighthouse && npx playwright install --with-deps chromium
+      - run: |
+          sleep 60
+          B=https://revision.deonissafaris.pages.dev
+          mkdir -p revision/medir-previa; rm -f revision/medir-previa/*
+          CH=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          for n in "" en/; do for f in mobile desktop; do P=""; [ $f = desktop ] && P="--preset=desktop"
+            CHROME_PATH=$CH npx lighthouse "$B/$n" $P --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=revision/medir-previa/lh-$([ -z "$n" ] && echo es || echo ${n%/})-$f.json --quiet || true
+          done; done
+          for p in "" caza-en-africa/namibia/ caza-en-africa/namibia/namibia-paquete-windhoek/ noticias/ guias/calibres-de-caza/ especies/antilope-negro/ videos/ contacto/; do
+            echo "##### /$p" >> revision/medir-previa/cls.txt
+            node scripts/revision/cls.cjs "$B/$p" >> revision/medir-previa/cls.txt 2>&1 || true
+          done
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add revision/medir-previa && git commit -m "Medición de la vista previa [skip ci]" && git pull --rebase origin ${GITHUB_REF_NAME} && git push || true
