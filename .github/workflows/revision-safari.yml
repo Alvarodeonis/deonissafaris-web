@@ -1,0 +1,43 @@
+name: Revisión en Safari (iPhone y iPad)
+
+# Solo en ramas claude/**: compila una copia, la abre en el motor de Safari (WebKit)
+# y busca textos montados, tapados o cortados mientras baja por cada página.
+on:
+  push:
+    branches: ['claude/**']
+    paths-ignore: ['revision/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  safari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: http://localhost:8765
+          SITE_BASE: /
+          LANGS: es,en
+      - run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps webkit
+      - run: |
+          (python3 -m http.server 8765 -d dist >/dev/null 2>&1 &)
+          sleep 2
+          mkdir -p revision/safari
+          ENGINE=webkit BASE=http://localhost:8765 VP=iphone15,iphone-se,ipad-v,ipad-h,pc-1440 OUT=revision/safari/solapes.json node scripts/revision/overlap.cjs scripts/revision/pages-overlap.txt | tee revision/safari/solapes.txt
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f revision/safari
+          git commit -m "Revisión de solapes en Safari [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
