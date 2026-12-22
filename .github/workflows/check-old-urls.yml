@@ -32,8 +32,8 @@ jobs:
           '
           wc -l sitemap.txt urls.txt
           # GitHub Pages corta si se piden muchas a la vez (429): de 3 en 3 y se repiten las 429.
-          xargs -P 3 -I{} curl -s -o /dev/null -L --max-redirs 5 --retry 4 --retry-delay 5 -A "Mozilla/5.0 (comprobacion deonissafaris)" -w "%{http_code} {}\n" "{}" < urls.txt > result.txt
+          xargs -P 3 -I{} curl -s -o /dev/null -L --max-redirs 5 --max-time 40 --retry 4 --retry-delay 5 -A "Mozilla/5.0 (comprobacion deonissafaris)" -w "%{http_code} {}\n" "{}" < urls.txt > result.txt || true
           grep '^429 ' result.txt | cut -d' ' -f2- > again.txt || true
-          if [ -s again.txt ]; then sleep 60; grep -v '^429 ' result.txt > r2.txt; xargs -P 1 -I{} curl -s -o /dev/null -L --max-redirs 5 -A "Mozilla/5.0" -w "%{http_code} {}\n" "{}" < again.txt >> r2.txt; mv r2.txt result.txt; fi
+          if [ -s again.txt ]; then sleep 60; grep -v '^429 ' result.txt > r2.txt; xargs -P 1 -I{} curl -s -o /dev/null -L --max-redirs 5 -A "Mozilla/5.0" -w "%{http_code} {}\n" "{}" < again.txt >> r2.txt || true; mv r2.txt result.txt; fi
           echo "Resumen:"; cut -d' ' -f1 result.txt | sort | uniq -c
           echo "Con error:"; grep -v '^200 ' result.txt || echo "ninguna"
