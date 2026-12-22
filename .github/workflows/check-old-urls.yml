@@ -1,7 +1,8 @@
 name: Comprobar direcciones antiguas
 
-# Pide a www.deonissafaris.com todas las direcciones de la web antigua que conoce Google
-# (páginas, fotos y PDF) y avisa de las que dan error 404. Se lanza a mano.
+# Pide a www.deonissafaris.com todas las direcciones que conoce Google: las de la web antigua
+# (páginas, fotos y PDF, scripts/revision/urls-web-antigua.json), las redirecciones y todo el sitemap.
+# Avisa de las que no acaban en 200. Se lanza a mano.
 on:
   workflow_dispatch:
 
@@ -14,19 +15,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          curl -s https://www.deonissafaris.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' > sitemap.txt
           node -e '
+            const fs = require("fs");
             const r = require("./src/data/redirects.json");
             const m = require("./src/data/old-media.json");
-            const fs = require("fs");
-            const out = [...Object.keys(r), ...m.map((p) => "/" + encodeURI(p))];
+            const old = require("./scripts/revision/urls-web-antigua.json");
+            const out = [...old, ...fs.readFileSync("sitemap.txt", "utf8").split("\n").filter(Boolean)];
+            for (const k of Object.keys(r)) out.push("https://www.deonissafaris.com" + k, "https://www.deonissafaris.com" + k + "/");
+            for (const p of m) out.push("https://www.deonissafaris.com/" + encodeURI(p));
             for (const f of fs.readdirSync("src/data/catalog")) {
               const p = JSON.parse(fs.readFileSync("src/data/catalog/" + f, "utf8"));
-              const x = (p.pdf || "").match(/^https:\/\/www\.deonissafaris\.com(\/media\/files\/.+\.pdf)$/i);
-              if (x) out.push(x[1].replace(/ /g, "%20"));
+              if (/^https:\/\/www\.deonissafaris\.com\/media\/files\/.+\.pdf$/i.test(p.pdf || "")) out.push(p.pdf.replace(/ /g, "%20"));
             }
-            fs.writeFileSync("urls.txt", [...new Set(out)].map((u) => "https://www.deonissafaris.com" + u).join("\n") + "\n");
+            fs.writeFileSync("urls.txt", [...new Set(out)].join("\n") + "\n");
           '
-          wc -l urls.txt
-          xargs -P 8 -I{} curl -s -o /dev/null -L --max-redirs 5 -A "Mozilla/5.0 (comprobacion deonissafaris)" -w "%{http_code} {}\n" "{}" < urls.txt > result.txt
+          wc -l sitemap.txt urls.txt
+          # GitHub Pages corta si se piden muchas a la vez (429): de 3 en 3 y se repiten las 429.
+          xargs -P 3 -I{} curl -s -o /dev/null -L --max-redirs 5 --retry 4 --retry-delay 5 -A "Mozilla/5.0 (comprobacion deonissafaris)" -w "%{http_code} {}\n" "{}" < urls.txt > result.txt
+          grep '^429 ' result.txt | cut -d' ' -f2- > again.txt || true
+          if [ -s again.txt ]; then sleep 60; grep -v '^429 ' result.txt > r2.txt; xargs -P 1 -I{} curl -s -o /dev/null -L --max-redirs 5 -A "Mozilla/5.0" -w "%{http_code} {}\n" "{}" < again.txt >> r2.txt; mv r2.txt result.txt; fi
           echo "Resumen:"; cut -d' ' -f1 result.txt | sort | uniq -c
           echo "Con error:"; grep -v '^200 ' result.txt || echo "ninguna"
