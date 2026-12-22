@@ -3,7 +3,9 @@
 // Analytics no se carga hasta que la persona pulsa «Aceptar» (exigido por la LSSI en España).
 import { contact } from '../data/site.js';
 import { u } from '../lib/url.js';
+import { allCategories } from '../data/site.js';
 const ga = contact.analyticsId;
+const cats = allCategories.map((c) => c.slug);
 ---
 {ga && (
   <div class="ck" id="ck" role="dialog" aria-label="Cookies" hidden>
@@ -14,7 +16,7 @@ const ga = contact.analyticsId;
       <button type="button" data-ck="yes" class="on">Aceptar</button>
     </div>
   </div>
-  <script is:inline define:vars={{ ga }}>
+  <script is:inline define:vars={{ ga, cats }}>
     (function () {
       var K = 'ck-consent', b = document.getElementById('ck'), v = null;
       function load() {
@@ -48,6 +50,35 @@ const ga = contact.analyticsId;
       document.addEventListener('click', function (e) {
         if (e.target.closest('[data-ck-open]')) { e.preventDefault(); b.hidden = false; }
       });
+      // Contactos (solo si la persona aceptó las cookies): clics en WhatsApp, teléfono y correo,
+      // presupuestos enviados desde el simulador y el formulario de contacto. Cada evento lleva
+      // el tipo de caza, el país y el programa de la página, el idioma y dónde estaba el botón.
+      function where() {
+        var s = location.pathname.split('/').filter(Boolean), d = { idioma: 'es' };
+        if (s[0] === 'deonissafaris-web') s.shift();
+        if (s[0] && /^[a-z]{2}$/.test(s[0])) d.idioma = s.shift();
+        if (cats.indexOf(s[0]) > -1) { d.tipo_caza = s[0]; if (s[1]) d.pais = s[1]; if (s[2]) d.programa = s[2]; }
+        else d.seccion = s[0] || 'portada';
+        return d;
+      }
+      function send(name, extra) {
+        if (!window.gtag || v !== 'yes') return;
+        var d = where();
+        for (var k in extra) d[k] = extra[k];
+        d.transport_type = 'beacon';
+        gtag('event', name, d);
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+        var h = a.getAttribute('href') || '', via = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h) ? 'whatsapp' : /^tel:/.test(h) ? 'telefono' : /^mailto:/.test(h) ? 'correo' : '';
+        if (!via) return;
+        var o = a.closest('#simulador') ? 'simulador' : a.closest('.wa-float') ? 'boton_flotante' : a.closest('#mnav') ? 'menu_movil' : a.closest('footer') ? 'pie' : 'pagina';
+        if (o === 'simulador') send('presupuesto_enviado', { via: via, origen: o });
+        else send(via === 'whatsapp' ? 'clic_whatsapp' : via === 'telefono' ? 'clic_telefono' : 'clic_correo', { via: via, origen: o });
+      }, true);
+      document.addEventListener('submit', function (e) {
+        if (e.target.id === 'contact-form') send('formulario_contacto', { via: 'whatsapp', origen: 'formulario' });
+      }, true);
     })();
   </script>
 )}
