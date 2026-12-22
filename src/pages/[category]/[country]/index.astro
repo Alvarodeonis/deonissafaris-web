@@ -7,12 +7,17 @@ import { countries, programUrl } from '../../../data/programs.js';
 import { u } from '../../../lib/url.js';
 import SeoText from '../../../components/SeoText.astro';
 import { seoTexts } from '../../../data/seo-texts.js';
+import SpeciesGuide from '../../../components/SpeciesGuide.astro';
+import { countryGuides } from '../../../data/country-guides.js';
 
 export const getStaticPaths = countryPaths;
 const { cat, c } = Astro.props;
 const arco = cat.slug === 'caza-con-arco';
 const seo = seoTexts[`${cat.slug}/${c.slug}`];
-const faqSchema = seo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
+// Guía larga del país (country-guides.js): sustituye al texto SEO corto del final.
+const guide = countryGuides[`${cat.slug}/${c.slug}`];
+const faqSrc = guide ?? seo;
+const faqSchema = faqSrc?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: faqSrc.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
 // Lista de programas del país en datos estructurados (Google y asistentes de IA).
 const itemList = { '@type': 'ItemList', name: `${cat.place ?? (arco ? 'Caza con arco en' : 'Caza en')} ${c.name}`, itemListElement: c.programs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: new URL(u(programUrl(p)).replace(/\/?$/, '/'), Astro.site).href })) };
 const place = cat.place ?? (arco ? 'Caza con arco en' : 'Caza en');
@@ -32,7 +37,7 @@ const place = cat.place ?? (arco ? 'Caza con arco en' : 'Caza en');
     </div>
   </section>
 
-  <SeoText data={seo} />
+  {guide ? <SpeciesGuide data={guide} /> : <SeoText data={seo} />}
 </Layout>
 
 <style>

@@ -16,6 +16,8 @@ import { lodging } from '../../../data/lodging.js';
 import ProgramMap from '../../../components/ProgramMap.astro';
 import SeoText from '../../../components/SeoText.astro';
 import { seoTexts } from '../../../data/seo-texts.js';
+import SpeciesGuide from '../../../components/SpeciesGuide.astro';
+import { programGuides, guideLinksTo } from '../../../data/country-guides.js';
 import { details } from '../../../data/details.js';
 import { galleries } from '../../../data/galleries.js';
 import { fotosArturo } from '../../../data/fotos-arturo.js';
@@ -32,6 +34,10 @@ const cat = categories.find((c) => c.slug === p.category);
 const onlyOne = programs.filter((o) => o.category === p.category && o.country === p.country).length === 1;
 const countrySeo = onlyOne ? seoTexts[`${p.category}/${p.country}`] : null;
 const countryFaq = countrySeo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: countrySeo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
+// Guía larga dentro de la ficha (p. ej. Marco Polo) o enlace a la guía de otra ficha.
+const pGuide = programGuides[p.slug];
+const pGuideFaq = pGuide?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: pGuide.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
+const seeGuide = guideLinksTo[p.slug];
 const from = fromPrice(p);
 const cur = isCurrent(p);
 const imgAlt = photoAlt(p);
@@ -76,7 +82,7 @@ const trip = {
   ...(from && cur ? { offers: { '@type': 'Offer', price: from.amount, priceCurrency: ['USD', 'GBP'].includes(from.currency) ? from.currency : 'EUR', availability: 'https://schema.org/InStock', url: new URL(u(programUrl(p)).replace(/\/?$/, '/'), Astro.site).href } } : {}),
 };
 ---
-<Layout title={`${p.title} · Caza en ${p.countryName}`} description={p.summary} image={p.hero} transparentHeader crumbs={[[cat.title, p.category], [p.countryName, `${p.category}/${p.country}`], [p.title, programUrl(p)]]} schema={[trip, ...countryFaq]}>
+<Layout title={`${p.title} · Caza en ${p.countryName}`} description={p.summary} image={p.hero} transparentHeader crumbs={[[cat.title, p.category], [p.countryName, `${p.category}/${p.country}`], [p.title, programUrl(p)]]} schema={[trip, ...countryFaq, ...pGuideFaq]}>
   <div class="page-hero program-hero">
     <div class="ph">
       <div class="hero-box">
@@ -240,6 +246,10 @@ const trip = {
   </section>}
 
 
+  {seeGuide && <section class="see-guide"><div class="wrap"><a href={u(seeGuide[1])}>{seeGuide[0]} <span aria-hidden="true">→</span></a></div></section>}
+
+  {pGuide && <div id="guia"><SpeciesGuide data={pGuide} /></div>}
+
   {countrySeo && <SeoText data={countrySeo} />}
 
   <section class="more">
@@ -365,6 +375,11 @@ const trip = {
 </script>
 
 <style>
+  .see-guide { padding: 8px 0 0; }
+  .see-guide a { display: inline-flex; gap: 10px; align-items: center; padding: 16px 22px; border: 1px solid var(--line); font: 500 19px/1.3 var(--display); color: var(--bone); text-decoration: none; }
+  .see-guide a span { color: var(--red-hi); }
+  .see-guide a:hover { border-color: var(--red-hi); }
+
   /* Especies: una fila más de la ficha, para que las fotos queden justo debajo. */
   .facts .sp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .sp-tags a { padding: 4px 10px; border: 1px solid var(--line); font: 500 11px var(--label); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: .2s; }
