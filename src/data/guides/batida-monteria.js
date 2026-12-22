@@ -51,6 +51,17 @@ export default {
     ],
     'Practicar antes de la temporada marca la diferencia. Muchas galerías tienen blanco de jabalí corriendo y hoy hay simuladores de tiro en movimiento. Unas pocas sesiones le darán más seguridad que cualquier rifle nuevo.',
     'El calibre debe pegar fuerte de cerca: <b>.30-06</b>, <b>8×57 IS</b>, <b>9,3×62</b> u <b>8×68 S</b> son clásicos. Más detalle en nuestra <a href="@guias/calibres-de-caza">guía de calibres</a> y, sobre qué tipo de arma usar, en la <a href="@guias/marcas-de-rifles-de-caza">guía de marcas de rifles</a>.',
+    '## Qué llevar a una montería o batida',
+    [
+      'Chaleco o gorra naranja, aunque en su comunidad no sea obligatorio.',
+      'Un asiento plegable o un taburete: hay puestos de seis horas.',
+      'Ropa de abrigo que no suene: en el puesto no se camina y se pasa frío.',
+      'Protección auditiva electrónica, que deja oír al animal y corta el disparo.',
+      'Munición suficiente, en una canana o un estuche que no haga ruido.',
+      'Una navaja, cuerda y guantes por si le toca ayudar con un animal.',
+      'Agua, algo de comer y el teléfono en silencio.',
+    ],
+    'Para elegir calibre y bala, con cuánto adelantar a un jabalí en carrera, vea la guía del <a href="@guias/mejor-calibre-para-jabali">mejor calibre para el jabalí</a>.',
     '## Seguridad: las normas que no se discuten',
     'En una montería hay decenas de armas cargadas en el mismo monte, con perros y personas moviéndose por medio. Por eso estas normas son de cumplimiento estricto:',
     [

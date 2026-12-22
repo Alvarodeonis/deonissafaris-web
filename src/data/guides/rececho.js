@@ -66,6 +66,19 @@ export default {
     'En Kazajistán, Kirguizia, Tayikistán o Mongolia se sube a caballo hasta los puestos de observación y se rastrea con telescopio terrestre durante horas. Cuando se localiza un buen macho, la entrada final se hace a pie y puede durar medio día. Se caza a más de 3.000 metros: la forma física es parte del equipo.',
     '### Antílopes en África',
     'Se sale al amanecer en vehículo y, cuando se ven huellas frescas o animales, se sigue a pie con el cazador profesional y los rastreadores. Los tiros, de 100 a 250 metros, casi siempre desde el trípode de varas que lleva el guía.',
+    '## Prismáticos y telescopio: cómo se mira',
+    'El recechista pasa más tiempo con los prismáticos en la cara que andando. Se mira sentado, con los codos apoyados en las rodillas o en la mochila, y por zonas: primero lo cercano, luego media ladera, luego lo lejano. Barra cada zona despacio, de izquierda a derecha, y vuelva a mirar lo que ya ha visto: los animales que estaban echados se levantan.',
+    'En montaña, el telescopio terrestre de 20 a 60 aumentos sirve para juzgar el trofeo a un kilómetro sin acercarse. Ahorra entradas inútiles: no hay que gastar dos horas de subida en un macho que no merece la pena. El guía suele llevarlo, pero si rececha por su cuenta, un trípode pequeño lo hace mucho más útil.',
+    '## Los errores más comunes',
+    [
+      '<b>Andar demasiado deprisa.</b> El que llega primero a la loma suele ver solo culos que se van.',
+      '<b>Asomarse de golpe.</b> Coronar una cresta de pie y con prisa es la forma más rápida de espantar todo lo que hay detrás.',
+      '<b>Olvidarse del viento al final.</b> Muchas entradas perfectas se pierden en los últimos 100 metros, cuando el viento cambia y nadie lo vuelve a mirar.',
+      '<b>Tirar sin apoyo o con el pulso alto.</b> Si llega sin aliento, espere un minuto. El animal que no le ha visto suele seguir ahí.',
+      '<b>Fiarse del cálculo de la distancia.</b> En montaña, y sobre todo cuesta arriba o cuesta abajo, casi todo el mundo se equivoca. Use el telémetro.',
+      '<b>Llevar ropa que suena.</b> El nailon de algunas chaquetas se oye a 50 metros en una mañana sin viento.',
+    ],
+    { tip: 'Antes de salir, siéntese en el campo diez minutos con los prismáticos sin moverse. Verá más animales en esos diez minutos que en una hora andando, y le servirá de práctica para la mañana del rececho.', h: 'Un ejercicio sencillo' },
     '## Qué llevar a un rececho',
     [
       'Prismáticos de calidad, de 8 o 10 aumentos. Son más importantes que el visor.',
@@ -79,6 +92,8 @@ export default {
     'El rececho de corzo en Hungría o Polonia lo hace cualquiera; el de íbex en Asia Central, no. Si va a montaña, prepárese durante dos o tres meses: subir cuestas, andar con mochila y escaleras. Llegar fresco al final de la entrada es lo que le permite disparar bien.',
   ],
   faq: [
+    ['¿Cuántos aumentos necesito en los prismáticos para recechar?', 'Unos 8 o 10 aumentos con objetivo de 42 mm. Con más aumentos cuesta sujetarlos firmes a pulso. En montaña, un telescopio de 20 a 60 aumentos ayuda a juzgar el trofeo de lejos.'],
+    ['¿Cuál es el error más común en el rececho?', 'Andar demasiado. El buen rececho es lento: mirar mucho, avanzar poco y no asomarse nunca de golpe a una loma.'],
     ['¿Qué diferencia hay entre rececho y aguardo?', 'En el rececho usted busca al animal y se acerca a él andando. En el aguardo, o espera, se queda quieto en un puesto y es el animal el que llega.'],
     ['¿Cuál es la mejor hora para recechar?', 'Las primeras horas de la mañana y las últimas de la tarde, cuando los animales salen a comer y se mueven. A mediodía suelen estar encamados.'],
     ['¿A qué distancia se dispara en un rececho?', 'Depende de la especie y del terreno: de 80 a 200 metros en el corzo, de 150 a 300 en el rebeco y la montaña, y de 100 a 250 en los antílopes africanos.'],

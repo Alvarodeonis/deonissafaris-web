@@ -8,6 +8,8 @@ import rececho from './guides/rececho.js';
 import batida from './guides/batida-monteria.js';
 import espera from './guides/espera.js';
 import consejos from './guides/consejos.js';
+import calibreJabali from './guides/calibre-jabali.js';
+import namibia from './guides/namibia-que-llevar.js';
 import { programs, programUrl } from './programs.js';
 import { u } from '../lib/url.js';
 
@@ -17,7 +19,7 @@ export const GUIDES_DRAFT = !!process.env.GUIDES_DRAFT;
 // Idiomas con las guías ya traducidas (src/i18n/text/<idioma>/91-guias.json). Añada cada idioma al terminarlo:
 // solo en estos salen las páginas, el enlace «Guías» del menú y las entradas del mapa del sitio.
 export const GUIDE_LANGS = ['es', 'en', 'de', 'fr', 'it', 'pt', 'pl', 'ro', 'cs', 'hu', 'ru', 'zh', 'sw'];
-export const guides = [calibres, marcas, rececho, batida, espera, consejos];
+export const guides = [calibres, marcas, calibreJabali, namibia, rececho, batida, espera, consejos];
 export const guideUrl = (g) => `guias/${g.slug}`;
 export const guideLangs = () => (GUIDES_DRAFT ? ['es'] : GUIDE_LANGS);
 
@@ -36,7 +38,7 @@ export const links = (html) => html.replace(/href="@p:([a-z0-9-]+)"/g, (m, s) =>
 
 // Enlazado interno: qué guías salen en cada especie y en cada programa («Guías para preparar su cacería»).
 // Orden: primero la modalidad (rececho, batida, espera), luego calibres y marcas, al final consejos.
-const ORDER = ['caza-a-rececho', 'caza-en-batida-y-monteria', 'caza-en-espera', 'calibres-de-caza', 'marcas-de-rifles-de-caza', 'consejos-de-caza'];
+const ORDER = ['caza-a-rececho', 'caza-en-batida-y-monteria', 'caza-en-espera', 'mejor-calibre-para-jabali', 'que-llevar-safari-namibia', 'calibres-de-caza', 'marcas-de-rifles-de-caza', 'consejos-de-caza'];
 const byOrder = (a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug);
 // Especies de caza menor (se cazan con escopeta): las guías son de rifle, no se enlazan.
 const SMALL = ['becada', 'urogallo', 'acuaticas-y-faisanes', 'palomas-y-perdices'];

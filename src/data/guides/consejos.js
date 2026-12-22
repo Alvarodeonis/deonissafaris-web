@@ -27,6 +27,7 @@ export default {
       'Aprenda dónde está el corazón de cada animal. La anatomía de un búfalo no es la de un ciervo.',
     ],
     { tip: 'Si su cacería es de caza peligrosa, practique también con miras abiertas y tiros rápidos a 30 o 40 metros. Es la distancia a la que se dispara al búfalo en monte cerrado.', h: 'Para el búfalo' },
+    { tip: 'El tiro en seco, sin munición, es la práctica más barata que existe. Con el rifle descargado y comprobado, apunte a un punto pequeño de la pared y apriete el disparador sin que se mueva la cruz. Diez minutos al día durante unas semanas mejoran el tiro más que una tarde en la galería. Con un rifle de percusión central moderno no hay problema; con armas antiguas o de percusión anular, use vainas de prácticas.', h: 'Practique en casa' },
     '## La forma física',
     'Cada cacería pide algo distinto. La espera de oso no exige nada; el íbex en Kirguizia a 3.500 metros exige mucho. Pregunte a su organizador qué le espera: kilómetros al día, desnivel, altitud, horas a caballo. Y entrene en consecuencia durante dos o tres meses: cuestas, escaleras, andar con la mochila cargada.',
     'Llegar en forma no es solo para aguantar: es para disparar bien. Con el pulso a 160 después de una subida, el tiro se mueve. Un cazador en forma recupera antes y tira mejor.',
@@ -40,6 +41,7 @@ export default {
       '<b>Una linterna frontal</b> y pilas de repuesto. Muchas cacerías empiezan y acaban de noche.',
     ],
     'Pregunte siempre al organizador si hay algo especial que llevar. En Quebec hace falta repelente de mosquitos; en el Altái, ropa para varios grados bajo cero; en el Kalahari, sombrero y mucha agua.',
+    'Si va a Namibia, tenemos una lista completa de equipaje según el mes en nuestra guía de <a href="@guias/que-llevar-safari-namibia">qué llevar a un safari de caza en Namibia</a>.',
     '## Los papeles del viaje',
     'Un viaje de caza internacional tiene más papeles que un viaje normal, y los plazos importan. Empiece con tiempo.',
     [

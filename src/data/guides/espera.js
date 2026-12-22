@@ -59,6 +59,14 @@ export default {
     ],
     { tip: 'Un oso o un jabalí herido de noche no se busca hasta que hay luz, y siempre con el guarda y su perro. Es la regla más importante de la espera. En Rumanía, por ejemplo, un oso herido en espera y no cobrado se paga: 2.000 €.', h: 'Si el animal se va herido' },
     'Para elegir calibre según la especie, vea nuestra <a href="@guias/calibres-de-caza">guía de calibres de caza</a>.',
+    '## Los errores más comunes en la espera',
+    [
+      '<b>Llegar tarde.</b> Entrar al puesto con el sol bajo es cruzarse con los animales que ya vienen al cebadero.',
+      '<b>Moverse al ver al primer animal.</b> Casi siempre detrás viene otro, y suele ser el bueno.',
+      '<b>Tirar sin luz suficiente.</b> Si no distingue bien el animal y lo que tiene detrás, no hay tiro. Siempre habrá otra noche.',
+      '<b>Bajar del puesto nada más tirar.</b> Un jabalí o un oso herido que oye ruido se va más lejos. Espere, y el rastro, con luz y con perro.',
+      '<b>Cambiar de puesto cada noche.</b> Si el viento es bueno, insistir en el mismo sitio suele dar más resultado que ir probando.',
+    ],
     '## La espera según la especie',
     '### Jabalí',
     'La espera de jabalí es una caza de verano y de noches de luna, en cebaderos, bebederos o siembras. En Rumanía y Bulgaria se espera desde torretas en el bosque, con guardas que conocen cada animal de su zona. El calibre, uno que pegue fuerte de cerca: .30-06, 8×57 IS o 9,3×62.',
@@ -72,6 +80,7 @@ export default {
     'En Hungría, Polonia, Rumanía o Inglaterra muchas jornadas de corzo combinan rececho y espera en torretas al amanecer y al atardecer. Para el ciervo, la espera en la linde de praderas y claros es una buena alternativa a la berrea.',
   ],
   faq: [
+    ['¿Qué calibre usar en una espera al jabalí?', 'Cualquier calibre medio con bala pesada: .30-06, 8×57 IS o 9,3×62. Lo explicamos en nuestra guía del mejor calibre para el jabalí.'],
     ['¿Qué diferencia hay entre espera y aguardo?', 'Ninguna: son dos nombres para la misma modalidad. El cazador se queda quieto en un puesto y espera a que llegue el animal.'],
     ['¿Cuál es la mejor luna para la espera de jabalí?', 'Las noches de luna llena o casi llena con el cielo despejado. Dan luz suficiente para identificar al animal y tirar con seguridad.'],
     ['¿A qué hora hay que llegar al puesto?', 'Al menos una hora antes de que anochezca, para colocarse, preparar el rifle y que la zona se tranquilice antes de que salgan los animales.'],

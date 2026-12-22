@@ -111,7 +111,7 @@ export default {
     '### Ciervo en berrea',
     'Un venado español pesa de 100 a 160 kilos; un ciervo de los Cárpatos o de Nueva Zelanda puede pasar de 200. Un <b>7×64</b>, un <b>.30-06</b> o un <b>8×68 S</b> con bala de 10 a 12 gramos de expansión controlada. En berrea el tiro suele ser de 80 a 200 metros, a menudo al amanecer, con poca luz: un visor luminoso ayuda.',
     '### Jabalí en espera, en batida y en Turquía',
-    'En espera, de noche y a 30 o 80 metros, cualquier calibre medio con bala pesada sirve: <b>.30-06</b>, <b>8×57 IS</b> o <b>9,3×62</b>. En batida y montería, a un jabalí en carrera, importa más una bala que entre y salga que la trayectoria. En Turquía los jabalíes son muy grandes y pueden pasar de 100 kilos, y conviene subir a un 9,3×62 o a un 8×68 S.',
+    'En espera, de noche y a 30 o 80 metros, cualquier calibre medio con bala pesada sirve: <b>.30-06</b>, <b>8×57 IS</b> o <b>9,3×62</b>. En batida y montería, a un jabalí en carrera, importa más una bala que entre y salga que la trayectoria. En Turquía los jabalíes son muy grandes y pueden pasar de 100 kilos, y conviene subir a un 9,3×62 o a un 8×68 S. Todo el detalle, con cuánto adelantar en carrera, en nuestra guía del <a href="@guias/mejor-calibre-para-jabali">mejor calibre para el jabalí</a>.',
     '### Kudu, órix, ñu y cebra en Namibia',
     'Es la caza de llanura más típica, y en Namibia la ley exige para ella un .270 o más y 2.700 julios en boca. El órix es famoso por lo duro que es: un tiro un poco atrás y se va kilómetros. Un <b>.30-06</b> o un <b>.300 Win. Mag.</b> con bala de 11 a 12 gramos de núcleo unido es la elección más segura. Los tiros, de 100 a 250 metros, desde las varas.',
     '### Springbok, impala y facochero',
