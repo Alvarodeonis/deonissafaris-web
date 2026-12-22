@@ -129,7 +129,7 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, m
         <h2>Cuánto cuesta cada trofeo</h2>
       </div>
       <div class="tbl">
-        <table>
+        <table class:list={{ linked: data.prices.linked }}>
           <thead><tr>{data.prices.head.map((h) => <th>{h}</th>)}</tr></thead>
           <tbody>{data.prices.linked
             ? data.prices.rows.map(([k, country, prog, price, href]) => <tr><th scope="row">{k}</th><td class="txt">{country}</td><td class="txt"><a href={u(href)}>{prog}</a></td><td>{price}</td></tr>)
@@ -266,6 +266,15 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, m
   tbody td.none { color: var(--stone); opacity: .5; }
   tbody tr { border-bottom: 1px solid var(--line); }
   tbody tr:hover { background: rgba(191, 18, 29, .06); }
+  /* Móvil: cada fila como ficha (trofeo y precio arriba; país y programa debajo). Antes el precio quedaba fuera de la pantalla. */
+  @media (max-width: 700px) {
+    table.linked thead { display: none; }
+    table.linked tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding: 12px 0; }
+    table.linked tbody th { grid-column: 1; grid-row: 1; padding: 0; font-size: 18px; }
+    table.linked tbody td { padding: 2px 0 0; }
+    table.linked tbody td:nth-child(4) { grid-column: 2; grid-row: 1; font-size: 18px; }
+    table.linked tbody td.txt { grid-column: 1 / -1; font-size: 14px; }
+  }
   .tnote { max-width: 960px; margin: 14px auto 0; font-size: 13px; color: var(--stone); }
 
   /* Preguntas */

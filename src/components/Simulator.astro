@@ -6,7 +6,7 @@ import { contact } from '../data/site.js';
 import { travel } from '../data/travel.js';
 const { p } = Astro.props;
 const s = p.simulator;
-const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryName} · ${p.title}`, whatsapp: p.category === 'caza-con-arco' ? contact.bowWhatsapp : contact.whatsapp, email: contact.email };
+const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryName} · ${p.title}`, country: p.countryName, ptitle: p.title, whatsapp: p.category === 'caza-con-arco' ? contact.bowWhatsapp : contact.whatsapp, email: contact.email };
 ---
 <section class="sim" id="simulador">
   <div class="wrap">
@@ -120,10 +120,10 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
   .pkgs { display: grid; gap: 10px; }
   .pkg { cursor: pointer; }
   .pkg input { position: absolute; opacity: 0; }
-  .pkg-body { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 16px 18px; background: var(--char-2); border: 1px solid transparent; transition: border-color .2s; }
+  .pkg-body { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: center; padding: 16px 18px; background: var(--char-2); border: 1px solid transparent; transition: border-color .2s; }
   .pkg input:checked + .pkg-body { border-color: var(--red); }
   .pkg input:focus-visible + .pkg-body { outline: 2px solid var(--red-hi); outline-offset: 2px; }
-  .pkg-label { font-weight: 500; }
+  .pkg-label { font-weight: 500; flex: 1 1 14em; }
   .pkg-price { font: 600 22px var(--display); white-space: nowrap; color: var(--bone); }
   .stepper-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 18px; background: var(--char-2); margin-bottom: 8px; }
   .stepper-row small, .t-min { display: block; color: var(--stone); font-size: 13px; }
@@ -180,7 +180,7 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
 </style>
 
 <script>
-  type Fee = { id: string; label: string; price: number; per: string; optional?: boolean; checked?: boolean };
+  type Fee = { id: string; label: string; price: number; per: string; optional?: boolean; checked?: boolean; pick?: string };
   type Pkg = { id: string; label: string; days: number; price?: number; tiers?: { min: number; max: number; price: number }[]; includedTrophies?: number; minTrophies?: number; minHint?: string; hunterStep?: number; feeOverrides?: Record<string, number> };
 
   const root = document.querySelector<HTMLElement>('[data-sim]')!;
@@ -189,6 +189,13 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
   const tn = (window as any).tn as (n: number, one: string, other: string) => string;
   const isQty = (f: Fee) => f.optional && f.per === 'hunter' && !/propina/i.test(f.label);
   const fmt = (n: number) => (window as any).money(n, cfg.currency);
+  // Grupos que no dicen la especie («Tasas de abate», «Tarifas»…): en el resumen y en el WhatsApp
+  // solo se pone la medida si el grupo aporta algo (p. ej. «Tasas de abate: muflón · Hasta 60 cm»).
+  const GENERIC = /^(tasas de abate( \d{4}.*| \(.*\))?|tarifas?( por trofeo| de trofeos)?|trofeos( \(.*\))?|precios?|extras|otros animales|precio (por pieza|del programa))$/i;
+  const tName = (t: any) => t.group && !GENERIC.test(t.group) ? `${tt(t.group)} · ${tt(t.name)}` : tt(t.name);
+  // Paquetes cuyo nombre es el título de la tabla de precios («Cazador», «Programa y precios»…).
+  const PKG_GENERIC = /^(cazador|caza|programa y precios|precios?|precio por cazador|tarifas por cazador.*|programa por cazador|servicio de caza)$/i;
+  const pName = (k: Pkg) => PKG_GENERIC.test(k.label) ? tt('Programa') : tt(k.label);
   const state = {
     pkg: cfg.packages[0].id as string,
     hunters: cfg.hunters.min as number,
@@ -215,7 +222,7 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
     const h = state.hunters;
     const lines: [string, number][] = [];
     const price = unitPrice(k, h);
-    lines.push([`${tt(k.label)} · ${h} ${tn(h, 'cazador', 'cazadores')} × ${fmt(price)}`, price * h]);
+    lines.push([`${pName(k)} · ${h} ${tn(h, 'cazador', 'cazadores')} × ${fmt(price)}`, price * h]);
     cfg.companions.forEach((c: any, i: number) => {
       const n = state.comps[i];
       if (!n) return;
@@ -228,7 +235,7 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
       if (!n || (t.minDays && k.days < t.minDays)) return;
       extraTrophies += n;
       if (t.cites) cites += n;
-      lines.push([`${tt(t.name)}${n > 1 ? ` × ${n}` : ''}`, t.price * n]);
+      lines.push([`${tName(t)}${n > 1 ? ` × ${n}` : ''}${t.plus ? ` (${tt('desde {x}', { x: fmt(t.price) })})` : ''}`, t.price * n]);
     });
     const ownTips: [string, number, number][] = [];
     const trophyCount = extraTrophies + (k.includedTrophies ?? 0) * h;
@@ -303,9 +310,10 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
       ? `${tt('Coste aproximado del viaje completo')}<b>${rng(total + xa, total + xb)}</b>`
       : `${tt('Coste aproximado del viaje completo')}<b>${fmt(total)} + ${rng(xa, xb)}</b>`;
 
-    const msg = [tt('Hola, me interesa el programa {x}.', { x: tt(cfg.title) }), '', tt('CACERÍA'), ...lines.map(([l, v]) => `• ${l}: ${fmt(v)}`), tt('Total cacería (simulador web): {x}', { x: fmt(total) }), ...(extras.length ? ['', tt('GASTOS APARTE (aprox.)'), ...extras.map(([l, a, b]) => `• ${l}: ${rng(a, b)}`)] : []), '', tt('¿Me podéis confirmar el precio, fechas y disponibilidad?')].join('\n');
+    // Mensaje para WhatsApp: programa y enlace a la ficha, líneas de la cacería, total y gastos aparte.
+    const msg = [tt('Hola, me interesa el programa {x}.', { x: `${tt(cfg.country)} · ${tt(cfg.ptitle)}` }), location.origin + location.pathname, '', tt('CACERÍA'), ...lines.map(([l, v]) => `• ${l}: ${fmt(v)}`), tt('Total cacería (simulador web): {x}', { x: fmt(total) }), ...(state.hunters > 1 ? [tt('{x} por cazador', { x: fmt(total / state.hunters) })] : []), ...(extras.length ? ['', tt('GASTOS APARTE (aprox.)'), ...extras.map(([l, a, b]) => `• ${l}: ${rng(a, b)}`)] : []), '', tt('¿Me pueden confirmar el precio, las fechas y la disponibilidad?')].join('\n');
     (root.querySelector('#send-wa') as HTMLAnchorElement).href = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`;
-    (root.querySelector('#send-mail') as HTMLAnchorElement).href = `mailto:${cfg.email}?subject=${encodeURIComponent(`${tt('Presupuesto')} ${tt(cfg.title)}`)}&body=${encodeURIComponent(msg)}`;
+    (root.querySelector('#send-mail') as HTMLAnchorElement).href = `mailto:${cfg.email}?subject=${encodeURIComponent(`${tt('Presupuesto')} ${tt(cfg.country)} · ${tt(cfg.ptitle)}`)}&body=${encodeURIComponent(msg)}`;
   }
 
   root.querySelectorAll<HTMLInputElement>('input[name="pkg"]').forEach((r) => r.addEventListener('change', () => {
@@ -340,6 +348,16 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
     }
     render();
   }));
-  root.querySelectorAll<HTMLInputElement>('[data-fee]').forEach((c) => c.addEventListener('change', () => { state.fees[c.dataset.fee!] = c.checked; render(); }));
+  root.querySelectorAll<HTMLInputElement>('[data-fee]').forEach((c) => c.addEventListener('change', () => {
+    state.fees[c.dataset.fee!] = c.checked;
+    // Opciones excluyentes (p. ej. un solo tipo de avioneta): marcar una desmarca las demás.
+    const f = cfg.fees.find((x: Fee) => x.id === c.dataset.fee);
+    if (c.checked && f?.pick) cfg.fees.forEach((x: Fee) => {
+      if (x.pick !== f.pick || x.id === f.id) return;
+      state.fees[x.id] = false;
+      const o = root.querySelector<HTMLInputElement>(`[data-fee="${x.id}"]`); if (o) o.checked = false;
+    });
+    render();
+  }));
   render();
 </script>

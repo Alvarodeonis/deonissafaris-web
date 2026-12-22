@@ -609,7 +609,7 @@ export const practical = {
         'Con arco se espera en charcas y saladeros, en puestos a ras de suelo o en árboles, a 20 o 45 metros.',
       ] },
       { icon: 'calibre', h: 'Calibre y disparo', p: [
-        'Un .300 o un 7 mm magnum sirve para casi todos. Para el eland conviene algo más pesado, y para los pequeños, como el steenbuck, basta un calibre medio.',
+        'Un .300 o un 7 mm magnum sirve para casi todos. Para el eland conviene algo más pesado, y para los pequeños, como el steenbok, basta un calibre medio.',
         'Los tiros van de 100 a 250 metros, casi siempre con palos de tiro. Practique en casa con ellos: es como se dispara allí.',
       ] },
       { icon: 'trofeo', h: 'Qué es un buen trofeo', p: [

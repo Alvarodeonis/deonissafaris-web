@@ -15,7 +15,7 @@ const { d, title } = Astro.props;
     </div>
     <div class="blocks">
       {d.blocks.map((b) => (
-        <article class:list={['block', { wide: b.table && b.table.head.length > 3 }]}>
+        <article class:list={['block', { wide: b.table && b.table.head.length > 3, pairs: b.table && b.table.head.length === 4 && b.table.head[0] === b.table.head[2] && b.table.head[1] === b.table.head[3] }]}>
           <h3>{b.title}</h3>
           {b.text && b.text.map((t) => <p>{t}</p>)}
           {b.list && <ul>{b.list.map((i) => <li>{i}</li>)}</ul>}
@@ -58,4 +58,10 @@ const { d, title } = Astro.props;
   td:nth-child(even), th:nth-child(even) { text-align: right; padding-right: 28px; }
   .block:not(.wide) td:last-child, .block:not(.wide) th:last-child { text-align: right; padding-right: 0; }
   @media (max-width: 600px) { dd:not(.short) { white-space: normal; } }
+  /* Tablas «Especie · € · Especie · €»: en el móvil, dos columnas (antes se cortaban los precios por la derecha). */
+  @media (max-width: 700px) {
+    .pairs tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .pairs th:nth-child(n+3) { display: none; }
+    .pairs td:nth-child(even), .pairs th:nth-child(even) { padding-right: 0; }
+  }
 </style>

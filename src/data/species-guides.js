@@ -55,7 +55,7 @@ export const speciesGuides = {
         ],
         cards: [
           ['Paquete económico', '1.800 €', 'Cuatro días en 2×1 con órix, dos springbok, babuino y chacal.', 'caza-en-africa/namibia/namibia-paquete-economico'],
-          ['Paquete Windhoek 1', '3.200 €', 'Seis días con órix, hartebeest rojo, impala, steenbuck, facochero, babuino y chacal.', 'caza-en-africa/namibia/namibia-paquete-windhoek'],
+          ['Paquete Windhoek 1', '3.200 €', 'Seis días con órix, hartebeest rojo, impala, steenbok, facochero, babuino y chacal.', 'caza-en-africa/namibia/namibia-paquete-windhoek'],
           ['Paquete Windhoek 2', '4.300 €', 'El mismo programa, pero con kudu en lugar de impala.', 'caza-en-africa/namibia/namibia-paquete-windhoek'],
         ],
       },
@@ -64,7 +64,7 @@ export const speciesGuides = {
         img: `${M}proyectos_62_img_7715.jpg`, alt: 'Ñu cazado en Limpopo, Sudáfrica',
         p: [
           'En Limpopo, junto al Parque Kruger, trabajamos con fincas privadas de 30.000 hectáreas y unas 34 especies posibles. Los paquetes son de seis días, cuatro de caza.',
-          'El más sencillo, con blesbuck, impala, facochero y duiker gris, cuesta 3.500 €. Es el sitio para buscar nyala (2.700 €), bushbuck (1.400 €) o sable (5.700 €).',
+          'El más sencillo, con blesbok, impala, facochero y duiker gris, cuesta 3.500 €. Es el sitio para buscar nyala (2.700 €), bushbuck (1.400 €) o sable (5.700 €).',
         ],
         link: ['Ver los paquetes de Limpopo', 'caza-en-africa/sudafrica/sudafrica-limpopo-paquetes-en-lodge-de-lujo'],
       },
@@ -165,7 +165,7 @@ export const speciesGuides = {
         img: `${M}proyectos_150_facochero alvaro namibia.jpg`, alt: 'Facochero cazado con arco en Namibia',
         p: [
           'Si va a cazar antílopes, el facochero suele venir incluido. El paquete Windhoek 1 de Namibia, de 3.200 €, lleva un facochero entre sus siete trofeos; uno extra cuesta 390 €.',
-          'En Limpopo, Sudáfrica, el paquete más sencillo, de 3.500 €, incluye blesbuck, impala, facochero y duiker gris. Allí un facochero adicional cuesta 550 €, y 700 € si pasa de 8 pulgadas.',
+          'En Limpopo, Sudáfrica, el paquete más sencillo, de 3.500 €, incluye blesbok, impala, facochero y duiker gris. Allí un facochero adicional cuesta 550 €, y 700 € si pasa de 8 pulgadas.',
         ],
         link: ['Ver el paquete Windhoek', 'caza-en-africa/namibia/namibia-paquete-windhoek'],
       },

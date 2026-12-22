@@ -203,6 +203,8 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
   .tip-h { font: 600 12px var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 8px; }
   .tip p:last-child { margin: 0; font-size: 17px; line-height: 1.65; }
   .tw { overflow-x: auto; margin: 8px 0 18px; border-radius: 14px; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+  /* Sombra en el borde cuando la tabla sigue a la derecha (en el móvil se ve que hay que deslizar). */
+  .tw { background: linear-gradient(to left, #fff 40%, rgba(255,255,255,0)) right / 36px 100% no-repeat local, radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.22), transparent) right / 16px 100% no-repeat scroll, #fff; }
   .tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
   .tbl th, .tbl td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
   .tbl thead th { font: 600 12px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--stone); background: var(--char); white-space: nowrap; }

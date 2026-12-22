@@ -36,9 +36,9 @@ const caucasus = (label) => ({
 });
 const mozTrophies = (list) => tr('Tasas de abate (trofeo + gobierno)', minD(list).map((t) => [t.name, t.price, t.minDays ? { minDays: t.minDays } : {}]));
 const mozCharter = (label) => [
-  { id: 'c206', label: label[0], price: 3000, per: 'group', optional: true },
-  { id: 'airvan', label: label[1], price: 3600, per: 'group', optional: true },
-  { id: 'islander', label: label[2], price: 4000, per: 'group', optional: true },
+  { id: 'c206', label: label[0], price: 3000, per: 'group', optional: true, pick: 'avioneta' },
+  { id: 'airvan', label: label[1], price: 3600, per: 'group', optional: true, pick: 'avioneta' },
+  { id: 'islander', label: label[2], price: 4000, per: 'group', optional: true, pick: 'avioneta' },
 ];
 const blackBear = (first) => ({
   currency: 'EUR', hunters: { min: 1, max: 4 },
