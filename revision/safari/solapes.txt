@@ -1,5 +1,3 @@
-225 ancho | 340>320 
-     iphone-se /noticias/ @0 ; iphone-se /noticias/ @164 ; iphone-se /noticias/ @329
 12 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
@@ -9,29 +7,29 @@ MODALIDADES DE CA» 810x1282 en 810x1242
 /
 GUÍAS DE CAZA
 MODALIDADES DE CA» 320x1369 en 320x1329 
-     iphone-se /guias/caza-en-batida-y-monteria/ @0 ; iphone-se /guias/caza-en-batida-y-monteria/ @163 ; iphone-se /guias/caza-en-batida-y-monteria/ @326
+     iphone-se /guias/caza-en-batida-y-monteria/ @0 ; iphone-se /guias/caza-en-batida-y-monteria/ @164 ; iphone-se /guias/caza-en-batida-y-monteria/ @328
 8 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
 MODALIDADES DE CA» 320x1267 en 320x1227 
-     iphone-se /guias/caza-a-rececho/ @0 ; iphone-se /guias/caza-a-rececho/ @164 ; iphone-se /guias/caza-a-rececho/ @328
+     iphone-se /guias/caza-a-rececho/ @0 ; iphone-se /guias/caza-a-rececho/ @165 ; iphone-se /guias/caza-a-rececho/ @330
 8 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
 ARMAS Y MUNICIÓN
 » 320x1290 en 320x1250 
-     iphone-se /guias/marcas-de-rifles-de-caza/ @0 ; iphone-se /guias/marcas-de-rifles-de-caza/ @177 ; iphone-se /guias/marcas-de-rifles-de-caza/ @354
+     iphone-se /guias/marcas-de-rifles-de-caza/ @0 ; iphone-se /guias/marcas-de-rifles-de-caza/ @176 ; iphone-se /guias/marcas-de-rifles-de-caza/ @352
 8 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
 MODALIDADES DE CA» 320x1314 en 320x1274 
-     iphone-se /guias/caza-en-espera/ @0 ; iphone-se /guias/caza-en-espera/ @164 ; iphone-se /guias/caza-en-espera/ @329
+     iphone-se /guias/caza-en-espera/ @0 ; iphone-se /guias/caza-en-espera/ @164 ; iphone-se /guias/caza-en-espera/ @327
 8 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
 CONSEJOS
 5 MIN DE» 320x1307 en 320x1267 
-     iphone-se /guias/consejos-de-caza/ @0 ; iphone-se /guias/consejos-de-caza/ @163 ; iphone-se /guias/consejos-de-caza/ @327
+     iphone-se /guias/consejos-de-caza/ @0 ; iphone-se /guias/consejos-de-caza/ @164 ; iphone-se /guias/consejos-de-caza/ @328
 8 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
@@ -53,7 +51,7 @@ CONSEJOS
 HUNTING GUIDES
 HUNTING METHODS
 7 » 320x1164 en 320x1124 
-     iphone-se /en/guias/caza-a-rececho/ @0 ; iphone-se /en/guias/caza-a-rececho/ @164 ; iphone-se /en/guias/caza-a-rececho/ @328
+     iphone-se /en/guias/caza-a-rececho/ @0 ; iphone-se /en/guias/caza-a-rececho/ @164 ; iphone-se /en/guias/caza-a-rececho/ @329
 6 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
@@ -82,7 +80,7 @@ NOTICIAS
 /
 TEMPORADAS Y VEDAS
 T» 320x867 en 320x827 
-     iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @0 ; iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @159 ; iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @319
+     iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @0 ; iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @158 ; iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @317
 6 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
@@ -132,13 +130,13 @@ NOTICIAS
 DESTINOS
 DESTINOS
 TA» 320x695 en 320x655 
-     iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @0 ; iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @161 ; iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @321
+     iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @0 ; iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @159 ; iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @319
 5 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
 ARMAS Y MUNICIÓN
 » 320x1443 en 320x1403 
-     iphone-se /guias/calibres-de-caza/ @0 ; iphone-se /guias/calibres-de-caza/ @291 ; iphone-se /guias/calibres-de-caza/ @583
+     iphone-se /guias/calibres-de-caza/ @0 ; iphone-se /guias/calibres-de-caza/ @291 ; iphone-se /guias/calibres-de-caza/ @581
 5 texto-cortado | nw>section.nw-hero.dark «INICIO
 /
 NOTICIAS
@@ -154,6 +152,10 @@ DESTINOS
 DESTINOS
 TA» 393x686 en 393x646 
      iphone15 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @0 ; iphone15 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @184 ; iphone15 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @368
+4 texto-sobre-texto | photo-card>span.tag «Nuevo» / info>div.eyebrow «Macedonia» 
+     iphone-se /guias/caza-en-batida-y-monteria/ @10983 ; iphone-se /guias/caza-en-batida-y-monteria/ @11147 ; iphone-se /guias/caza-en-batida-y-monteria/ @11311
+4 texto-sobre-texto | photo-card>span.tag «Nuevo» / info>h3 «Lobo y jabalí en batida» 
+     iphone-se /guias/caza-en-batida-y-monteria/ @10983 ; iphone-se /guias/caza-en-batida-y-monteria/ @11147 ; iphone-se /guias/caza-en-batida-y-monteria/ @11311
 4 texto-cortado | nw>section.nw-hero.dark «INICIO
 /
 NOTICIAS
@@ -167,11 +169,6 @@ TA» 810x896 en 810x856
 4 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
-MODALIDADES DE CA» 1080x797 en 1080x757 
-     ipad-h /guias/caza-en-batida-y-monteria/ @0 ; ipad-h /guias/caza-en-batida-y-monteria/ @222 ; ipad-h /guias/caza-en-batida-y-monteria/ @443
-4 texto-cortado | gd>section.gd-hero.dark «INICIO
-/
-GUÍAS DE CAZA
 ARMAS Y MUNICIÓN
 » 1080x797 en 1080x757 
      ipad-h /guias/calibres-de-caza/ @0 ; ipad-h /guias/calibres-de-caza/ @230 ; ipad-h /guias/calibres-de-caza/ @461
@@ -181,6 +178,11 @@ GUÍAS DE CAZA
 ARMAS Y MUNICIÓN
 » 1080x742 en 1080x702 
      ipad-h /guias/marcas-de-rifles-de-caza/ @0 ; ipad-h /guias/marcas-de-rifles-de-caza/ @227 ; ipad-h /guias/marcas-de-rifles-de-caza/ @454
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 1080x797 en 1080x757 
+     ipad-h /guias/caza-en-batida-y-monteria/ @0 ; ipad-h /guias/caza-en-batida-y-monteria/ @222 ; ipad-h /guias/caza-en-batida-y-monteria/ @443
 4 texto-cortado | gd>section.gd-hero.dark «INICIO
 /
 GUÍAS DE CAZA
