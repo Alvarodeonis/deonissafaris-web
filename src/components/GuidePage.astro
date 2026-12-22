@@ -253,4 +253,6 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
     .facts div { flex-direction: row; align-items: baseline; gap: 12px; }
     .facts b { font-size: 26px; }
   }
+  /* Móvil: 2 programas por fila, como en el resto de la web (texto debajo de la foto). */
+  @media (max-width: 600px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; } }
 </style>

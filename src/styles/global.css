@@ -208,16 +208,16 @@ body:has(.program-hero) .site-header .logo img { width: 92px; }
    y el texto va debajo de la foto, no encima, para que se lea bien en una tarjeta estrecha. */
 @media (max-width: 600px) {
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
-  .grid-3 .photo-card { aspect-ratio: auto; display: flex; flex-direction: column; }
-  .grid-3 .photo-card img { aspect-ratio: 4 / 3; height: auto; }
-  .grid-3 .photo-card::after { display: none; }
-  .grid-3 .photo-card .info { position: static; padding: 10px 10px 12px; flex: 1; }
-  .grid-3 .photo-card h3 { font-size: 19px; line-height: 1.15; }
-  .grid-3 .photo-card .meta { font-size: 12.5px; margin-top: 4px; }
-  .grid-3 .photo-card .price { font-size: 9.5px; letter-spacing: .12em; margin-top: 6px; }
-  .grid-3 .photo-card .price b { font-size: 17px; }
-  .grid-3 .photo-card .eyebrow { font-size: 9px; letter-spacing: .14em; }
-  .grid-3 .photo-card .rec-badge { top: 6px; left: 6px; padding: 5px 7px; font-size: 8.5px; letter-spacing: .1em; }
+  .grid-3 .photo-card, .pgrid .photo-card { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .grid-3 .photo-card img, .pgrid .photo-card img { aspect-ratio: 4 / 3; height: auto; }
+  .grid-3 .photo-card::after, .pgrid .photo-card::after { display: none; }
+  .grid-3 .photo-card .info, .pgrid .photo-card .info { position: static; padding: 10px 10px 12px; flex: 1; }
+  .grid-3 .photo-card h3, .pgrid .photo-card h3 { font-size: 19px; line-height: 1.15; }
+  .grid-3 .photo-card .meta, .pgrid .photo-card .meta { font-size: 12.5px; margin-top: 4px; }
+  .grid-3 .photo-card .price, .pgrid .photo-card .price { font-size: 9.5px; letter-spacing: .12em; margin-top: 6px; }
+  .grid-3 .photo-card .price b, .pgrid .photo-card .price b { font-size: 17px; }
+  .grid-3 .photo-card .eyebrow, .pgrid .photo-card .eyebrow { font-size: 9px; letter-spacing: .14em; }
+  .grid-3 .photo-card .rec-badge, .pgrid .photo-card .rec-badge, .grid-3 .photo-card .tag, .pgrid .photo-card .tag { top: 6px; left: 6px; padding: 5px 7px; font-size: 8.5px; letter-spacing: .1em; }
 }
 
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 32px; flex-wrap: wrap; margin-bottom: 28px; }

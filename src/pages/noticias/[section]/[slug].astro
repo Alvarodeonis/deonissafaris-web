@@ -172,4 +172,6 @@ const schema = [{
   .mt b { font: 600 17px/1.3 var(--label); }
   .mt .d { font-size: 13px; color: var(--stone); }
   @media (max-width: 900px) { .hgrid { grid-template-columns: 1fr; gap: 26px; } .cols { grid-template-columns: 1fr; gap: 26px; } .side .ask { position: static; } }
+  /* Móvil: 2 programas por fila, como en el resto de la web (texto debajo de la foto). */
+  @media (max-width: 600px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; } }
 </style>
