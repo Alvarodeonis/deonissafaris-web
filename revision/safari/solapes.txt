@@ -1,0 +1,264 @@
+225 ancho | 340>320 
+     iphone-se /noticias/ @0 ; iphone-se /noticias/ @164 ; iphone-se /noticias/ @329
+12 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 810x1282 en 810x1242 
+     ipad-v /guias/caza-en-batida-y-monteria/ @0 ; ipad-v /guias/caza-en-batida-y-monteria/ @222 ; ipad-v /guias/caza-en-batida-y-monteria/ @444
+9 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 320x1369 en 320x1329 
+     iphone-se /guias/caza-en-batida-y-monteria/ @0 ; iphone-se /guias/caza-en-batida-y-monteria/ @163 ; iphone-se /guias/caza-en-batida-y-monteria/ @326
+8 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 320x1267 en 320x1227 
+     iphone-se /guias/caza-a-rececho/ @0 ; iphone-se /guias/caza-a-rececho/ @164 ; iphone-se /guias/caza-a-rececho/ @328
+8 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 320x1290 en 320x1250 
+     iphone-se /guias/marcas-de-rifles-de-caza/ @0 ; iphone-se /guias/marcas-de-rifles-de-caza/ @177 ; iphone-se /guias/marcas-de-rifles-de-caza/ @354
+8 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 320x1314 en 320x1274 
+     iphone-se /guias/caza-en-espera/ @0 ; iphone-se /guias/caza-en-espera/ @164 ; iphone-se /guias/caza-en-espera/ @329
+8 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+CONSEJOS
+5 MIN DE» 320x1307 en 320x1267 
+     iphone-se /guias/consejos-de-caza/ @0 ; iphone-se /guias/consejos-de-caza/ @163 ; iphone-se /guias/consejos-de-caza/ @327
+8 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 1440x781 en 1440x741 
+     pc-1440 /guias/caza-a-rececho/ @0 ; pc-1440 /guias/caza-a-rececho/ @224 ; pc-1440 /guias/caza-a-rececho/ @449
+7 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 393x1222 en 393x1182 
+     iphone15 /guias/caza-en-batida-y-monteria/ @0 ; iphone15 /guias/caza-en-batida-y-monteria/ @189 ; iphone15 /guias/caza-en-batida-y-monteria/ @378
+7 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+CONSEJOS
+5 MIN DE» 393x1229 en 393x1189 
+     iphone15 /guias/consejos-de-caza/ @0 ; iphone15 /guias/consejos-de-caza/ @188 ; iphone15 /guias/consejos-de-caza/ @376
+7 texto-cortado | gd>section.gd-hero.dark «HOME
+/
+HUNTING GUIDES
+HUNTING METHODS
+7 » 320x1164 en 320x1124 
+     iphone-se /en/guias/caza-a-rececho/ @0 ; iphone-se /en/guias/caza-a-rececho/ @164 ; iphone-se /en/guias/caza-a-rececho/ @328
+6 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 393x1137 en 393x1097 
+     iphone15 /guias/caza-a-rececho/ @0 ; iphone15 /guias/caza-a-rececho/ @189 ; iphone15 /guias/caza-a-rececho/ @379
+6 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 393x1167 en 393x1127 
+     iphone15 /guias/marcas-de-rifles-de-caza/ @0 ; iphone15 /guias/marcas-de-rifles-de-caza/ @189 ; iphone15 /guias/marcas-de-rifles-de-caza/ @379
+6 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 393x1167 en 393x1127 
+     iphone15 /guias/caza-en-espera/ @0 ; iphone15 /guias/caza-en-espera/ @188 ; iphone15 /guias/caza-en-espera/ @376
+6 texto-cortado | gd>section.gd-hero.dark «HOME
+/
+HUNTING GUIDES
+HUNTING METHODS
+7 » 393x1137 en 393x1097 
+     iphone15 /en/guias/caza-a-rececho/ @0 ; iphone15 /en/guias/caza-a-rececho/ @190 ; iphone15 /en/guias/caza-a-rececho/ @380
+6 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+TEMPORADAS Y VEDAS
+T» 320x867 en 320x827 
+     iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @0 ; iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @159 ; iphone-se /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @319
+6 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 810x1214 en 810x1174 
+     ipad-v /guias/caza-a-rececho/ @0 ; ipad-v /guias/caza-a-rececho/ @226 ; ipad-v /guias/caza-a-rececho/ @453
+6 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 810x1356 en 810x1316 
+     ipad-v /guias/calibres-de-caza/ @0 ; ipad-v /guias/calibres-de-caza/ @237 ; ipad-v /guias/calibres-de-caza/ @473
+6 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 810x1251 en 810x1211 
+     ipad-v /guias/marcas-de-rifles-de-caza/ @0 ; ipad-v /guias/marcas-de-rifles-de-caza/ @227 ; ipad-v /guias/marcas-de-rifles-de-caza/ @454
+6 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+CONSEJOS
+5 MIN DE» 810x1282 en 810x1242 
+     ipad-v /guias/consejos-de-caza/ @0 ; ipad-v /guias/consejos-de-caza/ @224 ; ipad-v /guias/consejos-de-caza/ @448
+6 texto-cortado | gd>section.gd-hero.dark «HOME
+/
+HUNTING GUIDES
+HUNTING METHODS
+7 » 810x1248 en 810x1208 
+     ipad-v /en/guias/caza-a-rececho/ @0 ; ipad-v /en/guias/caza-a-rececho/ @226 ; ipad-v /en/guias/caza-a-rececho/ @452
+5 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+TEMPORADAS Y VEDAS
+T» 393x800 en 393x760 
+     iphone15 /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @0 ; iphone15 /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @181 ; iphone15 /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @361
+5 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 393x1301 en 393x1261 
+     iphone15 /guias/calibres-de-caza/ @0 ; iphone15 /guias/calibres-de-caza/ @254 ; iphone15 /guias/calibres-de-caza/ @508
+5 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+DESTINOS
+DESTINOS
+TA» 320x695 en 320x655 
+     iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @0 ; iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @161 ; iphone-se /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @321
+5 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 320x1443 en 320x1403 
+     iphone-se /guias/calibres-de-caza/ @0 ; iphone-se /guias/calibres-de-caza/ @291 ; iphone-se /guias/calibres-de-caza/ @583
+5 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+TEMPORADAS Y VEDAS
+T» 810x952 en 810x912 
+     ipad-v /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @0 ; ipad-v /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @205 ; ipad-v /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @409
+4 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+DESTINOS
+DESTINOS
+TA» 393x686 en 393x646 
+     iphone15 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @0 ; iphone15 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @184 ; iphone15 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @368
+4 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+DESTINOS
+DESTINOS
+TA» 810x896 en 810x856 
+     ipad-v /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @0 ; ipad-v /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @214 ; ipad-v /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @428
+4 texto-sobre-texto | div.eyebrow «Escritas por cazadores» / h1 «Guías de caza» 
+     ipad-h /guias/ @0 ; ipad-h /guias/ @199 ; pc-1440 /guias/ @0
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 1080x797 en 1080x757 
+     ipad-h /guias/caza-en-batida-y-monteria/ @0 ; ipad-h /guias/caza-en-batida-y-monteria/ @222 ; ipad-h /guias/caza-en-batida-y-monteria/ @443
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 1080x797 en 1080x757 
+     ipad-h /guias/calibres-de-caza/ @0 ; ipad-h /guias/calibres-de-caza/ @230 ; ipad-h /guias/calibres-de-caza/ @461
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 1080x742 en 1080x702 
+     ipad-h /guias/marcas-de-rifles-de-caza/ @0 ; ipad-h /guias/marcas-de-rifles-de-caza/ @227 ; ipad-h /guias/marcas-de-rifles-de-caza/ @454
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 1080x772 en 1080x732 
+     ipad-h /guias/caza-en-espera/ @0 ; ipad-h /guias/caza-en-espera/ @220 ; ipad-h /guias/caza-en-espera/ @440
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+CONSEJOS
+5 MIN DE» 1080x797 en 1080x757 
+     ipad-h /guias/consejos-de-caza/ @0 ; ipad-h /guias/consejos-de-caza/ @219 ; ipad-h /guias/consejos-de-caza/ @437
+4 texto-cortado | gd>section.gd-hero.dark «HOME
+/
+HUNTING GUIDES
+HUNTING METHODS
+7 » 1080x702 en 1080x662 
+     ipad-h /en/guias/caza-a-rececho/ @0 ; ipad-h /en/guias/caza-a-rececho/ @220 ; ipad-h /en/guias/caza-a-rececho/ @441
+4 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+TEMPORADAS Y VEDAS
+T» 1440x690 en 1440x650 
+     pc-1440 /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @0 ; pc-1440 /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @209 ; pc-1440 /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @419
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 1440x806 en 1440x766 
+     pc-1440 /guias/calibres-de-caza/ @0 ; pc-1440 /guias/calibres-de-caza/ @236 ; pc-1440 /guias/calibres-de-caza/ @471
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+ARMAS Y MUNICIÓN
+» 1440x781 en 1440x741 
+     pc-1440 /guias/marcas-de-rifles-de-caza/ @0 ; pc-1440 /guias/marcas-de-rifles-de-caza/ @226 ; pc-1440 /guias/marcas-de-rifles-de-caza/ @453
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 1440x812 en 1440x772 
+     pc-1440 /guias/caza-en-batida-y-monteria/ @0 ; pc-1440 /guias/caza-en-batida-y-monteria/ @224 ; pc-1440 /guias/caza-en-batida-y-monteria/ @448
+4 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+CONSEJOS
+5 MIN DE» 1440x781 en 1440x741 
+     pc-1440 /guias/consejos-de-caza/ @0 ; pc-1440 /guias/consejos-de-caza/ @220 ; pc-1440 /guias/consejos-de-caza/ @440
+4 texto-cortado | gd>section.gd-hero.dark «HOME
+/
+HUNTING GUIDES
+HUNTING METHODS
+7 » 1440x781 en 1440x741 
+     pc-1440 /en/guias/caza-a-rececho/ @0 ; pc-1440 /en/guias/caza-a-rececho/ @225 ; pc-1440 /en/guias/caza-a-rececho/ @450
+3 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+TEMPORADAS Y VEDAS
+T» 1080x611 en 1080x571 
+     ipad-h /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @0 ; ipad-h /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @204 ; ipad-h /noticias/temporadas-y-vedas/orden-caza-cantabria-2026-2027-rebeco-corzo/ @408
+3 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+DESTINOS
+DESTINOS
+TA» 1080x550 en 1080x510 
+     ipad-h /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @0 ; ipad-h /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @204 ; ipad-h /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @409
+3 texto-cortado | gd>section.gd-hero.dark «INICIO
+/
+GUÍAS DE CAZA
+MODALIDADES DE CA» 1080x702 en 1080x662 
+     ipad-h /guias/caza-a-rececho/ @0 ; ipad-h /guias/caza-a-rececho/ @221 ; ipad-h /guias/caza-a-rececho/ @442
+3 texto-cortado | nw>section.nw-hero.dark «INICIO
+/
+NOTICIAS
+/
+DESTINOS
+DESTINOS
+TA» 1440x616 en 1440x576 
+     pc-1440 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @0 ; pc-1440 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @204 ; pc-1440 /noticias/destinos/tayikistan-cupos-caza-marco-polo-markhor-2026-2027/ @408
