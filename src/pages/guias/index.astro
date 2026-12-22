@@ -55,7 +55,7 @@ const [first, ...rest] = guides;
   .lead-card p { font-size: 17px; line-height: 1.6; color: #d6d1c6; margin: 0; }
   .foot { display: flex; gap: 20px; justify-content: space-between; width: 100%; font: 500 14px var(--label); color: #cfc9bd; }
   .more { color: #fff; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 22px; margin-top: 26px; }
   .grid a { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.08); text-decoration: none; color: inherit; transition: transform .3s; }
   .grid a:hover { transform: translateY(-4px); }
   .grid .ph { aspect-ratio: 4 / 3; }

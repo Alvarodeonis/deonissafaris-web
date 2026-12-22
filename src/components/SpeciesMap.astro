@@ -8,7 +8,8 @@ import world110 from 'world-atlas/countries-110m.json';
 import { u } from '../lib/url.js';
 
 const { map, title = 'Dónde cazamos' } = Astro.props;
-const [x0, y0, x1, y1] = map.bbox;
+// Sin pasar de ±180° de longitud: si no, el mapa da la vuelta y los puntos de Asia quedan fuera.
+const [x0, y0, x1, y1] = [Math.max(-179.9, map.bbox[0]), map.bbox[1], Math.min(179.9, map.bbox[2]), map.bbox[3]];
 // Regiones grandes (varios continentes): proyección del mundo; si no, Mercator. El alto se ajusta a la zona.
 const wide = x1 - x0 > 80;
 const W = wide ? 1100 : 720;
@@ -32,6 +33,40 @@ const labels = land.filter((f) => on.has(f.properties.name)).map((f) => {
   return { x, y: y + dy, name: es };
 });
 const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); return { ...p, i, x, y }; });
+// Puntos casi en el mismo sitio: se separan lo justo para que no se monten.
+for (let it = 0; it < 300; it++) {
+  let moved = false;
+  for (let i = 0; i < pins.length; i++) for (let j = i + 1; j < pins.length; j++) {
+    const p = pins[i], q = pins[j];
+    let dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+    if (d >= 25) continue;
+    if (d < .01) { dx = Math.cos(j); dy = Math.sin(j); d = 1; }
+    const k = (25 - d) / 2 / d + .001;
+    p.x -= dx * k; p.y -= dy * k; q.x += dx * k; q.y += dy * k; moved = true;
+  }
+  if (!moved) break;
+}
+// Ningún punto pegado al borde (Nueva Zelanda queda justo en el filo del mapa del mundo).
+for (const p of pins) { p.x = Math.min(W - 14, Math.max(14, p.x)); p.y = Math.min(H - 14, Math.max(14, p.y)); }
+// Números y nombres de país sin montarse: se prueba cada hueco alrededor del punto y se coge el primero libre.
+const boxes = pins.map((p) => [p.x - 13, p.y - 13, p.x + 13, p.y + 13]);
+const hit = (b) => b[0] < 0 || b[2] > W || b[1] < 0 || b[3] > H || boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+for (const p of pins) {
+  const w = String(p.i + 1).length * 11 + 6, h = 20;
+  const tries = [];
+  for (const d of [14, 24, 36, 50]) tries.push([d, 6, 'start'], [-d, 6, 'end'], [0, -d + 2, 'middle'], [0, d + 10, 'middle'], [d * .8, -d * .6, 'start'], [-d * .8, -d * .6, 'end'], [d * .8, d * .9, 'start'], [-d * .8, d * .9, 'end']);
+  const box = ([dx, dy, a]) => { const x = p.x + dx, y = p.y + dy; const l = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; return [l - 3, y - h + 5, l + w + 3, y + 5]; };
+  const t = tries.find((c) => !hit(box(c))) ?? tries[0];
+  p.lx = p.x + t[0]; p.ly = p.y + t[1]; p.la = t[2]; p.far = Math.hypot(t[0], t[1]) > 30;
+  boxes.push(box(t));
+}
+for (const l of labels) {
+  const w = l.name.length * 12.6, h = 17;
+  const box = (dy) => [l.x - w / 2 - 3, l.y + dy - h + 2, l.x + w / 2 + 3, l.y + dy + 4];
+  const dy = [0, -18, 18, -36, 36, -54, 54].find((d) => !hit(box(d)));
+  if (dy === undefined) { l.hide = true; continue; }
+  boxes.push(box(dy)); l.y += dy;
+}
 ---
 <div class:list={['smap', { wide }]} data-smap>
   <div class="smap-svg">
@@ -42,12 +77,13 @@ const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); retur
       <g>
         {land.map((f) => <path d={path(f)} class:list={['c', { on: on.has(f.properties.name) }]} />)}
       </g>
-      {labels.map((l) => <text x={l.x} y={l.y} class="lbl" text-anchor="middle">{l.name}</text>)}
+      {labels.filter((l) => !l.hide).map((l) => <text x={l.x} y={l.y} class="lbl" text-anchor="middle">{l.name}</text>)}
       {pins.map((p) => (
         <a href={u(p.href)} class="pin" data-i={p.i} aria-label={`${p.name} · ${p.place}`}>
           <circle cx={p.x} cy={p.y} r="26" fill="url(#pinglow)" class="glow" />
           <circle cx={p.x} cy={p.y} r="9" class="dot" />
-          <text x={p.x + 14} y={p.y + 6} class="num">{p.i + 1}</text>
+          {p.far && <line x1={p.x} y1={p.y} x2={p.lx - (p.la === 'start' ? 3 : p.la === 'end' ? -3 : 0)} y2={p.ly - 6} class="lead" />}
+          <text x={p.lx} y={p.ly} class="num" text-anchor={p.la}>{p.i + 1}</text>
         </a>
       ))}
     </svg>
@@ -93,6 +129,7 @@ const pins = map.pins.map((p, i) => { const [x, y] = proj([p.lon, p.lat]); retur
   .pin .dot { fill: #d81e2a; stroke: #f2efe8; stroke-width: 2; transition: r .2s; }
   .pin .glow { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
   .pin .num { fill: #f2efe8; font: 600 17px var(--label); pointer-events: none; paint-order: stroke; stroke: #0f0c0a; stroke-width: 3px; }
+  .pin .lead { stroke: rgba(242, 239, 232, .55); stroke-width: 1; }
   .pin.act .dot, .pin:hover .dot { r: 13; }
   @keyframes pulse { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
   .smap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

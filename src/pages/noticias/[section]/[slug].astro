@@ -162,9 +162,9 @@ const schema = [{
   .btn { display: block; text-align: center; background: var(--red); color: #fff; padding: 13px 16px; border-radius: 999px; text-decoration: none; font: 600 13px var(--label); letter-spacing: .06em; }
   .progs, .more { margin-top: 64px; }
   .progs h2, .more h2 { font-size: 36px; margin-bottom: 22px; }
-  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px; }
   .all { display: inline-block; margin-top: 18px; color: var(--red); font: 600 14px var(--label); text-decoration: none; }
-  .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px; }
   .mgrid a { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.08); text-decoration: none; color: inherit; transition: transform .3s; }
   .mgrid a:hover { transform: translateY(-4px); }
   .mgrid .ph { aspect-ratio: 4 / 3; }
