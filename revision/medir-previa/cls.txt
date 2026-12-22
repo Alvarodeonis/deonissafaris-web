@@ -1,0 +1,63 @@
+##### /
+=== desktop CLS≈0.008 entries 2
+0.0062 t302 y0  DIV#ck.ck 735->753 h205->187 | P 476->475 h62->64 | NAV#nav.main-nav 18->18 h39->39
+0.0022 t316 y0  #text 347->345 h118->118
+=== movil CLS≈0.000 entries 1
+0.0099 t469 y0 INPUT DIV#ck.ck 591->605 h247->233 | #text 284->283 h84->84 | #text 383->381 h46->46
+=== laptop CLS≈0.014 entries 2
+0.0140 t257 y0  #text 243->241 h112->112 | DIV#ck.ck 512->533 h208->187 | P 365->364 h62->63 | NAV#nav.main-nav 18->18 h39->39
+##### /caza-en-africa/namibia/
+=== desktop CLS≈0.026 entries 1
+0.0258 t291 y0  SECTION.list 331->335 h608->604 | #text 137->134 h81->81 | #text 228->226 h78->78 | NAV#nav.main-nav 18->18 h39->39 | #text 317->317 h18->18
+=== movil CLS≈0.000 entries 1
+0.0121 t261 y0 INPUT SECTION.list 418->426 h421->413 | SPAN 120->120 h18->18 | SPAN 120->120 h18->18
+=== laptop CLS≈0.023 entries 2
+0.0224 t220 y0  SECTION.list 327->331 h392->388 | #text 224->222 h78->78 | NAV#nav.main-nav 18->18 h39->39 | #text 313->313 h18->18 | A 104->104 h18->18
+##### /caza-en-africa/namibia/namibia-paquete-windhoek/
+=== desktop CLS≈0.015 entries 1
+0.0146 t378 y0  SECTION.intro 692->695 h247->244 | DIV.hero-act 321->324 h346->346 | NAV#nav.main-nav 18->18 h39->39 | #text 189->186 h65->65 | #text 263->263 h41->41
+=== movil CLS≈0.000 entries 2
+0.0021 t381 y0 INPUT DIV#ck.ck 592->586 h247->253 | #text 453->450 h19->19
+0.0104 t402 y0 INPUT DIV.hero-act 493->496 h295->295 | DIV#ck.ck 585->605 h253->233 | SECTION.intro 792->795 h46->43 | #text 435->435 h41->41 | A 327->327 h18->18
+=== laptop CLS≈0.171 entries 1
+0.1707 t375 y0  BUTTON.hero-media 134->104 h542->542 | DIV.hero-act 318->321 h391->329 | DIV#ck.ck 515->533 h205->187 | SECTION.intro 0->675 h0->44 | NAV#nav.main-nav 18->18 h39->39
+##### /noticias/
+=== desktop CLS≈0.017 entries 1
+0.0172 t429 y0  DIV#ck.ck 735->753 h205->187 | H2 571->584 h190->162 | #text 262->259 h88->88 | P.lead 253->282 h86->57 | P 777->757 h86->86
+=== movil CLS≈0.000 entries 1
+0.0176 t288 y0 INPUT SECTION.nw-list 601->572 h237->266 | DIV#ck.ck 591->605 h247->233 | NAV.chips 420->391 h198->198
+=== laptop CLS≈0.021 entries 1
+0.0207 t412 y0  DIV#ck.ck 515->533 h205->187 | H2 549->577 h170->142 | #text 263->259 h84->84 | P.lead 249->278 h86->57 | NAV#nav.main-nav 18->18 h39->39
+##### /guias/calibres-de-caza/
+=== desktop CLS≈0.164 entries 1
+0.1637 t455 y0  FIGURE.hpic 330->101 h210->625 | DIV.wrap.facts 697->655 h88->131 | DIV.wrap.cols 877->830 h62->109 | H1 242->239 h202->165 | P.hlead 466->419 h151->151
+=== movil CLS≈0.000 entries 1
+0.0552 t316 y0 INPUT FIGURE.hpic 584->526 h255->312 | P.hlead 355->324 h243->212 | H1 193->192 h141->115 | SPAN.pill.ghost 150->150 h27->30
+=== laptop CLS≈0.124 entries 2
+0.0943 t364 y0  FIGURE.hpic 325->124 h210->595
+0.0294 t424 y0  FIGURE.hpic 124->104 h595->613 | P.hlead 455->411 h151->151 | #text 459->412 h148->148 | H1 243->240 h190->156 | DIV#ck.ck 515->533 h205->187
+##### /especies/antilope-negro/
+=== desktop CLS≈0.012 entries 2
+0.0108 t486 y0  DIV.wrap 187->184 h212->215 | DIV#ck.ck 735->753 h205->187 | NAV#nav.main-nav 18->18 h39->39 | #text 387->384 h16->16
+0.0012 t498 y0  #text 218->215 h88->88 | #text 312->311 h56->56
+=== movil CLS≈0.000 entries 1
+0.0114 t272 y0 INPUT DIV#ck.ck 591->605 h247->233 | DIV.wrap 164->161 h175->178 | #text 327->324 h16->16
+=== laptop CLS≈0.015 entries 1
+0.0150 t261 y0  DIV.wrap 194->191 h205->208 | DIV#ck.ck 515->533 h205->187 | NAV#nav.main-nav 18->18 h39->39 | #text 387->384 h16->16
+##### /videos/
+=== desktop CLS≈0.017 entries 2
+0.0169 t406 y0  SECTION.dark.nf-rows 625->629 h314->310 | DIV.bb-txt 265->269 h285->285 | NAV#nav.main-nav 18->18 h39->39 | #text 231->231 h18->18
+=== movil CLS≈0.000 entries 1
+0.0151 t303 y0 INPUT DIV.bb-txt 415->417 h303->278 | DIV#ck.ck 591->605 h247->233 | SECTION.dark.nf-rows 772->748 h66->90 | #text 396->396 h18->18
+=== laptop CLS≈0.023 entries 2
+0.0100 t263 y0  DIV.bb-txt 257->261 h278->305 | SECTION.dark.nf-rows 607->638 h112->81 | DIV#ck.ck 515->512 h205->208
+0.0128 t287 y0  SECTION.dark.nf-rows 638->609 h81->110 | DIV#ck.ck 512->533 h208->187 | #text 294->291 h113->113 | DIV.bb-act 517->490 h50->50 | NAV#nav.main-nav 18->18 h39->39
+##### /contacto/
+=== desktop CLS≈0.021 entries 2
+0.0172 t397 y0  DIV#ck.ck 735->732 h205->208 | LABEL.full 561->594 h141->164 | #text 230->227 h134->134 | FOOTER.site-footer 891->937 h48->2 | IMG.f-bg 894->0 h45->0
+0.0038 t412 y0  DIV#ck.ck 732->753 h208->187 | NAV#nav.main-nav 18->18 h39->39 | #text 775->775 h22->22
+=== movil CLS≈0.000 entries 2
+0.0019 t253 y0 INPUT DIV#ck.ck 592->586 h247->253
+0.0178 t265 y0 INPUT DIV#ck.ck 585->605 h253->233 | DIV.offices 632->603 h206->235 | DIV.people 400->371 h200->200
+=== laptop CLS≈0.018 entries 2
+0.0177 t258 y0  DIV#ck.ck 515->533 h205->187 | LABEL.full 559->592 h141->127 | LABEL.full 318->326 h64->72 | NAV#nav.main-nav 18->18 h39->39 | LABEL 479->504 h65->72
