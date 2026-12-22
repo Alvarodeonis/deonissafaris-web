@@ -57,3 +57,36 @@
 === laptop CLS≈0.024 entries 2
 0.0160 t136 y0  DIV#ck.ck 515->512 h205->208 | LABEL.full 559->592 h141->127 | LABEL.full 318->326 h64->72 | LABEL 479->504 h65->72 | LABEL 480->504 h64->72
 0.0078 t152 y0  DIV#ck.ck 512->533 h208->187 | #text 230->227 h127->127 | NAV#nav.main-nav 18->18 h39->39
+##### /
+=== desktop CLS≈0.001 entries 2
+=== movil CLS≈0.000 entries 1
+=== laptop CLS≈0.003 entries 1
+0.0025 t152 y0  #text 241->241 h112->112 | P 364->364 h63->63
+##### /caza-en-africa/namibia/
+=== desktop CLS≈0.000 entries 0
+=== movil CLS≈0.000 entries 0
+=== laptop CLS≈0.000 entries 0
+##### /caza-en-africa/namibia/namibia-paquete-windhoek/
+=== desktop CLS≈0.000 entries 0
+=== movil CLS≈0.000 entries 0
+=== laptop CLS≈0.000 entries 0
+##### /noticias/
+=== desktop CLS≈0.000 entries 0
+=== movil CLS≈0.000 entries 0
+=== laptop CLS≈0.000 entries 0
+##### /guias/calibres-de-caza/
+=== desktop CLS≈0.000 entries 0
+=== movil CLS≈0.000 entries 0
+=== laptop CLS≈0.000 entries 0
+##### /especies/antilope-negro/
+=== desktop CLS≈0.000 entries 0
+=== movil CLS≈0.000 entries 0
+=== laptop CLS≈0.000 entries 0
+##### /videos/
+=== desktop CLS≈0.000 entries 0
+=== movil CLS≈0.000 entries 0
+=== laptop CLS≈0.000 entries 0
+##### /contacto/
+=== desktop CLS≈0.000 entries 0
+=== movil CLS≈0.000 entries 0
+=== laptop CLS≈0.000 entries 0
