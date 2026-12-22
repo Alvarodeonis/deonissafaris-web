@@ -26,6 +26,14 @@ export function cloudflareFiles(out, base, cwd) {
     const src = `${b}${m[1].replace(/ /g, '%20')}`;
     if (!lines.some((l) => l.startsWith(`${src} `))) lines.push(`${src} ${page} 301`);
   }
+  // PDF antiguos de programas hechos a mano (src/data/programs.js), que no tienen ficha en catalog/.
+  const handPdfs = {
+    '/media/files/proyectos_121_groenlandia%20caribous%20%202026.pdf': '/caza-en-europa/groenlandia/groenlandia-caribous/',
+  };
+  for (const [from, to] of Object.entries(handPdfs)) {
+    if (existsSync(join(out, decodeURIComponent(from)))) continue;
+    if (!lines.some((l) => l.startsWith(`${b}${from} `))) lines.push(`${b}${from} ${b}${to} 301`);
+  }
   writeFileSync(join(out, '_redirects'), lines.join('\n') + '\n');
   staticRedirects(out, b, lines.slice(1));
   writeFileSync(join(out, '_headers'), [
