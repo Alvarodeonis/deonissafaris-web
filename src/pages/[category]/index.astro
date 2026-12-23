@@ -6,6 +6,8 @@ import { countries, programUrl, fromPrice, money, programYear, isCurrent } from 
 import { u } from '../../lib/url.js';
 import SeoText from '../../components/SeoText.astro';
 import { seoTexts } from '../../data/seo-texts.js';
+import SpeciesGuide from '../../components/SpeciesGuide.astro';
+import { categoryGuides } from '../../data/country-guides.js';
 
 export const getStaticPaths = categoryPaths;
 const { cat } = Astro.props;
@@ -13,7 +15,10 @@ const list = countries(cat.slug);
 const total = list.reduce((n, c) => n + c.programs.length, 0);
 // Portada de cada país: el primer programa con foto propia.
 const seo = seoTexts[cat.slug];
-const faqSchema = seo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
+// Guía larga (arco): sustituye al texto SEO corto.
+const guide = categoryGuides[cat.slug];
+const faqSrc = guide ?? seo;
+const faqSchema = faqSrc?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: faqSrc.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) }] : [];
 const itemList = { '@type': 'ItemList', name: cat.title, itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: new URL(u(c.programs.length === 1 ? programUrl(c.programs[0]) : `${cat.slug}/${c.slug}`).replace(/\/?$/, '/'), Astro.site).href })) };
 const cover = (c) => c.programs.find((p) => p.gallery?.length)?.hero ?? c.programs[0].hero;
 ---
@@ -62,7 +67,7 @@ const cover = (c) => c.programs.find((p) => p.gallery?.length)?.hero ?? c.progra
     </div>
   </section>
 
-  <SeoText data={seo} />
+  {guide ? <div id="guia"><SpeciesGuide data={guide} /></div> : <SeoText data={seo} />}
 </Layout>
 
 <style>

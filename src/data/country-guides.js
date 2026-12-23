@@ -1,11 +1,13 @@
 // Guías largas de algunos países (sustituyen al texto SEO corto de seo-countries.json en la página del país)
 // y de algún programa (se añaden al final de la ficha). Se pintan con SpeciesGuide.astro.
 // Traducciones en src/i18n/text/<idioma>/89-paises.json. Precios de temporadas pasadas: «en la última tarifa publicada».
+import { spainGuide, bowGuide } from './guides-espana-arco.js';
 const M = 'media/images/';
 const T = 'caza-en-asia/turquia/';
 const A = 'caza-en-america/argentina/';
 
 export const countryGuides = {
+  'caza-en-europa/espana': spainGuide,
   'caza-en-asia/turquia': {
     heading: 'Guía de caza en Turquía',
     intro: 'Turquía es nuestro destino número uno para el jabalí. Hay batidas de invierno con ojeadores, caza nocturna casi todo el año, íbex bezoar en las montañas del sur y ciervo de Anatolia cerca de Ankara. Desde Madrid se llega en un día, con escala en Estambul.',
@@ -324,3 +326,9 @@ export const programGuides = {
 export const guideLinksTo = {
   'kirguizia-marco-polo': ['Guía de caza del Marco Polo: Tayikistán y Kirguizia, temporadas y precios', 'caza-en-asia/tayikistan/tayikistan-marco-polo#guia'],
 };
+// Guía larga en la página de una categoría (la de arco, para «caza con arco»).
+export const categoryGuides = { 'caza-con-arco': bowGuide };
+// Fichas de un país o una categoría con guía larga: enlazan a ella (si no tienen ya otra guía).
+export const guideLinkFor = (p) => guideLinksTo[p.slug]
+  ?? (p.category === 'caza-con-arco' ? ['Guía de caza con arco: los nueve destinos, temporadas y precios', 'caza-con-arco#guia']
+  : p.category === 'caza-en-europa' && p.country === 'espana' ? ['Guía de caza en España: especies, temporadas, precios y licencias', 'caza-en-europa/espana#guia'] : null);

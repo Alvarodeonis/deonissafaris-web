@@ -21,7 +21,8 @@ const ICONS = {
 const md = (s) => s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, href) => `<a href="${u(href)}">${t}</a>`);
 // Fotos: rutas ya completas (http… o /…) tal cual; las relativas, con la base de la web.
 const img = (x) => (/^(https?:|\/)/.test(x) ? x : u(encodeURI(x)));
-const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola, me interesa: ${data.heading}.`)}`;
+// Guía de arco: WhatsApp de Álvaro.
+const wa = `https://wa.me/${data.whatsapp === 'bow' ? contact.bowWhatsapp : contact.whatsapp}?text=${encodeURIComponent(`Hola, me interesa: ${data.heading}.`)}`;
 ---
 <section class="g-top">
   <div class="wrap">

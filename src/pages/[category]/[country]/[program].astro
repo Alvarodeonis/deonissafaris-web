@@ -17,7 +17,7 @@ import ProgramMap from '../../../components/ProgramMap.astro';
 import SeoText from '../../../components/SeoText.astro';
 import { seoTexts } from '../../../data/seo-texts.js';
 import SpeciesGuide from '../../../components/SpeciesGuide.astro';
-import { programGuides, guideLinksTo } from '../../../data/country-guides.js';
+import { programGuides, guideLinkFor } from '../../../data/country-guides.js';
 import { details } from '../../../data/details.js';
 import { galleries } from '../../../data/galleries.js';
 import { fotosArturo } from '../../../data/fotos-arturo.js';
@@ -37,7 +37,7 @@ const countryFaq = countrySeo?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: 
 // Guía larga dentro de la ficha (p. ej. Marco Polo) o enlace a la guía de otra ficha.
 const pGuide = programGuides[p.slug];
 const pGuideFaq = pGuide?.faq?.length ? [{ '@type': 'FAQPage', mainEntity: pGuide.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
-const seeGuide = guideLinksTo[p.slug];
+const seeGuide = programGuides[p.slug] ? null : guideLinkFor(p);
 const from = fromPrice(p);
 const cur = isCurrent(p);
 const imgAlt = photoAlt(p);

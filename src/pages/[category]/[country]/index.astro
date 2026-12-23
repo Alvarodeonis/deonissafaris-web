@@ -37,7 +37,7 @@ const place = cat.place ?? (arco ? 'Caza con arco en' : 'Caza en');
     </div>
   </section>
 
-  {guide ? <SpeciesGuide data={guide} /> : <SeoText data={seo} />}
+  {guide ? <div id="guia"><SpeciesGuide data={guide} /></div> : <SeoText data={seo} />}
 </Layout>
 
 <style>
