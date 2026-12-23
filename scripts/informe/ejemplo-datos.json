@@ -1,240 +1,28 @@
 {
- "asunto": "Informe semanal de la web · 16-22 dic (PRUEBA)",
+ "asunto": "Informe semanal de la web · 16-22 dic",
  "titulo": "Semana del 16 al 22 de diciembre",
- "aviso": "PRUEBA · cifras reales de Analytics y Search Console a 22-12-2026, 21:00",
- "resumen": "Primera semana completa de la web nueva: <b>659 visitas de 483 personas</b>, casi 8 de cada 10 llegan desde Google. Lo que más se mira es <b>Namibia Windhoek</b> y las <b>batidas de jabalí en Turquía</b>, y la guía de calibres ya se lee en seis idiomas.",
- "semana_fechas": "16-22 dic",
- "mes": {
-  "visitas": "≈ 3.170",
-  "visitas_var": 10,
-  "visitas_det": "",
-  "al_dia": "≈ 106",
-  "al_dia_det": "antes ≈ 96",
-  "google_clics": 1160,
-  "google_var": null,
-  "google_det": "desde el 14-12",
-  "nota": "Comparado con los 30 días anteriores (24 oct-22 nov). Hasta el 13-12 las cifras salen de la web antigua (otra cuenta de Analytics, que contaba a todo el mundo) y desde el 14-12 de la nueva, que solo cuenta a quien acepta las cookies; los días sueltos de noviembre son la media del mes. Por eso es una estimación (≈). Será exacta a partir de mediados de febrero. Search Console de la web nueva solo tiene datos desde el 14-12."
- },
- "semana": {
-  "personas": 483,
-  "visitas": 659,
-  "paginas": 2055,
-  "tiempo": "2:38",
-  "nota": "Sin comparación con la semana anterior: la web nueva empezó a medir el 14-12. La semana del 8 al 13 de diciembre la web antigua tenía unas 125 visitas al día; esta semana, 94 (pero ahora solo cuentan quienes aceptan cookies)."
- },
- "contactos": {
-  "pendiente": "Se miden desde hoy, 22 de diciembre: <b>clics en WhatsApp</b> (no mensajes realmente enviados), clics en teléfono y correo, presupuestos enviados desde el simulador y formulario de contacto. Primeras cifras en el informe del 30 de diciembre.",
-  "nota": "Antes de hoy Analytics solo apuntó 30 clics en enlaces a otras webs (WhatsApp, redes sociales…) sin separar cuáles eran. Solo se cuenta a quien acepta las cookies, así que los contactos reales son más."
- },
- "paises": [
-  [
-   "España",
-   302,
-   "56 %"
-  ],
-  [
-   "Francia",
-   28
-  ],
-  [
-   "Polonia",
-   27
-  ],
-  [
-   "Italia",
-   22
-  ],
-  [
-   "Rumanía",
-   18
-  ],
-  [
-   "Hungría",
-   17
-  ],
-  [
-   "Alemania",
-   13
-  ],
-  [
-   "Chequia",
-   12
-  ],
-  [
-   "Portugal",
-   10
-  ],
-  [
-   "Brasil",
-   8
-  ]
+ "aviso": "PRUEBA del nuevo formato, con las cifras del 16 al 22 de diciembre",
+ "resumen": "<b>659 visitas</b> esta semana. Lo que más interesa: <b>Namibia Windhoek</b> y el <b>jabalí en Turquía</b>.",
+ "cifras": [
+  {"etiqueta": "Visitas 30 días", "valor": "≈ 3.170", "var": 10, "detalle": ""},
+  {"etiqueta": "Visitas semana", "valor": 659, "var": null, "detalle": "483 personas"},
+  {"etiqueta": "Clics en WhatsApp", "valor": "—", "var": null, "detalle": "desde el 22-12"},
+  {"etiqueta": "Vídeos abiertos", "valor": "—", "var": null, "detalle": "desde el 22-12"}
  ],
- "paises_nota": "Personas desde el 14-12 (541 en total). Los polacos y rumanos pasan más tiempo que nadie: 4 min 40 s y 3 min 21 s de media.",
- "canales": [
-  [
-   "Google (búsqueda)",
-   515,
-   "78 %"
-  ],
-  [
-   "Escriben la dirección o enlace guardado",
-   113,
-   "17 %"
-  ],
-  [
-   "Sin identificar",
-   46
-  ],
-  [
-   "Asistentes de IA (ChatGPT, etc.)",
-   15
-  ],
-  [
-   "Redes sociales",
-   9
-  ],
-  [
-   "Vídeo (YouTube)",
-   3
-  ]
+ "programas": [["Namibia · Windhoek", 60], ["Turquía · Batidas de jabalí", 49], ["Sudáfrica · Limpopo lujo", 22], ["Namibia · Económico", 19], ["Tayikistán · Cochinos", 18]],
+ "lecturas": [["Guía de calibres", 45], ["Microchip en perros de caza", 9], ["Marcas de rifles", 9]],
+ "origen": [
+  "🇪🇸 <b>56 % españoles</b>; luego Francia, Polonia e Italia.",
+  "🔎 <b>78 % llega por Google</b>. Buscan «caza marco polo», «caza en Turquía» y «caza en Argentina»."
  ],
- "canales_nota": "Visitas de esta semana. Ojo: Google dio 1.070 clics esta semana y Analytics solo ve 515; la diferencia es gente que no acepta las cookies.",
- "programas": {
-  "filas": [
-   [
-    "Namibia · Paquete Windhoek",
-    60,
-    "—"
-   ],
-   [
-    "Turquía · Batidas de jabalí en reservas",
-    49,
-    "—"
-   ],
-   [
-    "Sudáfrica · Limpopo lodge de lujo",
-    22,
-    "—"
-   ],
-   [
-    "Namibia · Paquete económico",
-    19,
-    "—"
-   ],
-   [
-    "Tayikistán · Grandes cochinos",
-    18,
-    "—"
-   ],
-   [
-    "Austria · Programa general",
-    18,
-    "—"
-   ],
-   [
-    "Turquía · Jabalí VIP nocturno",
-    17,
-    "—"
-   ],
-   [
-    "Kazajistán · Ibex zonas premium",
-    17,
-    "—"
-   ]
-  ],
-  "nota": "Vistas de la semana sumando todos los idiomas. Windhoek retiene: 2 min de media. La columna de contactos se llena desde el próximo informe."
- },
- "lecturas": {
-  "filas": [
-   [
-    "Guía · Calibres de caza (6 idiomas)",
-    45,
-    "4 min"
-   ],
-   [
-    "Noticia · Microchip en perros de caza (RD 986/2026)",
-    9,
-    "1 min 39 s"
-   ],
-   [
-    "Guía · Marcas de rifles de caza",
-    9,
-    "1 min 55 s"
-   ],
-   [
-    "Noticia · Galicia: emergencia cinegética por el jabalí",
-    7,
-    "50 s"
-   ],
-   [
-    "Noticia · Temporada de caza Galicia 2026-27",
-    4,
-    "1 min 59 s"
-   ],
-   [
-    "Noticia · Plomo prohibido en la UE en 2033",
-    3,
-    "1 min 20 s"
-   ],
-   [
-    "Noticia · Lobo: directiva 2025/1237",
-    3,
-    "21 s"
-   ],
-   [
-    "Guía · Caza a rececho",
-    3,
-    "32 s"
-   ]
-  ],
-  "nota": "Vistas de la semana. Desde hoy también se mide quién lee de verdad cada noticia y guía (llega al final o pasa 40 segundos)."
- },
- "videos": {
-  "pendiente": "Desde hoy se cuenta cada vídeo que alguien abre en la web (fichas de programas, portada y Películas). Primeras cifras en el informe del 30 de diciembre. La página Películas tuvo 6 vistas esta semana."
- },
- "google": {
-  "filas": [
-   [
-    "de onís safaris (y variantes) · 93 clics",
-    114,
-    "1"
-   ],
-   [
-    "caza marco polo",
-    32,
-    "14"
-   ],
-   [
-    "caza en turquía",
-    28,
-    "18"
-   ],
-   [
-    "caza en argentina",
-    23,
-    "11"
-   ],
-   [
-    "marcas de rifles de caza",
-    17,
-    "4"
-   ]
-  ],
-  "nota": "Search Console, 14-20 dic. 36.200 veces salimos en Google y 1.070 clics. La mayoría de las búsquedas Google no las enseña (son de pocas personas cada una)."
- },
  "mejoras": [
-  [
-   "Subir Turquía, Marco Polo y Argentina a la primera página de Google",
-   "Hoy salimos en la posición 11 a 18 (segunda página) para «caza en Turquía», «caza Marco Polo» y «caza en Argentina». Las páginas de país tienen poco texto (unas 275 palabras): ampliarlas con datos de temporada, precios y fotos."
-  ],
-  [
-   "Que la portada y los continentes enganchen antes",
-   "La portada (123 vistas), Europa (64) y África (54) se miran solo 20-30 segundos. Poner arriba del todo los 3-4 programas recomendados con su precio, para que la gente entre a una ficha."
-  ],
-  [
-   "Hacer más guías como la de calibres",
-   "Es lo más leído de la sección: 45 lecturas en seis idiomas y 4 minutos de media. Siguientes ideas: «mejor calibre para jabalí en batida» y «qué llevar a un safari en Namibia»."
-  ]
+  "Turquía, Argentina y Marco Polo salen en la 2.ª página de Google: <b>textos ampliados, en marcha</b>.",
+  "La portada y los continentes se miran solo 20-30 s: poner arriba los programas recomendados con precio.",
+  "La guía de calibres es lo más leído: <b>guías nuevas, en marcha</b>."
  ],
- "pie": "Datos: Google Analytics y Search Console de www.deonissafaris.com. La web solo cuenta a quien acepta las cookies, así que las visitas y contactos reales son algo más altos. Este informe llega cada miércoles a las 7:00."
+ "notas": [
+  "Vistas de la semana sumando todos los idiomas. Clics en WhatsApp = personas que pulsan el botón, no mensajes enviados.",
+  "≈: hasta mediados de febrero los 30 días mezclan la web antigua (contaba a todos) y la nueva (solo cuenta a quien acepta cookies). Las cifras reales son algo más altas.",
+  "Datos: Google Analytics y Search Console de www.deonissafaris.com. Llega cada miércoles a las 7:00."
+ ]
 }

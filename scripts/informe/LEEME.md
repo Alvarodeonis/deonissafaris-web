@@ -32,8 +32,11 @@ Semana = de miércoles a martes (los 7 días anteriores al envío). Analytics nu
 
 Copiar `ejemplo-datos.json`, poner las cifras nuevas (sin campo `aviso` en el envío real) y:
 `python3 scripts/informe/informe.py datos.json informe.html`
-Bloques: resumen, 30 días, semana, contactos, países, cómo llegan, programas (vistas + contactos), noticias y guías,
-vídeos, búsquedas de Google, tres mejoras concretas (distintas cada semana, con datos). Tono: claro, frases cortas, sin jerga.
+Formato SIMPLE (Álvaro, 23-12-2026: «hay que simplificar», lo lee en el móvil): ver el comentario al principio de informe.py
+y ejemplo-datos.json. Resumen de dos frases; 4 cifras (visitas 30 días con ≈ y variación, visitas semana con variación,
+clics en WhatsApp con «+N llamadas, correos y presupuestos» en el detalle, vídeos abiertos); 5 programas y 3 noticias/guías;
+dos líneas de «De dónde vienen» (países + Google y qué buscan); 3 mejoras de una línea; aclaraciones solo en «Notas».
+Nada de párrafos largos.
 
 ## Mejoras ya en marcha (no repetirlas como nuevas)
 
