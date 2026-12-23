@@ -1,0 +1,83 @@
+---
+// Mapa de España con las cuatro zonas del macho montés (Gredos, Beceite, sureste, Ronda) y la ruta del Grand Slam.
+// SVG pequeño generado al compilar (contorno 50m simplificado a 1 decimal); solo sale en la guía del Grand Slam.
+import { geoMercator, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-50m.json';
+
+const W = 720;
+const box = { type: 'MultiPoint', coordinates: [[-9.6, 35.7], [3.6, 35.7], [3.6, 43.9], [-9.6, 43.9]] };
+const proj = geoMercator().fitWidth(W, box);
+const [[, by0], [, by1]] = geoPath(proj).bounds(box);
+const H = Math.round(by1 - by0);
+proj.fitExtent([[0, 0], [W, H]], box);
+const path = geoPath(proj).digits(1);
+const land = feature(world, world.objects.countries).features.filter((f) => ['Spain', 'Portugal', 'France', 'Andorra', 'Morocco', 'Algeria', 'Gibraltar'].includes(f.properties.name));
+const P = (lon, lat) => proj([lon, lat]).map((n) => Math.round(n * 10) / 10);
+
+// Zonas aproximadas de cada macho montés (elipses en grados).
+const zones = [
+  { n: 1, name: 'Gredos', c: [-5.25, 40.28], r: [0.95, 0.28], lab: [0, -26] },
+  { n: 2, name: 'Ronda', c: [-5.1, 36.72], r: [0.5, 0.24], lab: [-58, 4] },
+  { n: 3, name: 'Sureste', c: [-3.0, 37.35], r: [1.25, 0.45], lab: [44, 36] },
+  { n: 4, name: 'Beceite', c: [0.2, 40.8], r: [0.45, 0.32], lab: [-48, -24] },
+].map((z) => {
+  const pts = Array.from({ length: 36 }, (_, i) => P(z.c[0] + z.r[0] * Math.cos(i / 36 * 2 * Math.PI), z.c[1] + z.r[1] * Math.sin(i / 36 * 2 * Math.PI)));
+  const [x, y] = P(...z.c);
+  return { ...z, x, y, d: 'M' + pts.map((p) => p.join(',')).join('L') + 'Z' };
+});
+const airports = [
+  { name: 'Madrid', c: [-3.57, 40.47], dx: 10, dy: 4, a: 'start' },
+  { name: 'Málaga', c: [-4.49, 36.67], dx: 10, dy: 20, a: 'start' },
+  { name: 'Barcelona', c: [2.08, 41.3], dx: -8, dy: -10, a: 'end' },
+].map((a) => { const [x, y] = P(...a.c); return { ...a, x, y }; });
+// Ruta: Madrid → Gredos → Ronda → Sierra Nevada → Beceite → Barcelona, con el tiempo de cada tramo.
+const stops = [[-3.57, 40.47], [-5.25, 40.28], [-5.1, 36.72], [-3.0, 37.35], [0.2, 40.8], [2.08, 41.3]].map((c) => P(...c));
+const legs = ['2 h', '5 h 30', '2 h 30', '7 h 15', '2 h 45'];
+const legLabels = legs.map((t, i) => {
+  const [a, b] = [stops[i], stops[i + 1]];
+  const off = [[0, -10], [-34, 0], [-6, -14], [26, 6], [0, 22]][i];
+  return { t, x: (a[0] + b[0]) / 2 + off[0], y: (a[1] + b[1]) / 2 + off[1] };
+});
+const route = 'M' + stops.map((p) => p.join(',')).join('L');
+const [spx, spy] = P(-3.7, 39.3);
+---
+<figure class="imap">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mapa de España con las zonas de los cuatro machos monteses y la ruta del Grand Slam">
+    <rect width={W} height={H} class="sea" />
+    {land.map((f) => <path d={path(f)} class:list={['c', { on: f.properties.name === 'Spain' }]} />)}
+    <text x={spx} y={spy} class="cty" text-anchor="middle">España</text>
+    {zones.map((z) => <path d={z.d} class="zone" />)}
+    <path d={route} class="route" />
+    {legLabels.map((l) => <text x={l.x} y={l.y} class="leg" text-anchor="middle">{l.t}</text>)}
+    {airports.map((a) => (
+      <g class="ap"><rect x={a.x - 5} y={a.y - 5} width="10" height="10" rx="2" /><text x={a.x + a.dx} y={a.y + a.dy} text-anchor={a.a}>{a.name}</text></g>
+    ))}
+    {zones.map((z) => (
+      <g class="pin">
+        <circle cx={z.x} cy={z.y} r="13" />
+        <text x={z.x} y={z.y + 5} text-anchor="middle" class="num">{z.n}</text>
+        <text x={z.x + z.lab[0]} y={z.y + z.lab[1]} text-anchor="middle" class="zn">{z.name}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>Las cuatro zonas del macho montés y la ruta del Grand Slam en coche: Madrid, Gredos, Ronda, Sierra Nevada, Beceite y Barcelona. Los cuadrados son aeropuertos.</figcaption>
+</figure>
+
+<style>
+  .imap { margin: 10px 0 30px; }
+  .imap svg { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .sea { fill: #dfe6e6; }
+  .c { fill: #ece6da; stroke: #fff; stroke-width: 1; }
+  .c.on { fill: #f7f2e8; stroke: #b9ad99; }
+  .cty { font: 600 15px var(--label); letter-spacing: .3em; text-transform: uppercase; fill: #b9ad99; }
+  .zone { fill: rgba(216, 30, 42, .16); stroke: rgba(216, 30, 42, .55); stroke-width: 1.2; }
+  .route { fill: none; stroke: #2b2520; stroke-width: 2.2; stroke-dasharray: 7 6; stroke-linejoin: round; }
+  .leg { font: 700 14px var(--label); fill: #2b2520; paint-order: stroke; stroke: #f7f2e8; stroke-width: 4px; }
+  .ap rect { fill: #2b2520; }
+  .ap text { font: 600 13px var(--label); fill: #2b2520; paint-order: stroke; stroke: #f7f2e8; stroke-width: 4px; }
+  .pin circle { fill: #d81e2a; stroke: #fff; stroke-width: 2.5; }
+  .pin .num { font: 700 14px var(--label); fill: #fff; }
+  .pin .zn { font: 700 16px var(--label); fill: #a3121c; paint-order: stroke; stroke: #f7f2e8; stroke-width: 5px; }
+  .imap figcaption { font-size: 14px; color: var(--stone); margin-top: 8px; }
+</style>

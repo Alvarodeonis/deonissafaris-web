@@ -3,6 +3,7 @@
 // texto con tablas y recuadros, comparador de calibres (si la guía lo trae), preguntas frecuentes,
 // especies y programas relacionados. Lleva marcado Article + FAQPage para Google.
 import CartridgeLineup from './CartridgeLineup.astro';
+import IbexRouteMap from './IbexRouteMap.astro';
 import Layout from '../layouts/Layout.astro';
 import ProgramCard from './ProgramCard.astro';
 import SpeciesTiles from './SpeciesTiles.astro';
@@ -33,7 +34,7 @@ const schema = [
     author: { '@type': 'Organization', '@id': home + '#org', name: 'de Onís Safaris', url: home }, publisher: { '@id': home + '#org' } },
   { '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
-const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.startsWith('### ') ? 'h3' : 'p') : Array.isArray(b) ? 'ul' : b.cartridges ? 'cart' : b.calibreTable ? 'cal' : b.table ? 'table' : b.tip ? 'tip' : b.note ? 'note' : b.img ? 'img' : 'p';
+const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.startsWith('### ') ? 'h3' : 'p') : Array.isArray(b) ? 'ul' : b.cartridges ? 'cart' : b.ibexMap ? 'imap' : b.calibreTable ? 'cal' : b.table ? 'table' : b.tip ? 'tip' : b.note ? 'note' : b.img ? 'img' : 'p';
 ---
 <Layout title={g.metaTitle} description={g.desc} image={g.image} ogType="article" noindex={GUIDES_DRAFT} onlyLangs={guideLangs()} schema={schema} transparentHeader
   crumbs={[['Guías de caza', 'guias'], [g.short, guideUrl(g)]]}>
@@ -85,6 +86,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
             </table></div>
           );
           if (k === 'cart') return <CartridgeLineup />;
+          if (k === 'imap') return <IbexRouteMap />;
           if (k === 'cal') return (
             <div class="cal" data-cal>
               <div class="cal-chips" role="group" aria-label="Filtrar calibres">
