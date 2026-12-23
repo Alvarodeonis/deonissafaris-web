@@ -125,17 +125,17 @@ def build(d):
 <td style="{FONT}font-size:14px;line-height:21px;color:{INK};padding:8px 0 10px;"><b>{e(t)}</b><br>{x}</td></tr>''' for i, (t, x) in enumerate(d['mejoras'], 1))
     s.append(section('Tres cosas para mejorar', f'<table width="100%" cellpadding="0" cellspacing="0">{tips}</table>'))
 
-    test = f'<tr><td style="background:{RED};{FONT}font-size:13px;color:#fff;text-align:center;padding:8px;">{d["aviso"]}</td></tr>' if d.get('aviso') else ''
-    return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(d["asunto"])}</title>{CSS}</head>
+    test = f'<tr><td style="background:#fbe3e4;{FONT}font-size:13px;color:{RED};font-weight:bold;text-align:center;padding:8px;">{d["aviso"]}</td></tr>' if d.get('aviso') else ''
+    return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>{e(d["asunto"])}</title>{CSS}</head>
 <body style="margin:0;padding:0;background:#ece6de;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#ece6de;"><tr><td align="center" style="padding:20px 10px;">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#fff;">
 {test}
-<tr><td style="background:{BROWN};padding:22px 28px;">
+<tr><td style="background:{CREAM};padding:22px 28px;border-top:4px solid {RED};border-bottom:1px solid {LINE};">
 <table width="100%" cellpadding="0" cellspacing="0"><tr>
 <td width="64" valign="middle"><img src="cid:att0" width="54" alt="de Onís Safaris" style="display:block;border:0;"></td>
-<td valign="middle" style="padding-left:14px;"><div style="{FONT}font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d9c7b4;">Informe semanal de la web</div>
-<div style="{SERIF}font-size:26px;line-height:31px;color:#fff;">{e(d["titulo"])}</div></td></tr></table></td></tr>
+<td valign="middle" style="padding-left:14px;"><div style="{FONT}font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:{RED};font-weight:bold;">Informe semanal de la web</div>
+<div style="{SERIF}font-size:26px;line-height:31px;color:{BROWN};">{e(d["titulo"])}</div></td></tr></table></td></tr>
 {''.join(s)}
 <tr><td style="padding:30px 28px 26px;{FONT}font-size:12px;line-height:18px;color:{MUTED};">{d["pie"]}</td></tr>
 </table></td></tr></table></body></html>'''

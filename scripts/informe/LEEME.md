@@ -40,3 +40,8 @@ vídeos, búsquedas de Google, tres mejoras concretas (distintas cada semana, co
 - 22-12-2026, Álvaro aprobó y están en otros hilos: ampliar las páginas de país (Turquía, Argentina, Tayikistán/Marco Polo)
   para subir en Google, y ampliar y crear guías nuevas. En el informe del 23-12 ponerlas como «en marcha»; después, mirar si
   esas páginas suben de posición y contarlo.
+
+## Modo oscuro
+
+Gmail en iPhone con modo oscuro invierte los colores. Nada de texto claro sobre fondo oscuro (la cabecera marrón con letras
+blancas salía ilegible el 23-12): siempre fondo claro y texto oscuro, que se invierte bien.
