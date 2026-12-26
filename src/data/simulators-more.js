@@ -227,7 +227,7 @@ export const more = {
     currency: 'EUR', hunters: { min: 1, max: 4 },
     packages: [2, 3, 4].map((n) => days(n, 150 * n)),
     companions: [],
-    trophies: tr('Trofeos', [['Representativo', 1800], ['Bronce', 2200], ['Plata', 3800], ['Oro', 4500]]),
+    trophies: tr('Trofeos', [['Representativo', 1800], ['Bronce', 2200], ['Plata', 3500], ['Oro', 4500]]),
     defaultTrophies: { Representativo: 1 },
     fees: [{ id: 'travel', label: 'Desplazamiento fuera de Palma', price: 50, per: 'group', optional: true }],
   },
