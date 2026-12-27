@@ -60,7 +60,8 @@ const videos = pool.filter((f, i) => pool.findIndex((o) => o.id === f.id) === i)
 const photos = [...new Set([p.hero, ...(fotosArturo[p.slug] ?? []), ...(galleries[p.slug] ?? p.gallery)])];
 const lodge = (lodging[p.slug] ?? []).map((f) => u(f));
 const related = [...programs.filter((o) => o !== p && o.country === p.country), ...programs.filter((o) => o !== p && o.country !== p.country && o.category === p.category)].slice(0, 3);
-const wa = `https://wa.me/${p.category === 'caza-con-arco' ? contact.bowWhatsapp : contact.whatsapp}?text=${encodeURIComponent(`Hola, me gustaría recibir un presupuesto del programa «${p.title}» en ${p.countryName}.`)}`;
+// Ventana «Consúltenos» (Consulta.astro): sale con el país y el programa puestos.
+const cq = `${p.countryName} · ${p.title}`;
 const facts = [
   ['Temporada', p.season],
   ['Duración', p.duration],
@@ -82,7 +83,7 @@ const trip = {
   ...(from && cur ? { offers: { '@type': 'Offer', price: from.amount, priceCurrency: ['USD', 'GBP'].includes(from.currency) ? from.currency : 'EUR', availability: 'https://schema.org/InStock', url: new URL(u(programUrl(p)).replace(/\/?$/, '/'), Astro.site).href } } : {}),
 };
 ---
-<Layout titleYear={p.yearLabel} title={`${p.title} · Caza en ${p.countryName}`} description={p.summary} image={p.hero} transparentHeader crumbs={[[cat.title, p.category], [p.countryName, `${p.category}/${p.country}`], [p.title, programUrl(p)]]} schema={[trip, ...countryFaq, ...pGuideFaq]}>
+<Layout consulta={cq} titleYear={p.yearLabel} title={`${p.title} · Caza en ${p.countryName}`} description={p.summary} image={p.hero} transparentHeader crumbs={[[cat.title, p.category], [p.countryName, `${p.category}/${p.country}`], [p.title, programUrl(p)]]} schema={[trip, ...countryFaq, ...pGuideFaq]}>
   <div class="page-hero program-hero">
     <div class="ph">
       <div class="hero-box">
@@ -106,7 +107,7 @@ const trip = {
         {from && <div class="from">Desde <b>{money(from.amount, from.currency)}</b> / {unit}</div>}
         <div class="hero-act">
         <div class="hero-btns">
-          {sim ? <a class="btn" href="#simulador">Calcular presupuesto</a> : <a class="btn" href={wa} target="_blank" rel="noopener">Pedir presupuesto</a>}
+          {sim ? <a class="btn" href="#simulador">Calcular presupuesto</a> : <a class="btn" href="#consulta" data-consulta={cq}>Pedir presupuesto</a>}
           {d && <a class="btn outline" href="#programa">Ver precios</a>}
         </div>
         <div class="hero-media-btns">
@@ -168,7 +169,7 @@ const trip = {
   )}
 
 
-  {d && !cur && <div class="wrap"><p class="old-note band">Precios orientativos de {oldYear || 'temporadas anteriores'}. <a href={wa} target="_blank" rel="noopener">Pídanos la tarifa actual por WhatsApp</a>.</p></div>}
+  {d && !cur && <div class="wrap"><p class="old-note band">Precios orientativos de {oldYear || 'temporadas anteriores'}. <a href="#consulta" data-consulta={cq}>Pídanos la tarifa actual</a>.</p></div>}
   {d && <ProgramDetails d={d} title={p.title} />}
 
   {videos.length > 0 && (
@@ -201,8 +202,7 @@ const trip = {
           <p>{d?.blocks.length ? (cat.unit ? `Díganos cuántos son, las fechas y lo que les interesa, y les enviamos un presupuesto cerrado.` : 'Díganos cuántos cazadores y acompañantes son, las fechas y los trofeos que le interesan, y le enviamos un presupuesto cerrado.') : 'Las tarifas de este destino cambian cada temporada. Escríbanos y le enviamos los precios actualizados, las fechas disponibles y un presupuesto sin compromiso.'}</p>
         </div>
         <div class="ask-btns">
-          <a class="btn" href={wa} target="_blank" rel="noopener">Pedir por WhatsApp</a>
-          <a class="btn outline" href={`mailto:${contact.email}?subject=${encodeURIComponent(`Presupuesto: ${p.title} (${p.countryName})`)}`}>Pedir por email</a>
+          <a class="btn" href="#consulta" data-consulta={cq}>Pedir presupuesto</a>
         </div>
       </div></div>
     </section>

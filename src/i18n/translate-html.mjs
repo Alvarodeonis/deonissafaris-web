@@ -163,6 +163,8 @@ const clientDict = (html, dict, keys) => {
   // Textos compuestos («Namibia · Paquete Windhoek»): también cada parte, para que window.tt los traduzca por trozos.
   const add = (k) => { const t = dict.get(norm(k)); if (t) out[k] = t; else if (k.includes(' · ')) k.split(' · ').forEach((p) => { const tp = dict.get(norm(p)); if (tp) out[p] = tp; }); };
   keys.forEach(add);
+  // Ventana «Consúltenos»: el programa de cada enlace (data-consulta) se traduce en el navegador.
+  for (const c of html.matchAll(/data-consulta="([^"]+)"/g)) add(unesc(c[1]));
   const m = html.match(/data-sim="([^"]*)"/);
   if (m) {
     const walkJ = (o) => { if (typeof o === 'string') add(o); else if (o && typeof o === 'object') Object.values(o).forEach(walkJ); };

@@ -101,8 +101,7 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
           <p class="xnote" id="xnote"></p>
           <div class="trip" id="trip"></div>
           {s.notes?.length > 0 && <ul class="notes">{s.notes.map((n) => <li>{n}</li>)}</ul>}
-          <a class="btn wa" id="send-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-          <a class="btn outline" id="send-mail" href="#">Pedir por email</a>
+          <a class="btn" id="send-mail" href="#consulta" data-consulta={`${p.countryName} · ${p.title}`} data-arco={p.category === 'caza-con-arco' ? '1' : '0'}>Enviar presupuesto por correo</a>
           <p class="disclaimer">Estimación orientativa según las tarifas publicadas. Los vuelos y las propinas son una referencia aproximada: el precio de los vuelos depende de la aerolínea y de las fechas, no de nosotros. Taxidermia y envío de trofeos a España se presupuestan aparte. Precios sujetos a cambios y a disponibilidad de cupos.</p>
         </div>
       </aside>
@@ -170,8 +169,6 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
   .trip :global(b) { display: block; margin-top: 4px; font: 600 26px var(--display); color: #fff; font-variant-numeric: lining-nums tabular-nums; }
   .notes { color: var(--stone); font-size: 14px; padding-left: 18px; margin: 0 0 20px; }
   .sum-inner .btn { width: 100%; justify-content: center; margin-bottom: 10px; }
-  .btn.wa { background: #25d366; border-color: #25d366; color: #0d0e0d; }
-  .btn.wa:hover { background: #1fb457; border-color: #1fb457; }
   .warn { margin: 0 0 14px; padding: 12px 14px; border: 1px solid rgba(216,30,42,.5); background: rgba(191,18,29,.1); font-size: 14px; line-height: 1.5; color: var(--bone); }
   .warn b { font-weight: 500; }
   .min-hint { margin: -6px 0 14px; font-size: 14px; color: var(--ink, #1d1a16); font-weight: 500; }
@@ -310,10 +307,9 @@ const config = { ...s, travel: travel[p.country] ?? null, title: `${p.countryNam
       ? `${tt('Coste aproximado del viaje completo')}<b>${rng(total + xa, total + xb)}</b>`
       : `${tt('Coste aproximado del viaje completo')}<b>${fmt(total)} + ${rng(xa, xb)}</b>`;
 
-    // Mensaje para WhatsApp: programa y enlace a la ficha, líneas de la cacería, total y gastos aparte.
+    // Presupuesto que se envía por correo (ventana «Consúltenos»): programa y enlace a la ficha, líneas de la cacería, total y gastos aparte.
     const msg = [tt('Hola, me interesa el programa {x}.', { x: `${tt(cfg.country)} · ${tt(cfg.ptitle)}` }), location.origin + location.pathname, '', tt('CACERÍA'), ...lines.map(([l, v]) => `• ${l}: ${fmt(v)}`), tt('Total cacería (simulador web): {x}', { x: fmt(total) }), ...(state.hunters > 1 ? [tt('{x} por cazador', { x: fmt(total / state.hunters) })] : []), ...(extras.length ? ['', tt('GASTOS APARTE (aprox.)'), ...extras.map(([l, a, b]) => `• ${l}: ${rng(a, b)}`)] : []), '', tt('¿Me pueden confirmar el precio, las fechas y la disponibilidad?')].join('\n');
-    (root.querySelector('#send-wa') as HTMLAnchorElement).href = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`;
-    (root.querySelector('#send-mail') as HTMLAnchorElement).href = `mailto:${cfg.email}?subject=${encodeURIComponent(`${tt('Presupuesto')} ${tt(cfg.country)} · ${tt(cfg.ptitle)}`)}&body=${encodeURIComponent(msg)}`;
+    (root.querySelector('#send-mail') as HTMLElement).dataset.presupuesto = msg;
   }
 
   root.querySelectorAll<HTMLInputElement>('input[name="pkg"]').forEach((r) => r.addEventListener('change', () => {

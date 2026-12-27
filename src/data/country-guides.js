@@ -225,7 +225,7 @@ export const countryGuides = {
         ['Búfalo de agua', 'La Pampa', 'Jabalíes y ciervos', '2.300 €', `${A}argentina-jabalies-y-ciervos-en-la-pampa`],
         ['Gamo', 'La Pampa', 'Programa general', '1.500 €', `${A}argentina-programa-general`],
       ],
-      note: 'Precio por animal, aparte de los días de caza. Chanchos y antílopes es la tarifa de 2025; el resto es la última tarifa publicada. Pídanos la actual por WhatsApp.',
+      note: 'Precio por animal, aparte de los días de caza. Chanchos y antílopes es la tarifa de 2025; el resto es la última tarifa publicada. Pídanos la actual.',
     },
     faq: [
       { q: '¿Cuánto cuesta cazar en Argentina?', a: 'Los días de caza van de 200 € en Buenos Aires a 500 € en los Andes, y cada animal se paga aparte. Con la última tarifa, cinco días en La Pampa con un ciervo de hasta 180 puntos rondaban los 3.500 €, sin vuelos.' },
@@ -310,7 +310,7 @@ export const programGuides = {
         ['Segundo Marco Polo', 'Kirguizia', 'Marco Polo', '20.000 €', 'caza-en-asia/kirguizia/kirguizia-marco-polo'],
         ['Íbex', 'Kirguizia', 'Marco Polo', '2.500 €', 'caza-en-asia/kirguizia/kirguizia-marco-polo'],
       ],
-      note: 'Últimas tarifas publicadas (Tayikistán, 2024; Kirguizia, 2022). Pídanos la de esta temporada por WhatsApp.',
+      note: 'Últimas tarifas publicadas (Tayikistán, 2024; Kirguizia, 2022). Pídanos la de esta temporada.',
     },
     faq: [
       { q: '¿Cuánto cuesta cazar un Marco Polo?', a: 'Con la última tarifa publicada, unos 38.000 € en Tayikistán (caza y trofeo de unas 55 pulgadas) y 20.000 € en Kirguizia, con el CITES incluido. Los vuelos van aparte.' },

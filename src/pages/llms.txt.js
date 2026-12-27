@@ -30,10 +30,10 @@ export function GET({ site }) {
 
 - Empresa: Onrom S.L. (marca de Onís Safaris), Calle Doctor Velázquez 10, Pozuelo de Alarcón, Madrid, España.
 - Oficinas: ${contact.offices.map((o) => `${o.city} ${o.phone}`).join('; ')}.
-- Fundador: Arturo de Onís (${contact.mobile}, también WhatsApp). Caza con arco: Álvaro de Onís (${contact.bowPhone}).
+- Fundador: Arturo de Onís (${contact.mobile}, ${contact.formEmail}). Caza con arco: Álvaro de Onís (${contact.bowPhone}).
 - Correo: ${contact.email}
 - Equipo: ${team.map((m) => `${m.name} (${m.role})`).join('; ')}.
-- Cómo se contrata: no hay pagos online. Cada programa tiene un simulador de presupuesto; el presupuesto se pide por WhatsApp o teléfono y se ajusta a cada cazador (acompañantes, trofeos extra, fechas).
+- Cómo se contrata: no hay pagos online. Cada programa tiene un simulador de presupuesto; el presupuesto se pide desde la web (llega por correo) o por teléfono y se ajusta a cada cazador (acompañantes, trofeos extra, fechas).
 - Asesoramos en licencias de armas, permisos de exportación e importación de trofeos y CITES; los trámites corren a cargo del cazador.
 - Redes: ${Object.values(contact.social).join(' · ')}
 

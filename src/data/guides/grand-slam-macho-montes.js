@@ -131,7 +131,7 @@ export default {
       '<b>Días 11 y 12:</b> macho de Beceite y vuelta desde Barcelona.',
     ],
     'Otra opción es hacerlo en dos viajes: uno al sur, con Ronda y Sierra Nevada, entrando y saliendo por Málaga (las dos zonas están a menos de tres horas una de otra), y otro al norte con Gredos y Beceite. Es más cómodo y permite venir dos veces en celo.',
-    { tip: 'Nosotros organizamos el macho de Gredos. Si quiere hacer el Grand Slam completo, pregúntenos por WhatsApp y le contamos cómo organizar las cuatro zonas.', h: '¿Quiere hacer el Grand Slam completo?' },
+    { tip: 'Nosotros organizamos el macho de Gredos. Si quiere hacer el Grand Slam completo, pregúntenos y le contamos cómo organizar las cuatro zonas.', h: '¿Quiere hacer el Grand Slam completo?' },
     { tip: 'Deje siempre un día libre en el plan. Con niebla o un temporal de nieve no se caza en la montaña, y un día de margen evita tener que elegir entre el macho y el avión.', h: 'Un día de margen' },
     '## Lo que necesita un cazador que viene de fuera',
     [
@@ -180,7 +180,7 @@ export default {
     ['¿Hay que estar muy en forma?', 'Hay que poder andar varias horas por la montaña con desnivel. En Gredos las caballerías ayudan mucho; Beceite es la zona más dura. Entrenar dos o tres meses antes marca la diferencia.'],
     ['¿Se puede cazar el macho montés con arco?', 'Sí. En nuestro programa de Gredos con arco, el macho de hasta 79 cm cuesta 6.900 € y el de más de 79 cm, 8.900 €, más 1.000 € por los días de caza.'],
     ['¿Se puede cazar también una hembra?', 'En nuestra finca de Gredos, sí: después de cazar el macho, la hembra cuesta 500 €. También se puede añadir un ciervo o un jabalí.'],
-    ['¿Pueden organizarme el Grand Slam completo?', 'Nosotros organizamos el macho de Gredos. Si quiere cazar los cuatro, pregúntenos por WhatsApp y le contamos cómo organizar el viaje completo.'],
+    ['¿Pueden organizarme el Grand Slam completo?', 'Nosotros organizamos el macho de Gredos. Si quiere cazar los cuatro, pregúntenos y le contamos cómo organizar el viaje completo.'],
     ['¿Puede un cazador extranjero cazar el macho montés en España?', 'Sí. Necesita una licencia por cada comunidad autónoma, que tramita el organizador, y puede traer su rifle con un permiso de importación temporal o alquilarlo allí. En Gredos se lo tramitamos y alquilamos nosotros.'],
   ],
 };

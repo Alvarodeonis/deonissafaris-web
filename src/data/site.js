@@ -9,7 +9,12 @@ export const contact = {
   bowPhone: '+34 647 686 891',
   email: 'info@deonissafaris.com',
   address: 'Calle Doctor Velázquez 10, Pozuelo de Alarcón (Madrid)',
-  // WhatsApp de Arturo: botón flotante, simulador y «Pedir por WhatsApp».
+  // Consultas de la web (botón «Consúltenos», simulador y formularios): llegan por correo, con el servicio
+  // gratuito FormSubmit (formsubmit.co). Las de caza con arco van a Álvaro; las demás, a Arturo.
+  // La primera vez que llega una consulta a cada dirección, FormSubmit pide confirmarla con un clic («Activate»).
+  formEmail: 'arturo@deonissafaris.com',
+  bowFormEmail: 'alvaro@deonissafaris.com',
+  // WhatsApp de Arturo: enlace pequeño en la página de contacto.
   whatsapp: '34629110612',
   // Caza con arco: WhatsApp de Álvaro (programas, simulador y botón flotante en las páginas de arco).
   bowWhatsapp: '34647686891',

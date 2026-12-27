@@ -147,7 +147,7 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
       <div>
         <div class="eyebrow">Nuevo</div>
         <h2>Calcule su presupuesto en un minuto</h2>
-        <p class="lead">En cada programa elija el paquete, cuántos cazadores y acompañantes van y los animales que quiere. Le mostramos el coste estimado al momento y nos lo puede enviar por WhatsApp.</p>
+        <p class="lead">En cada programa elija el paquete, cuántos cazadores y acompañantes van y los animales que quiere. Le mostramos el coste estimado al momento y nos lo puede enviar por correo.</p>
         <a class="btn" href={`${u(programUrl(simProgram))}#simulador`}>Probar con Namibia · paquete Windhoek</a>
       </div>
       <div class="sim-mock" aria-hidden="true">
@@ -179,7 +179,7 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
       <div class="seo-body">
         <p>de Onís Safaris es una agencia española de caza. Desde la oficina de Madrid preparamos cacerías en África, Asia, Europa, América y Oceanía: búfalo en Mozambique, íbex en Kazajistán, antílopes en Namibia y Sudáfrica, jabalí en Turquía o buey almizclero en Groenlandia.</p>
         <p>Conocemos cada campamento y a cada outfitter con el que trabajamos. Antes de reservar le contamos cuánto se anda en un día de rececho, qué calibre conviene llevar y qué tiempo hará en esas fechas.</p>
-        <p>La mayoría de los programas tienen las tarifas publicadas y un simulador de presupuesto: elija días, cazadores, acompañantes y animales, y envíelo por WhatsApp. Le respondemos con disponibilidad y fechas.</p>
+        <p>La mayoría de los programas tienen las tarifas publicadas y un simulador de presupuesto: elija días, cazadores, acompañantes y animales, y envíenoslo desde la misma página. Le respondemos con disponibilidad y fechas.</p>
         <p>La caza con arco tiene su propia sección, con destinos elegidos para el arquero y un teléfono directo.</p>
         <nav class="seo-links" aria-label="Destinos más pedidos">
           <span>Destinos más pedidos</span>
@@ -201,13 +201,15 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
           ))}
         </div>
       </div>
-      <form id="home-form" data-wa={contact.whatsapp} data-wa-bow={contact.bowWhatsapp}>
+      <form id="home-form">
         <label>Nombre<input id="h-name" name="nombre" required autocomplete="name" /></label>
         <label>Teléfono<input id="h-phone" name="telefono" autocomplete="tel" /></label>
         <label class="full">Email<input id="h-email" name="email" type="email" required autocomplete="email" /></label>
         <label class="full">¿Qué le gustaría cazar?<textarea id="h-msg" name="mensaje" rows="4"></textarea></label>
         <label class="full chk"><input type="checkbox" required /><span>He leído y acepto la <a href={u('politica-de-privacidad')} target="_blank">política de privacidad</a></span></label>
-        <button class="btn full" type="submit">Enviar por WhatsApp</button>
+        <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn full" type="submit">Enviar consulta</button>
+        <p class="full form-msg" id="home-msg" role="status"></p>
       </form>
     </div>
   </section>
@@ -277,6 +279,11 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   #home-form .chk { flex-direction: row; align-items: center; gap: 10px; letter-spacing: 0; text-transform: none; font: 15px var(--body); }
   #home-form .chk a { color: var(--red-text); text-decoration: underline; }
   #home-form .chk input { flex: none; width: 18px; height: 18px; accent-color: var(--red); }
+  #home-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  #home-form .form-msg { margin: 0; }
+  #home-form .form-msg.ok { color: #2f7a2a; font-size: 17px; }
+  #home-form .form-msg.err { color: var(--red-text); }
+  #home-form .form-msg a { color: inherit; text-decoration: underline; }
   @media (max-width: 860px) { .contact-home .wrap, #home-form { grid-template-columns: 1fr; } }
 
 
@@ -347,18 +354,27 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
   // Si se gira el móvil o se cambia el tamaño de la ventana, se cambia de vídeo.
   portrait.addEventListener('change', () => { if (video.getAttribute('src')) load(); });
   const btn = document.getElementById('sound')!;
-  document.getElementById('home-form')!.addEventListener('submit', (e) => {
+  // Se envía por correo con FormSubmit (Consulta.astro), a Arturo.
+  const homeForm = document.getElementById('home-form') as HTMLFormElement;
+  homeForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    // Se envía por WhatsApp (como el simulador): con el correo, en los móviles sin correo configurado no pasaba nada.
-    const form = e.target as HTMLFormElement;
-    const lines = [...form.querySelectorAll('label')].map((l) => {
-      const el = l.querySelector('input, select, textarea') as HTMLInputElement | null;
-      if (!el || el.type === 'checkbox' || !el.value.trim()) return '';
-      return `${(l.firstChild?.textContent || '').trim()}: ${el.value.trim()}`;
-    }).filter(Boolean);
-    const arco = (form.querySelector('[name="modalidad"]') as HTMLSelectElement | null)?.selectedIndex === 1;
-    const msg = [(window as any).tt('Hola, me gustaría información sobre un safari de caza.'), '', ...lines].join('\n');
-    location.href = `https://wa.me/${arco ? form.dataset.waBow : form.dataset.wa}?text=${encodeURIComponent(msg)}`;
+    const W = window as any;
+    const f = new FormData(homeForm);
+    if (String(f.get('_honey') || '')) return;
+    const v = (k: string) => String(f.get(k) || '').trim();
+    const campos: Record<string, string> = { Nombre: v('nombre'), email: v('email') };
+    if (v('telefono')) campos['Teléfono'] = v('telefono');
+    campos.Mensaje = v('mensaje') || '—';
+    const out = document.getElementById('home-msg')!;
+    const btn = homeForm.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true; out.className = 'full form-msg'; out.textContent = W.tt('Enviando…');
+    try {
+      await W.enviarConsulta(campos, { sobre: 'Formulario de la portada' });
+      out.className = 'full form-msg ok'; out.textContent = W.consultaOk(); homeForm.reset();
+      W.ckSend?.('formulario_contacto', { via: 'email', origen: 'portada' });
+    } catch {
+      out.className = 'full form-msg err'; out.innerHTML = W.consultaError(W.consultaDestino(false));
+    } finally { btn.disabled = false; }
   });
   const setSound = (on: boolean) => {
     video.muted = !on;
