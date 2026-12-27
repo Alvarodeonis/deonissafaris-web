@@ -11,6 +11,7 @@
 import { u } from '../lib/url.js';
 import { details as fullDetails } from './details.js';
 import { simulators } from './simulators.js';
+import { PROGRAM_YEARS } from './program-years.js';
 
 const M = 'https://www.deonissafaris.com/media/images/';
 
@@ -415,6 +416,14 @@ const catalog = Object.values(import.meta.glob('./catalog/*.json', { eager: true
 });
 programs.push(...catalog);
 
+// Año de las tarifas detrás del título («Boc balear 2027»): ver src/data/program-years.js.
+// El título sin año queda en p.baseTitle. Las URLs (slug) no cambian.
+for (const p of programs) {
+  const y = PROGRAM_YEARS[p.slug];
+  p.baseTitle = p.title.replace(/\s20\d\d(?:-20\d\d)?$/, '');
+  if (y) { p.yearLabel = y; p.title = `${p.baseTitle} ${y}`; }
+}
+
 const byName = (a, b) => a.name.localeCompare(b.name, 'es');
 
 // Año de la tarifa: el más reciente que aparezca en temporada, título o PDF. Los programas sin año van al final.
@@ -428,7 +437,8 @@ export const photoAlt = (p) => {
 export const programYear = (p) => {
   const txt = decodeURIComponent([p.season, p.title, p.details?.pdf, fullDetails[p.slug]?.pdf].filter(Boolean).join(' '));
   const ys = [...txt.matchAll(/\b20(1\d|2\d)\b/g)].map((m) => Number(m[0]));
-  return p.year || (ys.length ? Math.max(...ys) : 0);
+  const yl = p.yearLabel ? Math.max(...p.yearLabel.split('-').map(Number)) : 0;
+  return p.year || yl || (ys.length ? Math.max(...ys) : 0);
 };
 export const CURRENT_FROM = 2025;
 // Los safaris fotográficos son a medida y no tienen tarifa, así que nunca salen como «temporadas anteriores».

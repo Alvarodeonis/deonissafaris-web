@@ -41,6 +41,9 @@ háblales en español, claro y breve, sin jerga técnica, y confirma siempre lo 
   publicar una foto con personas, difumina las caras con `python3 scripts/caras/borrar_caras.py FOTO SALIDA`
   (deja sin difuminar solo a Arturo y Álvaro de Onís) y revisa a ojo la hoja `SALIDA.caras.jpg`. Ningún cliente
   debe poder reconocerse.
+- **Año de cada programa** (sale detrás del título, «Boc balear 2027», y en el título para Google, en todos los idiomas):
+  `src/data/program-years.js`. Si llega un programa con otro año, cámbialo solo ahí; no escribas el año en el título
+  ni en `meta-title.json`, y no cambies la URL.
 - **Programas recomendados** (salen primero, con la etiqueta roja): lista `PINNED` en `src/data/programs.js`.
 - **Contacto, teléfonos, redes, equipo, categorías y vídeos**: `src/data/site.js`.
 - **Especies**: `src/data/species.js`; textos SEO en `src/data/seo-species.json`.

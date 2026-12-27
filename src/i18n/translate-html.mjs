@@ -171,6 +171,21 @@ const clientDict = (html, dict, keys) => {
   return JSON.stringify(out).replace(/</g, '\\u003c');
 };
 
+// Año de las tarifas detrás del título de un programa («Rebeco alpino 2026», «Rebeco alpino 2026 en Eslovenia»):
+// si el texto con el año no está en el diccionario, se traduce sin el año y el año se pone al final.
+const YEAR = / (20\d\d(?:-20\d\d)?)(?=[ ,]|$)/g;
+export const withYears = (d) => ({
+  size: d.size,
+  get(k) {
+    const t = d.get(k); if (t !== undefined || k.length > 140) return t;
+    const ys = k.match(YEAR); if (!ys || ys.length !== 1) return undefined;
+    const w = d.get(norm(k.replace(YEAR, ''))); if (!w) return undefined;
+    // En «Título · de Onís Safaris» el año va antes de la marca.
+    const m = w.match(/^(.*?)( · de Onís Safaris)?$/);
+    return `${m[1]}${ys[0]}${m[2] || ''}`;
+  },
+});
+
 const FALLBACK = { sw: 'en' };
 export const translateDist = (out, langs, root) => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : /\.(html|json)$/.test(p) ? [p] : []; });
@@ -179,7 +194,7 @@ export const translateDist = (out, langs, root) => {
     const dir = join(out, l);
     if (!existsSync(dir)) continue;
     // Suajili: lo que aún no está traducido sale en inglés (no en español), que en África oriental se entiende.
-    const dict = FALLBACK[l] ? new Map([...loadDict(join(root, 'src/i18n/text', FALLBACK[l])), ...loadDict(join(root, 'src/i18n/text', l))]) : loadDict(join(root, 'src/i18n/text', l));
+    const dict = withYears(FALLBACK[l] ? new Map([...loadDict(join(root, 'src/i18n/text', FALLBACK[l])), ...loadDict(join(root, 'src/i18n/text', l))]) : loadDict(join(root, 'src/i18n/text', l)));
     let n = 0;
     for (const f of walk(dir)) {
       const s = readFileSync(f, 'utf8');
