@@ -13,7 +13,8 @@ import { bodies2 } from './news-bodies-2.js';
 import { bodies3 } from './news-bodies-3.js';
 import { bodies4 } from './news-bodies-4.js';
 import { bodies5 } from './news-bodies-5.js';
-const allBodies = { ...bodies, ...bodies2, ...bodies3, ...bodies4, ...bodies5 };
+import { bodies6 } from './news-bodies-6.js';
+const allBodies = { ...bodies, ...bodies2, ...bodies3, ...bodies4, ...bodies5, ...bodies6 };
 
 // Secciones fijas. `slug` va en la dirección: /noticias/<seccion>/<noticia>/
 export const sections = [
@@ -56,12 +57,68 @@ export const tags = {
   'comunitat-valenciana': 'Comunitat Valenciana',
   'region-de-murcia': 'Región de Murcia',
   'visores-termicos': 'Visores térmicos',
+  armas: 'Armas',
+  portugal: 'Portugal',
+  cetreria: 'Cetrería',
 };
 
 // Ámbito: es = España (o una comunidad), eu = Unión Europea (se traducirá a todos los idiomas).
 const M = 'https://www.deonissafaris.com/media/images/'; // se reescribe sola a la copia propia al compilar
 
 export const news = [
+  {
+    slug: 'reglamento-de-armas-real-decreto-1099-2026-marcado-punzon',
+    section: 'armas-y-licencias',
+    scope: 'es',
+    region: 'España',
+    date: '2026-12-28',
+    title: 'Reglamento de Armas: un año para marcar las armas de las categorías 6.ª y 7.ª',
+    desc: 'El Real Decreto 1099/2026 cambia el Reglamento de Armas: menos exenciones de marcado y punzón, un año de plazo para las categorías 6.ª y 7.ª y multa por exhibir armas.',
+    lead: 'El Real Decreto 1099/2026 está en vigor desde el 19 de diciembre. Recorta las armas que se libran del marcado y del punzón, da un año para marcar las de las categorías 6.ª y 7.ª y multa con hasta 601 euros exhibir armas.',
+    image: M + 'proyectos_100_jabali.jpg',
+    imageAlt: 'Cazador con un gran jabalí en el monte',
+    changes: [
+      'Solo se libran del marcado las armas antiguas de la categoría 6.ª,2 y las declaradas históricas.',
+      'Prohibido vender, comprar, tener o usar armas de fuego sin el punzón de un banco oficial de pruebas.',
+      'Armas antiguas, históricas y artísticas: sin punzón, pero si se usan necesitan certificado de un banco oficial de pruebas.',
+      'Las armas de las categorías 6.ª y 7.ª que ya tenía legalmente deben estar marcadas y punzonadas antes del 19 de diciembre de 2027.',
+      'Llevar o usar armas de cualquier clase en bares, locales públicos y lugares de reunión o recreo es, con carácter general, ilícito.',
+      'Exhibir o usar armas sin precaución: multa de 300,51 a 601,01 euros, incautación y, si procede, retirada de licencias.',
+    ],
+    sources: [
+      ['Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas (BOE núm. 313, 18/12/2026)', 'https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-A-2026-26478.pdf'],
+      ['Reglamento de Armas (Real Decreto 137/1993), texto consolidado · BOE', 'https://boe.es/buscar/act.php?id=BOE-A-1993-6202'],
+    ],
+    tags: ['normativa-espana', 'armas'],
+    programs: [],
+  },
+  {
+    group: 'pt-dl-235-2026',
+    slug: 'portugal-nueva-ley-caza-decreto-lei-235-2026-monterias-plomo',
+    section: 'destinos',
+    scope: 'es',
+    region: 'Portugal',
+    date: '2026-12-28',
+    title: 'Portugal cambia su ley de caza: prenda reflectante en monterías y sin plomo en acuáticas',
+    desc: 'El Decreto-Lei 235/2026 cambia la caza en Portugal: alta visibilidad en monterías, sin plomo en acuáticas, tórtola turca y ganso del Nilo cazables, y licencia más fácil para no residentes.',
+    lead: 'Portugal publicó el 21 de diciembre de 2026 la reforma de su ley de caza. Si caza allí, le afectan tres cambios: prenda de alta visibilidad en las monterías, munición sin plomo para las acuáticas y una licencia más sencilla para no residentes.',
+    image: M + 'proyectos_140_acuaticas.jpg',
+    imageAlt: 'Cazador con los patos abatidos en una jornada de acuáticas',
+    changes: [
+      'Monterías: todos los participantes llevan al menos una prenda de alta visibilidad.',
+      'Aves acuáticas: prohibida la munición con un 1 % o más de plomo.',
+      'Nuevas especies cazables: tórtola turca y ganso del Nilo. La caza con palo queda prohibida.',
+      'Franja sin caza junto a instalaciones turísticas, industriales y ganaderas: de 500 a 250 metros (cetrería: 50 metros).',
+      'No residentes: licencia con un documento equivalente a la carta de caçador o prueba de estar habilitado para cazar.',
+      'Zonas de caza nuevas: mínimo 200 hectáreas continuas.',
+    ],
+    sources: [
+      ['Decreto-Lei n.º 235/2026, de 21 de dezembro, que altera o Decreto-Lei 202/2004 (Diário da República, 1.ª série, n.º 245)', 'https://diariodarepublica.pt/dr/detalhe/decreto-lei/235-2026-1206654078'],
+      ['Governo de Portugal · Diploma da caça promulgado pelo Presidente da República (14/12/2026)', 'https://www.portugal.gov.pt/pt/gc25/comunicacao/comunicados/governo-destaca-seguranca-e-simplificacao-do-diploma-da-caca-promulgado-pelo-presidente-da-republica'],
+    ],
+    tags: ['portugal', 'municion', 'cetreria'],
+    programs: [],
+  },
   {
     slug: 'microchip-perros-de-caza-y-hurones-real-decreto-986-2026',
     section: 'normativa',

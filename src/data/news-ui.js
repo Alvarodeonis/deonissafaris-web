@@ -333,7 +333,7 @@ export const NUI = {
     },
     tags: {
       portugal: 'Portugal', 'union-europea': 'União Europeia', lobo: 'Lobo', tortola: 'Rola-comum', 'caza-menor': 'Caça menor',
-      'gestion-adaptativa': 'Gestão adaptativa', municion: 'Munições', plomo: 'Chumbo', cites: 'CITES', sudafrica: 'África do Sul', bontebok: 'Bontebok', tayikistan: 'Tajiquistão',
+      'gestion-adaptativa': 'Gestão adaptativa', municion: 'Munições', plomo: 'Chumbo', cites: 'CITES', sudafrica: 'África do Sul', bontebok: 'Bontebok', tayikistan: 'Tajiquistão', cetreria: 'Cetraria',
     },
   },
   ru: {
