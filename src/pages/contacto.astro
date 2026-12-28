@@ -83,7 +83,7 @@ const lead = team.filter((t) => t.phone);
       msg.className = 'full form-msg ok'; msg.textContent = W.consultaOk(); form.reset();
       W.ckSend?.('formulario_contacto', { via: 'email', origen: 'formulario' });
     } catch {
-      msg.className = 'full form-msg err'; msg.innerHTML = W.consultaError(W.consultaDestino(arco));
+      msg.className = 'full form-msg err'; msg.innerHTML = W.consultaError(W.consultaDestino(arco), campos);
     } finally { btn.disabled = false; }
   });
 </script>

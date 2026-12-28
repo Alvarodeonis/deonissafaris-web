@@ -373,7 +373,7 @@ const expert = ['jabali', 'bufalo', 'leopardo', 'oso', 'ibex', 'rebeco', 'antilo
       out.className = 'full form-msg ok'; out.textContent = W.consultaOk(); homeForm.reset();
       W.ckSend?.('formulario_contacto', { via: 'email', origen: 'portada' });
     } catch {
-      out.className = 'full form-msg err'; out.innerHTML = W.consultaError(W.consultaDestino(false));
+      out.className = 'full form-msg err'; out.innerHTML = W.consultaError(W.consultaDestino(false), campos);
     } finally { btn.disabled = false; }
   });
   const setSound = (on: boolean) => {

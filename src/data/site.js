@@ -9,11 +9,16 @@ export const contact = {
   bowPhone: '+34 647 686 891',
   email: 'info@deonissafaris.com',
   address: 'Calle Doctor Velázquez 10, Pozuelo de Alarcón (Madrid)',
-  // Consultas de la web (botón «Consúltenos», simulador y formularios): llegan por correo, con el servicio
-  // gratuito FormSubmit (formsubmit.co). Las de caza con arco van a Álvaro; las demás, a Arturo.
+  // Consultas de la web (botón «Consúltenos», simulador y formularios): llegan por correo, con un servicio
+  // gratuito de envío de formularios (Web3Forms; FormSubmit si no hay clave). Las de caza con arco van a Álvaro; las demás, a Arturo.
   // La primera vez que llega una consulta a cada dirección, FormSubmit pide confirmarla con un clic («Activate»).
   formEmail: 'arturo@deonissafaris.com',
   bowFormEmail: 'alvaro@deonissafaris.com',
+  // Claves de Web3Forms (web3forms.com), el servicio que hace el envío: una por dirección. Se crean en web3forms.com
+  // escribiendo la dirección; la clave llega a ese correo. Son públicas (van en la web). Si están vacías se usa FormSubmit,
+  // que el 28-12-2026 no respondía (error 500 tras 40 segundos).
+  formKey: '',
+  bowFormKey: '',
   // WhatsApp de Arturo: enlace pequeño en la página de contacto.
   whatsapp: '34629110612',
   // Caza con arco: WhatsApp de Álvaro (programas, simulador y botón flotante en las páginas de arco).
