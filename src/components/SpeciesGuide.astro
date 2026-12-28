@@ -1,7 +1,8 @@
 ---
 // Guía larga y visual de una especie: portada oscura con datos clave, mapa interactivo de programas,
-// secciones con foto grande (sin recortar), tabla de precios por especie, preguntas y botón de consulta.
+// secciones con foto grande (sin recortar), tabla de precios por especie, preguntas y WhatsApp.
 import { u } from '../lib/url.js';
+import { contact } from '../data/site.js';
 import SpeciesMap from './SpeciesMap.astro';
 const { data } = Astro.props;
 // Guía práctica (calendario de temporadas y consejos), traducida en <idioma>/88-practica.json.
@@ -20,8 +21,8 @@ const ICONS = {
 const md = (s) => s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, href) => `<a href="${u(href)}">${t}</a>`);
 // Fotos: rutas ya completas (http… o /…) tal cual; las relativas, con la base de la web.
 const img = (x) => (/^(https?:|\/)/.test(x) ? x : u(encodeURI(x)));
-// Guía de arco: la consulta va a Álvaro.
-const arco = data.whatsapp === 'bow' ? '1' : '0';
+// Guía de arco: WhatsApp de Álvaro.
+const wa = `https://wa.me/${data.whatsapp === 'bow' ? contact.bowWhatsapp : contact.whatsapp}?text=${encodeURIComponent(`Hola, me interesa: ${data.heading}.`)}`;
 ---
 <section class="g-top">
   <div class="wrap">
@@ -162,7 +163,7 @@ const arco = data.whatsapp === 'bow' ? '1' : '0';
   <div class="wrap">
     <h2>¿Le preparamos su safari?</h2>
     <p>Cuéntenos qué especies quiere cazar y en qué fechas, y le preparamos un presupuesto a medida.</p>
-    <a class="btn" href="#consulta" data-consulta={data.heading} data-arco={arco}>Pedir presupuesto</a>
+    <a class="btn" href={wa} target="_blank" rel="noopener">Pedir presupuesto por WhatsApp</a>
   </div>
 </section>
 

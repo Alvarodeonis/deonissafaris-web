@@ -11,6 +11,7 @@ import NewsPhoto from './NewsPhoto.astro';
 import { guides, guideUrl, toc, anchor, readMinutes, links, GUIDES_DRAFT, guideLangs } from '../data/guides.js';
 import { programs } from '../data/programs.js';
 import { activeSpecies } from '../data/species.js';
+import { contact } from '../data/site.js';
 import { u } from '../lib/url.js';
 
 const { g } = Astro.props;
@@ -23,6 +24,7 @@ const max = g.calibres ? Math.max(...g.calibres.map((c) => c[3])) : 1;
 const maxRec = g.calibres ? Math.max(...g.calibres.map((c) => c[6])) : 1;
 const maxDrop = g.calibres ? Math.max(...g.calibres.map((c) => c[5])) : 1;
 const fmt = (n) => n.toLocaleString('es-ES').replace(/(\d)(?=(\d{3})+$)/, '$1.');
+const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hola, he leído su guía de caza y quiero preparar una cacería.')}`;
 const site = Astro.site ?? new URL('https://www.deonissafaris.com');
 const url = new URL(u(guideUrl(g)) + '/', site).href;
 const home = new URL(u().replace(/\/?$/, '/'), site).href;
@@ -62,7 +64,7 @@ const block = (b) => typeof b === 'string' ? (b.startsWith('## ') ? 'h2' : b.sta
         <div class="ask">
           <p class="ask-h">¿Prepara una cacería?</p>
           <p>Somos cazadores. Le decimos qué rifle y qué munición llevar a cada destino.</p>
-          <a class="btn" href="#consulta" data-consulta="">Consúltenos</a>
+          <a class="btn" href={wa} target="_blank" rel="noopener">Escríbanos por WhatsApp</a>
           <a class="btn alt" href={u() + '#destinos'}>Ver destinos</a>
         </div>
         </div>

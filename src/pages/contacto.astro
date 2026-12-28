@@ -19,20 +19,17 @@ const lead = team.filter((t) => t.phone);
         </div>
         <p class="addr">{contact.address}</p>
       </div>
-      <form id="contact-form">
+      <form id="contact-form" data-wa={contact.whatsapp} data-wa-bow={contact.bowWhatsapp}>
         <label>Nombre<input name="nombre" required autocomplete="name" /></label>
         <label>Teléfono<input name="telefono" autocomplete="tel" /></label>
         <label class="full">Email<input name="email" type="email" required autocomplete="email" /></label>
-        <label>Destino<select name="destino">{['África', 'Asia', 'Europa', 'América', 'Oceanía', 'Aún no lo sé'].map((o) => <option value={o}>{o}</option>)}</select></label>
-        <label>Modalidad<select name="modalidad">{['Rifle', 'Arco', 'Pesca', 'Fotográfico'].map((o) => <option value={o}>{o}</option>)}</select></label>
+        <label>Destino<select name="destino"><option>África</option><option>Asia</option><option>Europa</option><option>América</option><option>Oceanía</option><option>Aún no lo sé</option></select></label>
+        <label>Modalidad<select name="modalidad"><option>Rifle</option><option>Arco</option><option>Pesca</option><option>Fotográfico</option></select></label>
         <label>Fechas aproximadas<input name="fechas" /></label>
         <label>Cazadores y acompañantes<input name="grupo" /></label>
         <label class="full">¿Qué le gustaría cazar?<textarea name="mensaje" rows="5"></textarea></label>
         <label class="full chk"><input type="checkbox" required /><span>Acepto la <a href={u('politica-de-privacidad')} target="_blank">política de privacidad</a></span></label>
-        <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button class="btn full" type="submit">Enviar consulta</button>
-        <p class="full form-msg" id="contact-msg" role="status"></p>
-        <p class="full wa-alt">¿Prefiere WhatsApp? <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener">Escríbanos por WhatsApp</a></p>
+        <button class="btn full" type="submit">Enviar por WhatsApp</button>
       </form>
     </div>
   </section>
@@ -51,39 +48,20 @@ const lead = team.filter((t) => t.phone);
   .chk { flex-direction: row; align-items: center; gap: 10px; letter-spacing: 0; text-transform: none; font: 15px var(--body); }
   .chk a { color: var(--red-hi); text-decoration: underline; }
   .chk input { flex: none; width: 18px; height: 18px; accent-color: var(--red); }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .form-msg { margin: 0; }
-  .form-msg.ok { color: #2f7a2a; font-size: 17px; }
-  .form-msg.err { color: var(--red-text); }
-  .form-msg a, .wa-alt a { color: inherit; text-decoration: underline; }
-  .wa-alt { margin: 0; font-size: 14px; color: var(--stone); }
   @media (max-width: 860px) { .ct, form, .people, .offices { grid-template-columns: 1fr; } }
 </style>
 <script>
-  // Se envía por correo con FormSubmit (Consulta.astro): a Arturo, o a Álvaro si la modalidad es Arco.
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const msg = document.getElementById('contact-msg')!;
-  const W = window as any;
-  form.addEventListener('submit', async (e) => {
+  document.getElementById('contact-form')!.addEventListener('submit', (e) => {
     e.preventDefault();
-    const f = new FormData(form);
-    if (String(f.get('_honey') || '')) return;
-    const v = (k: string) => String(f.get(k) || '').trim();
-    const arco = v('modalidad') === 'Arco';
-    const campos: Record<string, string> = { Nombre: v('nombre'), email: v('email') };
-    if (v('telefono')) campos['Teléfono'] = v('telefono');
-    campos.Destino = v('destino'); campos.Modalidad = v('modalidad');
-    if (v('fechas')) campos['Fechas aproximadas'] = v('fechas');
-    if (v('grupo')) campos['Cazadores y acompañantes'] = v('grupo');
-    campos.Mensaje = v('mensaje') || '—';
-    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-    btn.disabled = true; msg.className = 'full form-msg'; msg.textContent = W.tt('Enviando…');
-    try {
-      await W.enviarConsulta(campos, { arco, sobre: 'Formulario de contacto' });
-      msg.className = 'full form-msg ok'; msg.textContent = W.consultaOk(); form.reset();
-      W.ckSend?.('formulario_contacto', { via: 'email', origen: 'formulario' });
-    } catch {
-      msg.className = 'full form-msg err'; msg.innerHTML = W.consultaError(W.consultaDestino(arco), campos);
-    } finally { btn.disabled = false; }
+    // Se envía por WhatsApp (como el simulador): con el correo, en los móviles sin correo configurado no pasaba nada.
+    const form = e.target as HTMLFormElement;
+    const lines = [...form.querySelectorAll('label')].map((l) => {
+      const el = l.querySelector('input, select, textarea') as HTMLInputElement | null;
+      if (!el || el.type === 'checkbox' || !el.value.trim()) return '';
+      return `${(l.firstChild?.textContent || '').trim()}: ${el.value.trim()}`;
+    }).filter(Boolean);
+    const arco = (form.querySelector('[name="modalidad"]') as HTMLSelectElement | null)?.selectedIndex === 1;
+    const msg = [(window as any).tt('Hola, me gustaría información sobre un safari de caza.'), '', ...lines].join('\n');
+    location.href = `https://wa.me/${arco ? form.dataset.waBow : form.dataset.wa}?text=${encodeURIComponent(msg)}`;
   });
 </script>

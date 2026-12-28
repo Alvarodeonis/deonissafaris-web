@@ -278,6 +278,6 @@ export const bowGuide = {
     { q: '¿Dónde se puede cazar con arco en España?', a: 'En Gredos, el macho montés, y en una finca a una hora de Madrid, venado, muflón y jabalí desde puestos a 30-50 metros.' },
     { q: '¿Se puede cazar búfalo con arco?', a: 'Sí, en Mozambique y en Sudáfrica. Le explicaremos la potencia y el peso de flecha mínimos que pide cada país.' },
     { q: '¿Puedo viajar con mi arco?', a: 'Sí, el arco no necesita los permisos de un rifle. Solo hay que revisar las condiciones de la aerolínea, y le ayudamos con ello.' },
-    { q: '¿Quién organiza las cacerías con arco?', a: 'Álvaro de Onís, que es arquero. Puede escribirle desde esta página.' },
+    { q: '¿Quién organiza las cacerías con arco?', a: 'Álvaro de Onís, que es arquero. Puede escribirle por WhatsApp desde esta página.' },
   ],
 };

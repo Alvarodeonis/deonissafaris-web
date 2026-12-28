@@ -68,13 +68,11 @@ const cats = allCategories.map((c) => c.slug);
         d.transport_type = 'beacon';
         gtag('event', name, d);
       }
-      // Consultas por correo (botón «Consúltenos», simulador, formularios): las envía Consulta.astro.
-      window.ckSend = send;
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
         var h = a.getAttribute('href') || '', via = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h) ? 'whatsapp' : /^tel:/.test(h) ? 'telefono' : /^mailto:/.test(h) ? 'correo' : '';
         if (!via) return;
-        var o = a.closest('#simulador') ? 'simulador' : a.closest('.cq-float') ? 'boton_flotante' : a.closest('#mnav') ? 'menu_movil' : a.closest('footer') ? 'pie' : 'pagina';
+        var o = a.closest('#simulador') ? 'simulador' : a.closest('.wa-float') ? 'boton_flotante' : a.closest('#mnav') ? 'menu_movil' : a.closest('footer') ? 'pie' : 'pagina';
         if (o === 'simulador') send('presupuesto_enviado', { via: via, origen: o });
         else send(via === 'whatsapp' ? 'clic_whatsapp' : via === 'telefono' ? 'clic_telefono' : 'clic_correo', { via: via, origen: o });
       }, true);
@@ -97,6 +95,9 @@ const cats = allCategories.map((c) => c.slug);
         }
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lectura); else lectura();
+      document.addEventListener('submit', function (e) {
+        if (e.target.id === 'contact-form') send('formulario_contacto', { via: 'whatsapp', origen: 'formulario' });
+      }, true);
     })();
   </script>
 )}

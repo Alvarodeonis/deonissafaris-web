@@ -6,7 +6,6 @@ import SpeciesIcon from '../components/SpeciesIcon.astro';
 import Search from '../components/Search.astro';
 import NavMega from '../components/NavMega.astro';
 import CookieConsent from '../components/CookieConsent.astro';
-import Consulta from '../components/Consulta.astro';
 import { groups, subgroups, speciesIn, speciesUrl, groupUrl } from '../data/species.js';
 import '../styles/fonts.css';
 import '../styles/global.css';
@@ -30,7 +29,7 @@ const sg = (slug) => groups.find((g) => g.slug === slug);
 const mayorSubs = subgroups['caza-mayor'].filter((x) => speciesIn('caza-mayor', x).length);
 const lupa = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>';
 
-const { title, description: rawDesc = 'Safaris de caza internacional a medida en cinco continentes. Más de 30 años organizando cacerías en destinos que conocemos en persona.', image, transparentHeader = false, crumbs = [], schema = [], canonicalPath, noindex = false, onlyLangs, altPaths, ogType = 'website', titleYear, consulta = '' } = Astro.props;
+const { title, description: rawDesc = 'Safaris de caza internacional a medida en cinco continentes. Más de 30 años organizando cacerías en destinos que conocemos en persona.', image, transparentHeader = false, crumbs = [], schema = [], canonicalPath, noindex = false, onlyLangs, altPaths, ogType = 'website', titleYear } = Astro.props;
 // SEO: descripción entre ~70 y 160 caracteres, cortada por palabra.
 const clean = (t) => String(t).replace(/\s+/g, ' ').trim();
 // Descripciones revisadas a mano (src/data/meta-desc.json) mandan sobre las automáticas.
@@ -75,7 +74,7 @@ const org = {
   employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role, ...(m.email ? { email: m.email } : {}) })),
   contactPoint: [
     { '@type': 'ContactPoint', contactType: 'customer service', telephone: contact.phone, email: contact.email, availableLanguage: ['es', 'en', 'it'] },
-    { '@type': 'ContactPoint', contactType: 'sales', telephone: contact.mobile, availableLanguage: ['es', 'en', 'it'], email: contact.formEmail },
+    { '@type': 'ContactPoint', contactType: 'sales', telephone: contact.mobile, availableLanguage: ['es', 'en', 'it'], url: `https://wa.me/${contact.whatsapp}` },
     { '@type': 'ContactPoint', contactType: 'sales', name: 'Caza con arco', telephone: contact.bowPhone, availableLanguage: ['es', 'en'] },
   ],
   department: contact.offices.slice(1).map((o) => ({ '@type': 'TravelAgency', name: `de Onís Safaris ${o.city}`, telephone: o.phone, email: o.email, address: { '@type': 'PostalAddress', addressRegion: o.city, addressCountry: 'ES' } })),
@@ -101,6 +100,7 @@ const isBow = /^\/(?:[a-z]{2}\/)?caza-con-arco(?:\/|$)/.test(Astro.url.pathname.
 const mobPics = { 'caza-en-africa': ['proyectos_43_mozambique_7-10-dias.jpg', 'center 40%'], 'caza-en-asia': ['proyectos_163_img_1061.jpg', 'center 30%'], 'caza-en-europa': ['proyectos_104_austria.jpg', 'center 35%'], 'caza-en-america': ['proyectos_77_british columbia programa general.jpg', 'center 40%'], 'caza-en-oceania': ['proyectos_148_nueva-zelanda.jpg', 'center 30%'], 'caza-con-arco': ['proyectos_150_namibia.jpg', 'center 30%'] };
 const mobTiles = ['caza-en-africa', 'caza-en-america', 'caza-en-asia', 'caza-en-europa', 'caza-en-oceania', 'caza-con-arco'].map((slug) => { const c = categories.find((x) => x.slug === slug); return { slug, label: slug === 'caza-con-arco' ? c.title : c.name, img: mobPics[slug][0], pos: mobPics[slug][1] }; });
 const mobPhone = isBow ? contact.bowPhone : contact.mobile;
+const wa = `https://wa.me/${isBow ? contact.bowWhatsapp : contact.whatsapp}?text=${encodeURIComponent('Hola, me gustaría información sobre un safari de caza.')}`;
 ---
 <!doctype html>
 <html lang={langInfo(L).hreflang}>
@@ -225,7 +225,7 @@ const mobPhone = isBow ? contact.bowPhone : contact.mobile;
       </nav>
       <div class="mnav-cta">
         <a class="mnav-contact" href={u('contacto')}>Contacto</a>
-        <a class="mnav-wa" href="#consulta" data-consulta={consulta}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Consúltenos</a>
+        <a class="mnav-wa" href={wa} target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>WhatsApp</a>
       </div>
       <a class="mnav-tel" href={`tel:${mobPhone.replace(/\s/g, '')}`}>{mobPhone}</a>
       {alternates.length > 1 && (
@@ -368,7 +368,9 @@ const mobPhone = isBow ? contact.bowPhone : contact.mobile;
 
   <CookieConsent />
 
-  <Consulta isBow={isBow} sobre={consulta} />
+  <a class="wa-float" href={wa} target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
 
   <script>
     const header = document.getElementById('header');
