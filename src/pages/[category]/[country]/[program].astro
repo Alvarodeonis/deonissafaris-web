@@ -102,7 +102,9 @@ const trip = {
         {p.tag && <span class="tag" style="position:static;display:inline-block;margin-bottom:14px">{p.tag}</span>}
         <div class="eyebrow" style="margin-bottom:10px">{p.countryName}</div>
         <h1>{p.title}</h1>
-        {!cur && <p class="old-note">Programa de temporadas anteriores{oldYear ? ` (tarifas ${oldYear})` : ''}. Los precios son orientativos: escríbanos y le confirmamos disponibilidad y tarifa actualizada.</p>}
+        {!cur && (oldYear
+          ? <p class="old-note">{`Programa de temporadas anteriores (tarifas ${oldYear}). Los precios son orientativos: escríbanos y le confirmamos disponibilidad y tarifa actualizada.`}</p>
+          : <p class="old-note">Los precios pueden cambiar cuando se actualicen para 2027. Escríbanos y le confirmamos disponibilidad y tarifa.</p>)}
         {from && <div class="from">Desde <b>{money(from.amount, from.currency)}</b> / {unit}</div>}
         <div class="hero-act">
         <div class="hero-btns">
@@ -168,7 +170,7 @@ const trip = {
   )}
 
 
-  {d && !cur && <div class="wrap"><p class="old-note band">Precios orientativos de {oldYear || 'temporadas anteriores'}. <a href={wa} target="_blank" rel="noopener">Pídanos la tarifa actual por WhatsApp</a>.</p></div>}
+  {d && !cur && <div class="wrap"><p class="old-note band">{oldYear ? `Precios orientativos de ${oldYear}.` : 'Precios orientativos: pueden cambiar cuando se actualicen para 2027.'} <a href={wa} target="_blank" rel="noopener">Pídanos la tarifa actual por WhatsApp</a>.</p></div>}
   {d && <ProgramDetails d={d} title={p.title} />}
 
   {videos.length > 0 && (

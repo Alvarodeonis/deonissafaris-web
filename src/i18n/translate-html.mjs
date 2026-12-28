@@ -128,7 +128,7 @@ export const translateHtml = (html, dict, lang) => {
       const t = tr(unesc(v)); return t ? `${a}${escAttr(t)}"` : m;
     });
     // Mensaje prerrellenado de WhatsApp: plantilla con {x} (programa) y {y} (país).
-    part = part.replace(/(href="https:\/\/wa\.me\/\d+\?text=)([^"]*)"/g, (m, a, v) => {
+    const waFix = (h) => h.replace(/(href="https:\/\/wa\.me\/\d+\?text=)([^"]*)"/g, (m, a, v) => {
       let txt; try { txt = decodeURIComponent(unesc(v)); } catch { return m; }
       let t = tr(txt);
       const q = txt.match(/^(.*«)(.+)(» en )(.+)(\.)$/);
@@ -138,6 +138,7 @@ export const translateHtml = (html, dict, lang) => {
       }
       return t ? `${a}${escAttr(encodeURIComponent(t))}"` : m;
     });
+    part = waFix(part);
     // Títulos con versión corta escrita a mano (clave «⟨title⟩título en español», en 55-meta-corta.json).
     part = part.replace(/<title>([^<]*)<\/title>/, (m, v) => { const t = tr1('⟨title⟩' + unesc(v)) || tr(unesc(v)); return t ? `<title>${escText(t)}</title>` : m; });
     // Títulos traducidos de más de 65 letras: Google los corta, así que sobra la marca del final.
@@ -152,7 +153,8 @@ export const translateHtml = (html, dict, lang) => {
       return `>${lead}${escText(t)}${trail}<`;
     });
     // Los párrafos ya traducidos enteros vuelven a su sitio.
-    return done.length ? part.replace(/[-]/g, (c) => done[c.charCodeAt(0) - 0xE000] ?? c) : part;
+    // (con el WhatsApp de dentro también traducido: no pasó por waFix porque estaba guardado aparte).
+    return done.length ? part.replace(/[-]/g, (c) => waFix(done[c.charCodeAt(0) - 0xE000] ?? c)) : part;
   }).join('');
 };
 
