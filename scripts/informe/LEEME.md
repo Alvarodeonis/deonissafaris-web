@@ -4,22 +4,29 @@ Destinatarios: alvaro@deonissafaris.com y arturo@deonissafaris.com (las pruebas,
 Se envía con el conector de Gmail (`send_message`, `htmlBody` = el HTML generado, logo `scripts/informe/logo-correo.png`
 como primer adjunto con `inline: true`). Solo datos reales: lo que no se mida aún, se dice.
 
-## 1. Leer los datos (Chrome "Browser 1" del Mac de Álvaro)
+## 1. Leer los datos (por la API de Google, sin navegador, desde el 31-12-2026)
 
-Semana = de miércoles a martes (los 7 días anteriores al envío). Analytics nuevo: cuenta `authuser=2`, propiedad `p569614929`
-(la cuenta 0 y 1 son de otros negocios). Fechas en la URL como `_u.date00=AAAAMMDD&_u.date01=AAAAMMDD`
-(comparar: `_u.date10`/`_u.date11`). Leer con get_page_text.
+Semana = de miércoles a martes (los 7 días anteriores al envío). Todo se lee con las herramientas de **OpenSEO**,
+proyecto «de Onís Safaris ES» (`32e6cf1f-097f-4ea8-a09c-a36bb97c03d9`). Ahí están conectados Analytics (propiedad
+569614929) y Search Console (`sc-domain:deonissafaris.com`) con la cuenta hola@reyvinilo.es, que tiene permiso de solo
+lectura (Álvaro lo aprobó el 31-12-2026). No gasta créditos.
 
-- Eventos: `https://analytics.google.com/analytics/web/?authuser=2#/p569614929/reports/explorer?params=_u.date00%3DINI%26_u.date01%3DFIN%26_r.explorerCard..rowsPerPage%3D100&r=top-events`
-  Contactos: clic_whatsapp (clics en WhatsApp, NO mensajes enviados), clic_telefono, clic_correo, presupuesto_enviado, formulario_contacto.
-  Lectura: video_reproducido, noticia_leida, guia_leida (desde el 22-12-2026). Para ver por programa/vídeo/noticia, pinchar
-  en el evento y mirar los parámetros (programa, pais, video, titulo, noticia, guia).
-- Visitas por canal: `...&r=lifecycle-traffic-acquisition-v2` (fila Total = visitas/sesiones).
-- Países: `...&r=user-demographics-detail`.
-- Páginas: `...%26_r.explorerCard..rowsPerPage%3D250%26_r.explorerCard..seldim%3D%5B%22unifiedPagePathScreen%22%5D&r=all-pages-and-screens`
-  Sumar todos los idiomas de la misma página (/xx/ delante). Programas = /caza-*/pais/programa/; noticias /noticias/...; guías /guias/...
-- Search Console: `https://search.google.com/u/2/search-console/performance/search-analytics?resource_id=sc-domain%3Adeonissafaris.com&num_of_days=7&compare_date=PREV`
-  (clics, veces que salimos, posición; búsquedas en posición 8-20 = ideas de mejora).
+- Visitas por canal y semana anterior: `get_analytics_traffic_acquisition` (startDate/endDate, `comparePreviousPeriod: true`).
+  Visitas = suma de `sessions` de todos los canales. 30 días: misma llamada con 30 días.
+- Países: `get_google_analytics_audience_breakdown` con `breakdown: country`, `channel: all`.
+- Páginas: `get_google_analytics_page_performance` con `channel: all`, `limit: 1000`. Sumar todos los idiomas de la misma
+  página (/xx/ delante). Programas = /caza-*/pais/programa/; noticias /noticias/...; guías /guias/...
+- Contactos: `get_analytics_conversions` (`channel: all`) da los eventos clave clic_whatsapp, clic_telefono,
+  presupuesto_enviado, formulario_contacto (clic_correo aún no está marcado como clave).
+  OJO: cuenta solo desde que cada evento se marcó como clave; el número exacto de eventos y los de lectura
+  (video_reproducido, noticia_leida, guia_leida) no salen en OpenSEO. Si no se pueden leer, en el informe usar las vistas
+  de /noticias/ y /guias/ y decir en «Notas» que los vídeos no se han podido medir esa semana. Nunca inventar cifras.
+- Búsquedas en Google: `get_search_console_performance` (dimensions `date` para el total de clics; para ideas de mejora
+  `minPosition 5, maxPosition 20, minImpressions 20`). Search Console va 2-3 días por detrás.
+- Plan B (solo si OpenSEO falla): el Chrome de Álvaro, Analytics con su gmail (`authuser` cambia: elegir la cuenta en
+  el avatar), informe de eventos `#/p569614929/reports/explorer?...&r=top-events`.
+- `datos_google.py` es la versión con cuenta de servicio propia: no se usa porque Google no deja añadir cuentas de
+  servicio nuevas a Analytics ni a Search Console (fallo de Google desde abril de 2026, «email not found»).
 
 ## 2. Comparaciones
 
