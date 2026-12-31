@@ -9,6 +9,7 @@ Uso: python3 scripts/informe/informe.py datos.json salida.html
 - 4 cifras grandes (dos en dos): visitas 30 días, visitas semana, clics en WhatsApp, vídeos abiertos.
 - «Lo más visto»: 5 programas y 3 noticias/guías, una línea cada uno.
 - «De dónde vienen»: dos líneas de texto (países y cómo llegan, con lo que se busca en Google).
+- «Publicado esta semana»: noticias, guías y programas nuevos, agrupados por idioma, con el título en español.
 - 3 mejoras de una línea.
 - Todas las aclaraciones, juntas y en pequeño al final («Notas»).
 Siempre fondo claro y texto oscuro: Gmail en modo oscuro invierte los colores.
@@ -76,6 +77,16 @@ def build(d):
     if d.get('lecturas'):
         s.append(f'<tr><td style="padding:12px 20px 0;{F}font-size:12px;color:{MUTED};">Noticias y guías</td></tr>')
         s.append(lines(d['lecturas'][:3]))
+
+    if d.get('publicado'):
+        # Lo publicado en la semana, agrupado por idioma; títulos siempre en español (Álvaro, 31-12-2026).
+        s.append(head('Publicado esta semana'))
+        pub = ''
+        for g in d['publicado']:
+            items = ''.join(f'<div style="padding:2px 0 2px 10px;">· {e(t)}</div>' for t in g['titulos'])
+            pub += (f'<tr><td style="{F}font-size:15px;line-height:21px;color:{INK};padding:8px 0;border-bottom:1px solid {LINE};">'
+                    f'<b>{e(g["idioma"])}</b>{items}</td></tr>')
+        s.append(f'<tr><td style="padding:0 20px;"><table {T}>{pub}</table></td></tr>')
 
     s.append(head('De dónde vienen'))
     for x in d['origen'][:3]:

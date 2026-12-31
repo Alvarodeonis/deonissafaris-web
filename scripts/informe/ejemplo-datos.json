@@ -4,13 +4,67 @@
  "aviso": "PRUEBA del nuevo formato, con las cifras del 16 al 22 de diciembre",
  "resumen": "<b>659 visitas</b> esta semana. Lo que más interesa: <b>Namibia Windhoek</b> y el <b>jabalí en Turquía</b>.",
  "cifras": [
-  {"etiqueta": "Visitas 30 días", "valor": "≈ 3.170", "var": 10, "detalle": ""},
-  {"etiqueta": "Visitas semana", "valor": 659, "var": null, "detalle": "483 personas"},
-  {"etiqueta": "Clics en WhatsApp", "valor": "—", "var": null, "detalle": "desde el 22-12"},
-  {"etiqueta": "Vídeos abiertos", "valor": "—", "var": null, "detalle": "desde el 22-12"}
+  {
+   "etiqueta": "Visitas 30 días",
+   "valor": "≈ 3.170",
+   "var": 10,
+   "detalle": ""
+  },
+  {
+   "etiqueta": "Visitas semana",
+   "valor": 659,
+   "var": null,
+   "detalle": "483 personas"
+  },
+  {
+   "etiqueta": "Clics en WhatsApp",
+   "valor": "—",
+   "var": null,
+   "detalle": "desde el 22-12"
+  },
+  {
+   "etiqueta": "Vídeos abiertos",
+   "valor": "—",
+   "var": null,
+   "detalle": "desde el 22-12"
+  }
  ],
- "programas": [["Namibia · Windhoek", 60], ["Turquía · Batidas de jabalí", 49], ["Sudáfrica · Limpopo lujo", 22], ["Namibia · Económico", 19], ["Tayikistán · Cochinos", 18]],
- "lecturas": [["Guía de calibres", 45], ["Microchip en perros de caza", 9], ["Marcas de rifles", 9]],
+ "programas": [
+  [
+   "Namibia · Windhoek",
+   60
+  ],
+  [
+   "Turquía · Batidas de jabalí",
+   49
+  ],
+  [
+   "Sudáfrica · Limpopo lujo",
+   22
+  ],
+  [
+   "Namibia · Económico",
+   19
+  ],
+  [
+   "Tayikistán · Cochinos",
+   18
+  ]
+ ],
+ "lecturas": [
+  [
+   "Guía de calibres",
+   45
+  ],
+  [
+   "Microchip en perros de caza",
+   9
+  ],
+  [
+   "Marcas de rifles",
+   9
+  ]
+ ],
  "origen": [
   "🇪🇸 <b>56 % españoles</b>; luego Francia, Polonia e Italia.",
   "🔎 <b>78 % llega por Google</b>. Buscan «caza marco polo», «caza en Turquía» y «caza en Argentina»."
@@ -24,5 +78,25 @@
   "Vistas de la semana sumando todos los idiomas. Clics en WhatsApp = personas que pulsan el botón, no mensajes enviados.",
   "≈: hasta mediados de febrero los 30 días mezclan la web antigua (contaba a todos) y la nueva (solo cuenta a quien acepta cookies). Las cifras reales son algo más altas.",
   "Datos: Google Analytics y Search Console de www.deonissafaris.com. Llega cada miércoles a las 7:00."
+ ],
+ "publicado": [
+  {
+   "idioma": "En los 13 idiomas",
+   "titulos": [
+    "Guía nueva: Grand Slam de macho montés"
+   ]
+  },
+  {
+   "idioma": "Español",
+   "titulos": [
+    "Noticia: Reglamento de Armas, un año para marcar las armas"
+   ]
+  },
+  {
+   "idioma": "Portugués",
+   "titulos": [
+    "Noticia: nueva ley de caza en Portugal"
+   ]
+  }
  ]
 }

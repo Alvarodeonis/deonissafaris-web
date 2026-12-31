@@ -28,6 +28,12 @@ lectura (Álvaro lo aprobó el 31-12-2026). No gasta créditos.
 - `datos_google.py` es la versión con cuenta de servicio propia: no se usa porque Google no deja añadir cuentas de
   servicio nuevas a Analytics ni a Search Console (fallo de Google desde abril de 2026, «email not found»).
 
+- Publicado esta semana (Álvaro, 31-12-2026): noticias, guías y programas nuevos o actualizados de la semana, agrupados
+  por idioma («En los 13 idiomas», «Español», «Portugués»...), con el título SIEMPRE en español (traducir los de otros
+  idiomas). Sacarlo del repositorio: `git log --since=INI --until=FIN` y los campos `date:` de `src/data/news*.js`
+  (cada noticia lleva `lang`) y `src/data/guides/*.js`. Va en el campo `publicado` de datos.json. Si un idioma no tuvo
+  nada, decirlo en una línea.
+
 ## 2. Comparaciones
 
 - 30 días contra los 30 anteriores. La web nueva mide desde el 14-12-2026; antes, `/mnt/project-files/analytics/visitas-web-antigua.csv`
