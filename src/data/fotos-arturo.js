@@ -5,6 +5,11 @@
 import { u } from '../lib/url.js';
 
 const fotos = {
+  'turquia-batidas-jabali-caza-en-reservas': [
+    '2026-12-31-colmillos-grupo-2026.jpg', '2026-12-31-batida-grupo-1.jpg', '2026-12-31-batida-nieve-pareja.jpg',
+    '2026-12-31-batida-jabali-otono-1.jpg', '2026-12-31-batida-grupo-nieve-2.jpg', '2026-12-31-batida-jabali-otono-2.jpg',
+    '2026-12-31-batida-grupo-nieve.jpg',
+  ],
 };
 
 export const fotosArturo = Object.fromEntries(
