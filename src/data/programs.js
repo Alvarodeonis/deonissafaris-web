@@ -197,13 +197,13 @@ export const programs = [
     simulator: {
       currency: 'EUR',
       hunters: { min: 8, max: 14 },
-      packages: [{ id: 'batidas', label: 'Batidas 4 días · 5 noches', days: 5, tiers: [{ min: 8, max: 8, price: 4390 }, { min: 9, max: 9, price: 4190 }, { min: 10, max: 14, price: 3790 }] }],
+      packages: [{ id: 'batidas', label: 'Batidas 4 días · 5 noches', days: 5, tiers: [{ min: 8, max: 8, price: 4790 }, { min: 9, max: 9, price: 4490 }, { min: 10, max: 14, price: 3990 }] }],
       companions: [
-        { label: 'Acompañante en habitación compartida', price: 890, per: 'trip' },
-        { label: 'Acompañante en habitación individual', price: 1390, per: 'trip' },
+        { label: 'Acompañante en habitación compartida', price: 990, per: 'trip' },
+        { label: 'Acompañante en habitación individual', price: 1490, per: 'trip' },
       ],
       trophies: [
-        { name: 'Macho de 20 a 23,9 cm', price: 390 },
+        { name: 'Macho de 19 a 23,9 cm', price: 390 },
         { name: 'Macho de 24 cm o más', price: 690 },
         { name: 'Macho en rececho nocturno (más de 19 cm)', price: 1090 },
       ],
@@ -213,7 +213,7 @@ export const programs = [
         { id: 'tips', label: 'Propinas recomendadas para ojeadores', price: 170, per: 'hunter', optional: true, checked: true },
         { id: 'east', label: 'Suplemento nuevas zonas del este', price: 200, per: 'hunter', optional: true },
       ],
-      notes: ['Hembras y machos hasta 19,9 cm, gratis.', 'El precio por cazador baja según el tamaño del grupo: 8 cazadores 4.390 €, 9 cazadores 4.190 €, 10 a 14 cazadores 3.790 €.'],
+      notes: ['Hembras y machos hasta 19 cm, gratis.', 'El precio por cazador baja según el tamaño del grupo: 8 cazadores 4.790 €, 9 cazadores 4.490 €, 10 a 14 cazadores 3.990 €.'],
     },
   },
   {

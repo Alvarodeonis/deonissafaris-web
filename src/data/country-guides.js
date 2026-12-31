@@ -23,7 +23,7 @@ export const countryGuides = {
       countries: ['Turkey'],
       names: { Turkey: 'Turquía' },
       pins: [
-        { name: 'Batidas de jabalí en reservas', place: 'Concesiones de montaña', price: '3.790 €', lon: 33.6, lat: 41.1, href: `${T}turquia-batidas-jabali-caza-en-reservas`, img: `${M}proyectos_166_img-20200131-wa0037.jpg`, note: 'Del 15 de octubre al 15 de febrero' },
+        { name: 'Batidas de jabalí en reservas', place: 'Concesiones de montaña', price: '3.990 €', lon: 33.6, lat: 41.1, href: `${T}turquia-batidas-jabali-caza-en-reservas`, img: `${M}proyectos_166_img-20200131-wa0037.jpg`, note: 'Del 15 de octubre al 15 de febrero' },
         { name: 'Jabalí: batida y rececho nocturno', place: 'Siete reservas, seis en exclusiva', price: '2.990 €', lon: 35.7, lat: 40.4, href: `${T}turquia-jabali-caza-mixta`, img: `${M}proyectos_100_turquia-caza-mixta.jpg`, note: 'Grupos de 4 a 7 cazadores' },
         { name: 'Jabalí VIP · caza nocturna', place: 'Ocho reservas', price: '750 €', lon: 28.6, lat: 37.9, href: `${T}turquia-jabali-vip-caza-nocturna`, img: `${M}proyectos_98_img-20210915-wa0098.jpg`, note: '120 cámaras en los cebaderos' },
         { name: 'Jabalí: programa estándar de caza nocturna', place: 'Ocho reservas', price: '6.750 €', lon: 30.2, lat: 37.3, href: `${T}turquia-jabali-paquetes-caza-nocturna`, img: 'img/turquia-jabali-paquetes/grupo-colmillos.jpg', note: 'Seis o diez machos a precio cerrado' },
@@ -38,8 +38,8 @@ export const countryGuides = {
         h: 'Batidas de invierno',
         img: `${M}proyectos_166_img-20200131-wa0037.jpg`, alt: 'Batida de jabalí en la nieve, Turquía',
         p: [
-          'Del 15 de octubre al 15 de febrero se cazan batidas en concesiones de montaña, con ojeadores y guías locales que cuidan la zona el resto del año. Van grupos de 8 a 14 cazadores. Cuatro días de caza y cinco noches cuestan 3.790 € por cazador si el grupo es de 10 o más; con 8, 4.390 €.',
-          'Las hembras y los machos de menos de 20 cm no se pagan. Un macho de 20 a 23,9 cm cuesta 390 € y uno de 24 cm o más, 690 €. Un buen grupo vuelve con unos 40 jabalíes en cuatro días.',
+          'Del 15 de octubre al 15 de febrero se cazan batidas en concesiones de montaña, con ojeadores y guías locales que cuidan la zona el resto del año. Van grupos de 8 a 14 cazadores. Cuatro días de caza y cinco noches cuestan 3.990 € por cazador si el grupo es de 10 o más; con 8, 4.790 €.',
+          'Las hembras y los machos de hasta 19 cm no se pagan. Un macho de 19 a 23,9 cm cuesta 390 € y uno de 24 cm o más, 690 €. Un buen grupo vuelve con unos 40 jabalíes en cuatro días.',
         ],
         link: ['Ver las batidas en reservas', `${T}turquia-batidas-jabali-caza-en-reservas`],
       },
@@ -112,7 +112,7 @@ export const countryGuides = {
       head: ['Trofeo', 'Modalidad', 'Programa', 'Precio'],
       linked: true,
       rows: [
-        ['Macho de 20 a 23,9 cm', 'Batida', 'Batidas en reservas', '390 €', `${T}turquia-batidas-jabali-caza-en-reservas`],
+        ['Macho de 19 a 23,9 cm', 'Batida', 'Batidas en reservas', '390 €', `${T}turquia-batidas-jabali-caza-en-reservas`],
         ['Macho de 24 cm o más', 'Batida', 'Batidas en reservas', '690 €', `${T}turquia-batidas-jabali-caza-en-reservas`],
         ['Macho de más de 19 cm', 'Batida', 'Caza mixta', '890 €', `${T}turquia-jabali-caza-mixta`],
         ['Macho de 19,1 a 23,9 cm', 'Noche', 'Caza mixta', '1.190 €', `${T}turquia-jabali-caza-mixta`],
@@ -127,7 +127,7 @@ export const countryGuides = {
       note: 'Precio por animal, aparte del programa. Las hembras y los machos pequeños no se pagan. El íbex y el ciervo son de la última tarifa publicada: pídanos la de este año.',
     },
     faq: [
-      { q: '¿Cuánto cuesta cazar jabalí en Turquía?', a: 'Desde 2.990 € por cazador en la caza mixta de cuatro días, más los machos grandes que se cobren. Las batidas en reservas cuestan 3.790 € con grupos de 10 o más, y el programa nocturno estándar, 6.750 € con seis machos incluidos.' },
+      { q: '¿Cuánto cuesta cazar jabalí en Turquía?', a: 'Desde 2.990 € por cazador en la caza mixta de cuatro días, más los machos grandes que se cobren. Las batidas en reservas cuestan 3.990 € con grupos de 10 o más, y el programa nocturno estándar, 6.750 € con seis machos incluidos.' },
       { q: '¿En qué época se caza el jabalí?', a: 'Las batidas, de mediados de octubre a mediados de febrero. La caza nocturna, todo el año, y mejor de marzo a septiembre.' },
       { q: '¿Qué tamaño tienen los colmillos?', a: 'En las últimas temporadas la media ha pasado de 23 cm, con navajas de hasta 30 y 31 cm.' },
       { q: '¿Se paga el jabalí herido?', a: 'En la caza mixta, un jabalí herido cuesta 590 €. Con el íbex bezoar, un animal herido con sangre se paga como cazado.' },

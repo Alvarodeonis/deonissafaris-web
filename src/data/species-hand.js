@@ -279,7 +279,7 @@ export const handGuides = {
     intro: 'El jabalí es nuestra especialidad. Organizamos batidas y recechos nocturnos en Turquía, batidas en Irán, grandes navajeros en Tayikistán, esperas y batidas en Rumanía, Bulgaria y Macedonia, y chanchos en Argentina. Con arco, esperas en España, cerca de Madrid, y noches de mucha acción en la costa turca.',
     sections: [
       S('Turquía, batidas y noches', [
-        'Es nuestro destino número uno. En las batidas en reservas se caza en grupos de 8 a 14 cazadores, en concesiones de montaña con ojeadores, del 15 de octubre al 15 de febrero. Cuatro días de caza cuestan 3.790 € por cazador, con todos los jabalíes de hasta 19,9 cm de colmillo incluidos.',
+        'Es nuestro destino número uno. En las batidas en reservas se caza en grupos de 8 a 14 cazadores, en concesiones de montaña con ojeadores, del 15 de octubre al 15 de febrero. Cuatro días de caza cuestan 3.990 € por cazador, con todos los jabalíes de hasta 19 cm de colmillo incluidos.',
         'Un buen resultado es un jabalí por cazador y día. En cuatro días, el grupo suele cobrar unos 40 jabalíes, con 8 a 12 machos, algunos de hasta 30 cm.',
       ], ['Ver las batidas de Turquía', 'caza-en-asia/turquia/turquia-batidas-jabali-caza-en-reservas']),
       S('Caza mixta: batida de día y rececho de noche', [
@@ -301,7 +301,7 @@ export const handGuides = {
     ],
     faq: [
       { q: '¿Cuál es el mejor destino para el jabalí?', a: 'Turquía, por cantidad y por tamaño. Para buscar un navajero de récord, Irán.' },
-      { q: '¿Cuánto cuesta una batida de jabalí?', a: 'En Rumanía, desde 1.400 € más los jabalíes abatidos. En Turquía, 3.790 € con todos los jabalíes de hasta 19,9 cm incluidos.' },
+      { q: '¿Cuánto cuesta una batida de jabalí?', a: 'En Rumanía, desde 1.400 € más los jabalíes abatidos. En Turquía, 3.990 € con todos los jabalíes de hasta 19 cm incluidos.' },
       { q: '¿Cuándo es la temporada?', a: 'Las batidas, de octubre a febrero. Las noches en Turquía, casi todo el año.' },
       { q: '¿Puedo cazar jabalí con arco?', a: 'Sí, en espera en una finca cerca de Madrid y de noche en la costa de Turquía, de mayo a octubre.' },
     ],

@@ -124,7 +124,7 @@ export const PROGRAM_YEARS = {
   'tayikistan-marco-polo': '2024',
   'tunez-batidas-jabali': '2023-2024',
   'turquia-arco-jabali': '2025-2026',
-  'turquia-batidas-jabali-caza-en-reservas': '2026',
+  'turquia-batidas-jabali-caza-en-reservas': '2027-2028',
   'turquia-ciervo-de-anatolia': '2022',
   'turquia-ibex-bezoar': '2024',
   'turquia-jabali-caza-mixta': '2026',
