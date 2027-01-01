@@ -1,16 +1,178 @@
 {
  "title": "Programa general",
- "summary": "Caza en Tanzania, uno de los destinos clásicos del safari africano, con profesionales de confianza. Consúltenos especies, temporada y precios.",
+ "summary": "Diez días de caza en 1×1, con un búfalo incluido en el paquete y tiendas de campaña en el cazadero. Después se paga cada pieza: leopardo, kudu, sable, roan o eland, entre otras.",
  "season": "",
- "duration": "",
+ "duration": "10 días de caza en 1×1",
  "area": "",
- "lodging": "",
+ "lodging": "Tiendas de campaña",
  "pdf": "",
  "video": "",
  "images": [
   "proyectos_46_img_0625%20%28copiar%29.jpg"
  ],
- "blocks": [],
+ "blocks": [
+  {
+   "title": "Precio",
+   "rows": [
+    [
+     "10 días de caza, 1×1, 1 búfalo incluido",
+     "US$ 28.500 / cazador"
+    ]
+   ]
+  },
+  {
+   "title": "Tasas de abate de animales adicionales",
+   "rows": [
+    [
+     "Babuino",
+     "US$ 200"
+    ],
+    [
+     "Búfalo (1.º)",
+     "US$ 3.500"
+    ],
+    [
+     "Búfalo (2.º)",
+     "US$ 3.800"
+    ],
+    [
+     "Bushbuck",
+     "US$ 1.000"
+    ],
+    [
+     "Potamoquero",
+     "US$ 1.000"
+    ],
+    [
+     "Caracal",
+     "US$ 300"
+    ],
+    [
+     "Cebra",
+     "US$ 2.000"
+    ],
+    [
+     "Civeta",
+     "US$ 800"
+    ],
+    [
+     "Duiker",
+     "US$ 950"
+    ],
+    [
+     "Eland",
+     "US$ 4.000"
+    ],
+    [
+     "Facochero",
+     "US$ 900"
+    ],
+    [
+     "Gineta",
+     "US$ 400"
+    ],
+    [
+     "Hiena manchada",
+     "US$ 1.200"
+    ],
+    [
+     "Sable",
+     "US$ 5.000"
+    ],
+    [
+     "Hipopótamo",
+     "US$ 2.500"
+    ],
+    [
+     "Hartebeest",
+     "US$ 1.500"
+    ],
+    [
+     "Klipspringer",
+     "US$ 1.500"
+    ],
+    [
+     "Kudu",
+     "US$ 4.500"
+    ],
+    [
+     "Roan",
+     "US$ 5.000"
+    ],
+    [
+     "Leopardo",
+     "US$ 8.000"
+    ],
+    [
+     "Mangosta",
+     "US$ 100"
+    ],
+    [
+     "Mono",
+     "US$ 150"
+    ],
+    [
+     "Oribi",
+     "US$ 800"
+    ],
+    [
+     "Puercoespín",
+     "US$ 200"
+    ],
+    [
+     "Serval",
+     "US$ 800"
+    ],
+    [
+     "Steenbok",
+     "US$ 500"
+    ],
+    [
+     "Tejón melero",
+     "US$ 350"
+    ],
+    [
+     "Gato montés africano",
+     "US$ 300"
+    ],
+    [
+     "Zorrilla",
+     "US$ 200"
+    ],
+    [
+     "Reedbuck",
+     "US$ 900"
+    ],
+    [
+     "Waterbuck",
+     "US$ 1.500"
+    ]
+   ]
+  },
+  {
+   "title": "Incluye",
+   "list": [
+    "Cazador profesional con su vehículo y equipo de ayudantes.",
+    "Alojamiento en pensión completa con bebidas no alcohólicas.",
+    "Lavandería diaria.",
+    "Primera preparación de trofeos."
+   ]
+  },
+  {
+   "title": "No incluye",
+   "list": [
+    "Billetes de avión.",
+    "Transporte por carretera desde Dar es Salaam (unas 5 horas): US$ 1.500.",
+    "Hoteles y comidas antes o después del safari.",
+    "Tasas de abate de animales abatidos, heridos o perdidos, salvo el búfalo del paquete.",
+    "Alquiler de rifles y munición.",
+    "Propinas al cazador profesional y al personal.",
+    "Gastos personales.",
+    "Empaquetado, preparación y documentación de trofeos para la exportación: US$ 2.000.",
+    "Importación de armas: US$ 250 por rifle."
+   ]
+  }
+ ],
  "slug": "tanzania-programa-general",
  "category": "caza-en-africa",
  "country": "tanzania",

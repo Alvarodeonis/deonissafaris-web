@@ -433,6 +433,17 @@ export const simulators = {
     trophies: tr(null, [['Facochero', 1150], ['Impala', 1150], ['Cebra', 2200], ['Hartebeest', 3000]]),
     fees: [],
   },
+  'tanzania-programa-general': {
+    currency: 'USD', hunters: { min: 1, max: 4 },
+    packages: [{ id: 'p', label: '10 días de caza, 1×1, 1 búfalo incluido', days: 10, price: 28500, includedTrophies: 1 }],
+    companions: [],
+    trophies: tr(null, [['Babuino', 200], ['Búfalo (1.º)', 3500], ['Búfalo (2.º)', 3800], ['Bushbuck', 1000], ['Potamoquero', 1000], ['Caracal', 300], ['Cebra', 2000], ['Civeta', 800], ['Duiker', 950], ['Eland', 4000], ['Facochero', 900], ['Gineta', 400], ['Hiena manchada', 1200], ['Sable', 5000], ['Hipopótamo', 2500], ['Hartebeest', 1500], ['Klipspringer', 1500], ['Kudu', 4500], ['Roan', 5000], ['Leopardo', 8000], ['Mangosta', 100], ['Mono', 150], ['Oribi', 800], ['Puercoespín', 200], ['Serval', 800], ['Steenbok', 500], ['Tejón melero', 350], ['Gato montés africano', 300], ['Zorrilla', 200], ['Reedbuck', 900], ['Waterbuck', 1500]]),
+    fees: [
+      { id: 'road', label: 'Transporte por carretera desde Dar es Salaam', price: 1500, per: 'group' },
+      { id: 'dip', label: 'Empaquetado, preparación y documentación de trofeos para la exportación', price: 2000, per: 'hunter' },
+      { id: 'rifle', label: 'Importación de armas, por rifle', price: 250, per: 'hunter' },
+    ],
+  },
   'tayikistan-grandes-cochinos': {
     currency: 'EUR', hunters: { min: 1, max: 6 },
     packages: [{ id: 'p', label: '5 días de caza', days: 5, price: 1400 }],

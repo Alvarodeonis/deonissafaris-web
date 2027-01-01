@@ -118,7 +118,7 @@ export const PROGRAM_YEARS = {
   'sudafrica-limpopo-paquetes-en-lodge-de-lujo': '2026',
   'sudafrica-limpopo-programa-general': '2026',
   'tanzania-especial-bufalos': '2025',
-  'tanzania-programa-general': null,
+  'tanzania-programa-general': '2027',
   'tayikistan-grandes-cochinos': '2025',
   'tayikistan-ibex': '2024',
   'tayikistan-marco-polo': '2024',
