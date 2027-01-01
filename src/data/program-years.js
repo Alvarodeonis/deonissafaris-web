@@ -117,7 +117,7 @@ export const PROGRAM_YEARS = {
   'sudafrica-leones-y-bufalo-kalahari': '2025',
   'sudafrica-limpopo-paquetes-en-lodge-de-lujo': '2026',
   'sudafrica-limpopo-programa-general': '2026',
-  'tanzania-especial-bufalos': '2025',
+  'tanzania-especial-bufalos': '2027',
   'tanzania-programa-general': '2027',
   'tayikistan-grandes-cochinos': '2025',
   'tayikistan-ibex': '2024',

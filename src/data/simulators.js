@@ -427,11 +427,20 @@ export const simulators = {
     notes: ['Incluye el día de llegada y el de salida (290 € cada uno). Big Five: 700 € al día con un profesional.'],
   },
   'tanzania-especial-bufalos': {
-    currency: 'USD', hunters: { min: 2, max: 4 },
-    packages: [{ id: 'p', label: '7 días de caza, 2×1, 2 búfalos por cazador', days: 7, price: 28000, includedTrophies: 2, hunterStep: 2 }],
-    companions: [{ label: 'Acompañante', price: 300, per: 'day' }],
-    trophies: tr(null, [['Facochero', 1150], ['Impala', 1150], ['Cebra', 2200], ['Hartebeest', 3000]]),
-    fees: [],
+    currency: 'USD', hunters: { min: 1, max: 4 },
+    packages: [
+      { id: 'p1', label: '10 días de caza, 1×1, 1 búfalo incluido', days: 10, price: 14500, includedTrophies: 1 },
+      { id: 'p2', label: '10 días de caza, 2×1, 1 búfalo por cazador', days: 10, price: 12500, includedTrophies: 1, hunterStep: 2 },
+    ],
+    companions: [{ label: 'Acompañante no cazador', price: 400, per: 'day' }],
+    trophies: tr(null, [['Babuino', 200], ['Búfalo (2.º)', 3800], ['Cebra de Burchell', 2000], ['Facochero', 600], ['Potamoquero', 800], ['Hipopótamo', 2000], ['Hartebeest de Lichtenstein', 1200], ['Hiena', 700], ['Oribi', 500], ['Bushbuck', 1000], ['Reedbuck', 700], ['Duiker', 600]]),
+    fees: [
+      { id: 'road', label: 'Traslado a la zona de caza (Mbeya – campamento – Mbeya)', price: 1500, per: 'group' },
+      { id: 'dip', label: 'Preparación, documentación y embalaje de trofeos', price: 1400, per: 'hunter' },
+      { id: 'rifle', label: 'Importación de armas, por rifle', price: 250, per: 'hunter' },
+      { id: 'visa', label: 'Visado', price: 50, per: 'hunter' },
+    ],
+    notes: ['Impuestos del gobierno: 15 % sobre las tasas de abate, aparte.'],
   },
   'tanzania-programa-general': {
     currency: 'USD', hunters: { min: 1, max: 4 },

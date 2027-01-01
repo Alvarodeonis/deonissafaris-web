@@ -40,8 +40,8 @@ export const handGuides = {
         'Cazamos en la Coutada 10 de Marromeu, una zona clásica de búfalo, con dos campamentos de cabañas de madera. La temporada va del 1 de mayo al 30 de noviembre.',
         'Cinco días con un búfalo cuestan US$ 13.000. Con siete días, US$ 15.250, y con diez, US$ 17.500. Un segundo búfalo cuesta US$ 7.800, según cupo.',
       ], ['Ver el búfalo en 5 días', 'caza-en-africa/mozambique/mozambique-bufalo-en-5-dias']),
-      S('Tanzania, dos búfalos por cazador', [
-        'En la Mlele Game Reserve, el especial búfalos son siete días en 2×1, con dos búfalos por cazador, por US$ 28.000. Se duerme en un campamento de tiendas VIP.',
+      S('Tanzania, búfalo en Rugwa Mzombe', [
+        'En Rugwa Mzombe, el especial búfalos son diez días de caza con un búfalo por cazador: US$ 14.500 en 1×1 y US$ 12.500 en 2×1. Se duerme en un campamento de tiendas.',
         'La temporada va de julio a diciembre. Septiembre y octubre son la mejor época.',
       ], ['Ver el especial búfalos de Tanzania', 'caza-en-africa/tanzania/tanzania-especial-bufalos']),
       S('Sudáfrica, Limpopo y el Kalahari', [

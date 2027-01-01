@@ -401,7 +401,8 @@ export const programs = [
 ];
 
 // Programas importados de la web antigua (src/data/catalog/*.json): contenido completo sin simulador.
-const img = (f) => M + encodeURI(decodeURIComponent(f.replace(/^.*\/media\/images\//, '')));
+// Fotos nuevas (public/img/...) se escriben como 'img/carpeta/foto.jpg'; las de la web antigua, solo con el nombre.
+const img = (f) => (f.startsWith('img/') ? u(f) : M + encodeURI(decodeURIComponent(f.replace(/^.*\/media\/images\//, ''))));
 const catalog = Object.values(import.meta.glob('./catalog/*.json', { eager: true, import: 'default' })).map((j) => {
   const imgs = (j.images || []).map(img);
   return {

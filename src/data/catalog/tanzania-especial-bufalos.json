@@ -1,11 +1,11 @@
 {
  "title": "Especial búfalos",
- "summary": "Dos búfalos por cazador en la Mlele Game Reserve, en modalidad 2×1, con campamento de tiendas VIP. Septiembre y octubre son la mejor época.",
+ "summary": "Diez días de caza y once noches en Rugwa Mzombe, con un búfalo incluido por cazador, en 1×1 o 2×1. Campamento de tiendas con grupo electrógeno y radio. Septiembre y octubre son la mejor época.",
  "season": "1 julio – 31 diciembre",
- "duration": "7 días de caza",
- "area": "Mlele Game Reserve",
- "lodging": "Campamento de tiendas VIP con comedor independiente",
- "pdf": "https://www.deonissafaris.com/media/files/proyectos_45_tanzania%20especial%20bufalos%202025.pdf",
+ "duration": "10 días de caza, 11 noches",
+ "area": "Rugwa Mzombe",
+ "lodging": "Campamento de tiendas con grupo electrógeno y radio",
+ "pdf": "",
  "video": "",
  "images": [
   "proyectos_45_img_0250.jpg",
@@ -57,12 +57,16 @@
    "title": "Precio",
    "rows": [
     [
-     "7 días de caza, 2×1, 2 búfalos por cazador",
-     "US$ 28.000 / cazador"
+     "10 días de caza, 1×1, 1 búfalo incluido",
+     "US$ 14.500 / cazador"
     ],
     [
-     "Acompañante",
-     "US$ 300 / día"
+     "10 días de caza, 2×1, 1 búfalo por cazador",
+     "US$ 12.500 / cazador"
+    ],
+    [
+     "Acompañante no cazador",
+     "US$ 400 / día"
     ]
    ]
   },
@@ -70,47 +74,81 @@
    "title": "Tasas de abate de animales adicionales",
    "rows": [
     [
+     "Babuino",
+     "US$ 200"
+    ],
+    [
+     "Búfalo (2.º)",
+     "US$ 3.800"
+    ],
+    [
+     "Cebra de Burchell",
+     "US$ 2.000"
+    ],
+    [
      "Facochero",
-     "US$ 1.150"
+     "US$ 600"
     ],
     [
-     "Impala",
-     "US$ 1.150"
+     "Potamoquero",
+     "US$ 800"
     ],
     [
-     "Cebra",
-     "US$ 2.200"
+     "Hipopótamo",
+     "US$ 2.000"
     ],
     [
-     "Hartebeest",
-     "US$ 3.000"
+     "Hartebeest de Lichtenstein",
+     "US$ 1.200"
+    ],
+    [
+     "Hiena",
+     "US$ 700"
+    ],
+    [
+     "Oribi",
+     "US$ 500"
+    ],
+    [
+     "Bushbuck",
+     "US$ 1.000"
+    ],
+    [
+     "Reedbuck",
+     "US$ 700"
+    ],
+    [
+     "Duiker",
+     "US$ 600"
     ]
    ]
   },
   {
    "title": "Incluye",
    "list": [
-    "Licencia de caza y tasas del gobierno.",
-    "Licencia de importación de 1 rifle.",
+    "Licencias, permisos y tasas del gobierno.",
+    "Importación de un arma por cazador.",
     "Alojamiento y comidas.",
-    "Transporte al campamento.",
     "Refrescos.",
     "Cazador profesional con todoterreno y equipo.",
-    "Preparación, documentación y embalaje de trofeos.",
-    "Traslados aeropuerto – hotel – aeropuerto."
+    "Primera preparación de trofeos."
    ]
   },
   {
    "title": "No incluye",
    "list": [
+    "Vuelos Madrid – Dar es Salaam – Madrid.",
+    "Traslado a la zona de caza (Mbeya – campamento – Mbeya): US$ 1.500.",
     "Hoteles antes o después de la cacería.",
+    "Bebidas alcohólicas.",
     "Propinas.",
     "Tasas de abate de animales no incluidos.",
     "Gastos personales.",
     "Visado: US$ 50.",
-    "Cada arma adicional: US$ 300.",
-    "Dip and pack: US$ 1.200 por cazador.",
-    "Envío de trofeos."
+    "Cada arma adicional: US$ 400.",
+    "Importación de armas: US$ 250 por rifle.",
+    "Preparación, documentación y embalaje de trofeos: US$ 1.400 por cazador.",
+    "Impuestos del gobierno: 15 % sobre las tasas de abate."
    ]
   },
   {

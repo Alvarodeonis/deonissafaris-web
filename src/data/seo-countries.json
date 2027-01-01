@@ -98,34 +98,40 @@
   ]
  },
  "caza-en-africa/tanzania": {
-  "intro": "Tanzania es uno de los grandes destinos clásicos del safari de caza. Nuestro programa estrella son dos búfalos por cazador en la Mlele Game Reserve, en un campamento de tiendas VIP.",
+  "intro": "Tanzania es uno de los grandes destinos clásicos del safari de caza. Tenemos dos programas: el especial búfalos en Rugwa Mzombe y diez días de leopardo con un búfalo incluido.",
   "heading": "Caza en Tanzania",
   "sections": [
    {
-    "h": "Especial búfalos en Mlele",
+    "h": "Especial búfalos en Rugwa Mzombe",
     "p": [
-     "Mlele es una reserva enorme y muy poco presionada, con grandes manadas de [búfalo](especies/bufalo). El programa son siete días de caza en régimen 2×1 con dos búfalos por cazador, por 28.000 dólares.",
+     "Son diez días de caza y once noches en un campamento de tiendas, con un [búfalo](especies/bufalo) incluido por cazador: 14.500 dólares en 1×1 y 12.500 en 2×1.",
      "La temporada va del 1 de julio al 31 de diciembre. Septiembre y octubre son los mejores meses: el monte está seco y abierto y los búfalos se concentran cerca del agua."
+    ]
+   },
+   {
+    "h": "Leopardo en 10 días",
+    "p": [
+     "Diez días en 1×1 por 28.500 dólares, con un búfalo incluido. El [leopardo](especies/leopardo) paga 8.000 dólares de tasa de abate, y se pueden añadir kudu, sable, roan o eland."
     ]
    },
    {
     "h": "Qué incluye",
     "p": [
-     "Están incluidos la licencia y las tasas del gobierno, el permiso de un rifle, el alojamiento y las comidas, el transporte al campamento, el cazador profesional con su todoterreno y la preparación, documentación y embalaje de los trofeos.",
-     "Se pueden añadir facochero e impala por 1.150 dólares cada uno, cebra por 2.200 y hartebeest por 3.000. El acompañante paga 300 dólares al día."
+     "En el especial búfalos están incluidos las licencias y tasas del gobierno, la importación de un arma, el alojamiento y las comidas, el cazador profesional con su todoterreno y la primera preparación de los trofeos.",
+     "Un segundo búfalo cuesta 3.800 dólares, la cebra 2.000, el hipopótamo 2.000 y el facochero 600. El traslado a la zona de caza son 1.500 dólares y la preparación y embalaje de trofeos, 1.400 por cazador."
     ]
    },
    {
     "h": "Otros programas",
     "p": [
-     "Tanzania tiene también leopardo, león, sable y una gran variedad de [antílopes](especies/antilopes). Si busca algo distinto del búfalo, pregúntenos y le preparamos una cacería a medida."
+     "Tanzania tiene también león, sable y una gran variedad de [antílopes](especies/antilopes). Si busca otra especie, pregúntenos y le preparamos una cacería a medida."
     ]
    }
   ],
   "faq": [
    {
     "q": "¿Cuánto cuesta cazar búfalo en Tanzania?",
-    "a": "28.000 dólares por cazador por siete días en 2×1, con dos búfalos incluidos."
+    "a": "14.500 dólares por cazador por diez días en 1×1, o 12.500 en 2×1, con un búfalo incluido."
    },
    {
     "q": "¿Cuál es la mejor época?",
@@ -133,7 +139,7 @@
    },
    {
     "q": "¿Cómo es el campamento?",
-    "a": "Un campamento de tiendas VIP con comedor independiente."
+    "a": "Un campamento de tiendas de campaña con grupo electrógeno y radio."
    }
   ]
  },
